@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>CyberAura | Next-Generation Cybersecurity Education and Training</title>
-  <meta name="description" content="Next-Generation Cybersecurity Education and Training. Master threat detection, SIEM analytics, and cloud defense with CyberAura. 15 core curriculum modules paired with 180 digital learning assets, with scenario-based practical labs in active production." />
+  <meta name="description" content="Next-Generation Cybersecurity Education and Training. Master threat detection, SIEM analytics, and cloud defense with CyberAura. Explore our mission, upcoming practical labs, and the 15-Module Mega-Bundle (180 digital assets)." />
   <meta property="og:title" content="CyberAura | Next-Generation Cybersecurity Education and Training" />
-  <meta property="og:description" content="Next-Generation Cybersecurity Education and Training. 15 Core Modules, 180 Digital Learning Assets, and Upcoming Hands-On Practical Labs." />
+  <meta property="og:description" content="Next-Generation Cybersecurity Education and Training. Mission, Vision, Upcoming Practical Labs, and the 180-Asset Mega-Bundle." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
 
@@ -156,12 +156,12 @@
 </head>
 <body class="bg-obsidian text-cream selection:bg-burgundy selection:text-gold-light antialiased overflow-x-hidden">
 
-  <!-- Sticky Navigation Header (Mobile Overflow Fixed & 3-Zone Contract) -->
+  <!-- Sticky Navigation Header (Mobile Overflow Fixed & Multi-View Aware) -->
   <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-obsidian/90 border-b border-obsidian-border transition-all duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6 w-full">
       
-      <!-- Zone 1: Brand Lockup -->
-      <a href="#hero" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0 shrink-0 focus:outline-none">
+      <!-- Zone 1: Brand Lockup (Navigates to Home) -->
+      <a href="/" onclick="navigateTo('home'); return false;" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0 shrink-0 focus:outline-none">
         <div class="h-9 w-9 sm:h-11 sm:w-11 rounded-xl bg-black border border-obsidian-border group-hover:border-gold/60 p-1.5 flex items-center justify-center shadow-lg transition-colors duration-200 shrink-0">
           <img src="/src/assets/images/cyberaura_logo.svg" alt="CyberAura Logo" class="h-full w-full object-contain" />
         </div>
@@ -170,32 +170,38 @@
             <span class="text-lg sm:text-xl font-black tracking-tight text-white font-sans">Cyber</span>
             <span class="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-aura-magenta via-purple-400 to-aura-cyan bg-clip-text text-transparent font-sans">Aura</span>
           </div>
-          <span class="text-[10px] sm:text-[11px] font-mono tracking-wider text-gold lowercase truncate mt-0.5">cyberaura.academy</span>
+          <span id="headerUrlIndicator" class="text-[10px] sm:text-[11px] font-mono tracking-wider text-gold lowercase truncate mt-0.5">cyberaura.academy</span>
         </div>
       </a>
 
       <!-- Zone 2: Desktop Navigation Links -->
       <nav class="hidden lg:flex items-center gap-6 xl:gap-7 text-sm font-medium text-cream-muted">
-        <a href="#hero" class="hover:text-gold transition-colors whitespace-nowrap shrink-0">Home</a>
-        <a href="#sample-lecture" class="hover:text-gold transition-colors whitespace-nowrap shrink-0">Sample Lecture</a>
-        <a href="#featured-course" class="hover:text-gold transition-colors whitespace-nowrap shrink-0">Mega-Bundle</a>
-        <a href="#modules" class="hover:text-gold transition-colors whitespace-nowrap shrink-0">15 Modules (180 Assets)</a>
-        <a href="#practical-labs" class="text-aura-sky hover:text-white transition-colors whitespace-nowrap shrink-0">Practical Labs</a>
-        <a href="#events" class="hover:text-gold transition-colors whitespace-nowrap shrink-0">Webinars</a>
-        <a href="#about" class="hover:text-gold transition-colors whitespace-nowrap shrink-0">About</a>
+        <a href="/" id="nav-home" onclick="navigateTo('home'); return false;" class="nav-link text-gold font-semibold hover:text-gold transition-colors whitespace-nowrap shrink-0">Home</a>
+        <a href="/#mission-vision" onclick="navigateTo('home', 'mission-vision'); return false;" class="nav-link hover:text-gold transition-colors whitespace-nowrap shrink-0">Mission & Vision</a>
+        <a href="/megabundle" id="nav-megabundle" onclick="navigateTo('megabundle'); return false;" class="nav-link text-gold hover:text-gold-light font-semibold transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5">
+          <span>Mega-Bundle</span>
+        </a>
+        <a href="/#practical-labs" onclick="navigateTo('home', 'practical-labs'); return false;" class="nav-link text-aura-sky hover:text-white transition-colors whitespace-nowrap shrink-0">Practical Labs</a>
+        <a href="/#events" onclick="navigateTo('home', 'events'); return false;" class="nav-link hover:text-gold transition-colors whitespace-nowrap shrink-0">Webinars</a>
+        <a href="/#about" onclick="navigateTo('home', 'about'); return false;" class="nav-link hover:text-gold transition-colors whitespace-nowrap shrink-0">About</a>
         <button onclick="openModal('contactModal')" class="hover:text-gold transition-colors whitespace-nowrap shrink-0 cursor-pointer">Contact</button>
       </nav>
 
       <!-- Zone 3: Primary Action & Mobile Hamburger Button -->
       <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <a href="#featured-course" class="hidden sm:inline-flex relative group px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs font-bold tracking-wide uppercase transition-all duration-200 bg-burgundy hover:bg-burgundy-hover text-cream border border-gold/60 hover:border-gold shadow-md hover:shadow-gold/20 items-center gap-2 whitespace-nowrap shrink-0">
-          <span>Explore Course</span>
+        <a 
+          href="/megabundle" 
+          id="headerPrimaryCta"
+          onclick="handleHeaderCtaClick(event)" 
+          class="hidden sm:inline-flex relative group px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs font-bold tracking-wide uppercase transition-all duration-200 bg-burgundy hover:bg-burgundy-hover text-cream border border-gold/60 hover:border-gold shadow-md hover:shadow-gold/20 items-center gap-2 whitespace-nowrap shrink-0"
+        >
+          <span id="headerPrimaryCtaText">Mega-Bundle Portal</span>
           <svg class="w-4 h-4 text-gold transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
           </svg>
         </a>
 
-        <!-- Mobile Menu Hamburger Button -->
+        <!-- Mobile Menu Hamburger Button (44x44px minimum touch target, safely inside viewport) -->
         <button 
           id="mobileMenuBtn" 
           type="button"
@@ -217,31 +223,35 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden w-full px-4 pt-3 pb-6 border-t border-obsidian-border bg-obsidian-deep/98 backdrop-blur-2xl shadow-2xl drawer-enter max-h-[calc(100vh-4rem)] overflow-y-auto">
       <nav class="flex flex-col space-y-1 text-sm font-medium">
-        <a href="#hero" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
+        <a href="/" onclick="navigateTo('home'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
           <span>Home Overview</span>
-          <span class="text-xs font-mono text-cream-muted">01</span>
+          <span class="text-xs font-mono text-cream-muted">/</span>
         </a>
-        <a href="#sample-lecture" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
+        <a href="/#mission-vision" onclick="navigateTo('home', 'mission-vision'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
+          <span>Mission & Vision</span>
+          <span class="text-xs font-mono text-gold">Philosophy</span>
+        </a>
+        <a href="/megabundle" onclick="navigateTo('megabundle'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl bg-burgundy/30 border border-gold/40 text-gold font-bold hover:bg-burgundy/50 transition-colors">
+          <span>Mega-Bundle Page (180 Assets)</span>
+          <span class="text-xs font-mono text-cream">/megabundle →</span>
+        </a>
+        <a href="/megabundle#sample-lecture" onclick="navigateTo('megabundle', 'sample-lecture'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
           <span>Watch Sample Lecture</span>
-          <span class="text-xs font-mono text-aura-cyan">Preview</span>
+          <span class="text-xs font-mono text-aura-cyan">Mod 01 Video</span>
         </a>
-        <a href="#featured-course" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
-          <span>Mega-Bundle & Pricing</span>
-          <span class="text-xs font-mono text-gold">$15 / PKR 1,000</span>
-        </a>
-        <a href="#modules" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
+        <a href="/megabundle#modules" onclick="navigateTo('megabundle', 'modules'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
           <span>The 15 Curriculum Modules</span>
-          <span class="text-xs font-mono text-cream-muted">180 Assets</span>
+          <span class="text-xs font-mono text-cream-muted">180 Files</span>
         </a>
-        <a href="#practical-labs" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl text-aura-sky hover:text-white hover:bg-obsidian-surface transition-colors">
-          <span>Practical Labs Roadmap</span>
+        <a href="/#practical-labs" onclick="navigateTo('home', 'practical-labs'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl text-aura-sky hover:text-white hover:bg-obsidian-surface transition-colors">
+          <span>Upcoming Practical Labs</span>
           <span class="text-xs font-mono text-aura-cyan">Phase 2</span>
         </a>
-        <a href="#events" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
-          <span>Live Events & Webinars</span>
-          <span class="text-xs font-mono text-cream-muted">Free</span>
+        <a href="/#events" onclick="navigateTo('home', 'events'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
+          <span>Upcoming Events & Webinars</span>
+          <span class="text-xs font-mono text-cream-muted">Live</span>
         </a>
-        <a href="#about" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
+        <a href="/#about" onclick="navigateTo('home', 'about'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
           <span>About Touheed Ahmed</span>
           <span class="text-xs font-mono text-cream-muted">Founder</span>
         </a>
@@ -261,1181 +271,1375 @@
           <button onclick="openModal('previewModal'); toggleMobileMenu();" class="w-full py-3 px-4 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-gold/40 text-gold font-semibold text-xs uppercase tracking-wider text-center cursor-pointer">
             Inspect All 180 Real Assets
           </button>
-          <a href="#featured-course" onclick="toggleMobileMenu();" class="w-full py-3.5 px-4 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider text-center shadow-lg">
-            Enroll Now ($15 / PKR 1,000)
+          <a href="/megabundle" onclick="navigateTo('megabundle'); toggleMobileMenu(); return false;" class="w-full py-3.5 px-4 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider text-center shadow-lg">
+            Go to Mega-Bundle ($15 / PKR 1,000) →
           </a>
         </div>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="hero" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 cyber-grid-pattern border-b border-obsidian-border overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+  <!-- =========================================================================
+       VIEW 1: HOME PAGE (cyberaura.academy/)
+       Contains: Academy Hero, Mission & Vision, Mega-Bundle Teaser,
+       Upcoming Practical Labs, Upcoming Events & Webinars, About Founder
+       ========================================================================= -->
+  <main id="homeView" class="block">
+
+    <!-- Home Hero Section -->
+    <section id="hero" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 cyber-grid-pattern border-b border-obsidian-border overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Left Column: Proposition & Actions (7 Cols) -->
-        <div class="lg:col-span-7 flex flex-col justify-center min-w-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
-          <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-4">
-            <span>CyberAura Academy</span>
-            <span class="text-obsidian-border" aria-hidden="true">·</span>
-            <span class="text-aura-sky">15 Core Modules</span>
-            <span class="text-obsidian-border" aria-hidden="true">·</span>
-            <span class="text-cream-muted">180 Verified Digital Assets</span>
-          </div>
-
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-cream leading-[1.12] mb-6" style="text-wrap: balance;">
-            Next-Generation Cybersecurity Education and <span class="bg-gradient-to-r from-gold via-gold-light to-aura-sky bg-clip-text text-transparent">Tactical Training</span>
-          </h1>
-
-          <p class="text-base sm:text-lg lg:text-xl text-cream-muted font-normal leading-relaxed mb-6 max-w-2xl">
-            Master threat detection, SIEM analytics, network protocol forensics, and cloud defense from the protocol up. 15 core curriculum modules paired with 180 digital learning assets (15 master videos, 15 master audios, 75 PDF blueprints, and 75 architecture explainers).
-          </p>
-
-          <!-- Enrollment Transparency Callout -->
-          <div class="p-4 sm:p-5 rounded-2xl glass-card border border-gold/35 shadow-xl mb-8 max-w-2xl flex items-start gap-3.5">
-            <div class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0 mt-0.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-              </svg>
-            </div>
-            <div class="text-xs sm:text-sm text-cream/90 leading-relaxed min-w-0">
-              <strong class="text-gold font-mono uppercase tracking-wider block text-xs mb-0.5">Complete 180-Asset Launch Access & Complimentary Lab Guarantee</strong>
-              Full access to all 180 audio, video, and PDF assets today. Scenario-based practical labs are in active production and included as a 100% complimentary update for all enrolled students.
-            </div>
-          </div>
-
-          <!-- Primary & Secondary CTA Buttons -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
-            <a href="#featured-course" class="px-7 py-4 rounded-xl bg-burgundy hover:bg-burgundy-hover text-cream font-bold text-sm tracking-wide transition-all duration-200 border border-gold shadow-lg hover:shadow-gold/25 flex items-center justify-center gap-3 group whitespace-nowrap">
-              <span>Get The Mega-Bundle ($15 / PKR 1,000)</span>
-              <svg class="w-5 h-5 text-gold group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
-              </svg>
-            </a>
-
-            <a href="#sample-lecture" class="px-6 py-4 rounded-xl bg-obsidian-surface hover:bg-obsidian-card text-cream font-semibold text-sm transition-all duration-200 border border-obsidian-border hover:border-aura-cyan flex items-center justify-center gap-2.5 whitespace-nowrap">
-              <div class="w-5 h-5 rounded-full bg-aura-cyan/20 flex items-center justify-center text-aura-cyan shrink-0">
-                <svg class="w-3 h-3 fill-current ml-0.5" viewBox="0 0 24 24">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-              </div>
-              <span>Watch Sample Lecture</span>
-            </a>
-          </div>
-
-          <!-- Verified Metrics Strip -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-obsidian-border/80">
-            <div>
-              <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-white">15</p>
-              <p class="text-xs text-cream-muted mt-0.5">Core Modules</p>
-            </div>
-            <div>
-              <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-aura-sky">180</p>
-              <p class="text-xs text-cream-muted mt-0.5">12 Assets / Module</p>
-            </div>
-            <div>
-              <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-gold">$15</p>
-              <p class="text-xs text-cream-muted mt-0.5">Global Card Access</p>
-            </div>
-            <div>
-              <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-emerald-400">Rs 1,000</p>
-              <p class="text-xs text-cream-muted mt-0.5">EasyPaisa / JazzCash</p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right Column: Interactive Showcase Card (5 Cols) -->
-        <div class="lg:col-span-5 relative flex justify-center min-w-0">
-          <div class="relative w-full max-w-md rounded-3xl overflow-hidden border border-gold/40 glass-card shadow-2xl p-5 sm:p-6 group hover:border-gold transition-all duration-300 glow-aura">
+          <!-- Left Column: Academy Identity & Proposition (7 Cols) -->
+          <div class="lg:col-span-7 flex flex-col justify-center min-w-0">
             
-            <div class="pb-4 mb-4 border-b border-obsidian-border flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="text-xs font-mono text-gold uppercase tracking-wider block font-semibold">CyberAura Asset Vault</span>
-                <span class="text-xs text-cream-muted truncate block">180 Real Digital Assets Ready</span>
-              </div>
-              <span class="text-xs font-mono text-aura-sky shrink-0">Instant Delivery</span>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-4">
+              <span>CyberAura Academy</span>
+              <span class="text-obsidian-border" aria-hidden="true">·</span>
+              <span class="text-aura-sky">Protocol-First Security Engineering</span>
+              <span class="text-obsidian-border" aria-hidden="true">·</span>
+              <span class="text-cream-muted">cyberaura.academy</span>
             </div>
 
-            <!-- Official Emblem Visual -->
-            <div class="relative aspect-square w-full rounded-2xl overflow-hidden bg-black flex items-center justify-center p-6 border border-obsidian-border">
-              <img 
-                src="/src/assets/images/hero_cyber_soc_1792049509333.jpg" 
-                alt="CyberAura SOC Operations Backdrop" 
-                referrerpolicy="no-referrer"
-                class="absolute inset-0 w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-500"
-                onerror="this.style.display='none'"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
-              <img 
-                src="/src/assets/images/cyberaura_logo.svg" 
-                alt="CyberAura Academy Official Logo" 
-                class="relative z-10 w-4/5 h-4/5 object-contain filter drop-shadow-[0_0_25px_rgba(192,38,211,0.5)] group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-cream leading-[1.12] mb-6" style="text-wrap: balance;">
+              Next-Generation Cybersecurity Education and <span class="bg-gradient-to-r from-gold via-gold-light to-aura-sky bg-clip-text text-transparent">Tactical Training</span>
+            </h1>
 
-            <!-- Structured Asset Breakdown Grid -->
-            <div class="mt-5 grid grid-cols-2 gap-2.5 text-xs font-mono">
-              <div class="p-3 rounded-xl bg-obsidian-surface/90 border border-obsidian-border">
-                <span class="text-white text-sm font-bold tabular-nums block">15 Master Videos</span>
-                <span class="text-cream-muted text-[11px]">.mp4 Master Sessions</span>
-              </div>
-              <div class="p-3 rounded-xl bg-obsidian-surface/90 border border-obsidian-border">
-                <span class="text-aura-sky text-sm font-bold tabular-nums block">15 Master Audios</span>
-                <span class="text-cream-muted text-[11px]">.m4a Audio Overviews</span>
-              </div>
-              <div class="p-3 rounded-xl bg-obsidian-surface/90 border border-obsidian-border">
-                <span class="text-gold text-sm font-bold tabular-nums block">75 PDF Blueprints</span>
-                <span class="text-cream-muted text-[11px]">.pdf Architecture Docs</span>
-              </div>
-              <div class="p-3 rounded-xl bg-obsidian-surface/90 border border-obsidian-border">
-                <span class="text-aura-magenta text-sm font-bold tabular-nums block">75 Explainers</span>
-                <span class="text-cream-muted text-[11px]">.mp4 Focused Walkthroughs</span>
-              </div>
-            </div>
-
-            <!-- Interactive Vault Trigger -->
-            <div class="mt-4 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs">
-              <span class="text-cream-muted font-mono">15 Modules × 12 = 180 Files</span>
-              <button onclick="openModal('previewModal')" class="text-gold hover:text-gold-light font-semibold flex items-center gap-1 cursor-pointer transition-colors">
-                <span>Browse All 180 Files</span>
-                <span>→</span>
-              </button>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Sample Video Showcase Section -->
-  <section id="sample-lecture" class="py-16 sm:py-24 bg-obsidian-deep border-b border-obsidian-border relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-        <div class="max-w-3xl">
-          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-aura-sky mb-2">
-            <span>Sample Lecture Showcase</span>
-            <span aria-hidden="true">·</span>
-            <span>Module 01 Full Preview</span>
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-cream tracking-tight" style="text-wrap: balance;">
-            Module 01: Network Basics for Hackers & Protocol Architecture
-          </h2>
-          <p class="text-cream-muted text-sm sm:text-base mt-2 leading-relaxed">
-            Featured Asset: <span class="font-mono text-gold">00_Master_Video_Overview_Network_Basics_for_Hackers.mp4</span>. Dissecting packet analysis, OSI vs TCP/IP encapsulation, QUIC bottlenecks, and Layer 2 ARP spoofing attacks. Use the chapter buttons below to jump directly to key segments.
-          </p>
-        </div>
-        <button onclick="openModuleInspector(1)" class="self-start md:self-auto shrink-0 px-4 py-2.5 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-gold/40 text-gold text-xs font-mono font-semibold transition-colors cursor-pointer">
-          Inspect Module 01 (All 12 Real Assets) →
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Video Player Column (8 Cols) -->
-        <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-obsidian-border bg-obsidian-card shadow-2xl">
-          
-          <div class="px-4 sm:px-5 py-3.5 bg-obsidian-surface border-b border-obsidian-border flex items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="font-mono text-gold font-bold shrink-0">MOD-01</span>
-              <span class="text-obsidian-border" aria-hidden="true">|</span>
-              <span id="activeChapterLabel" class="font-medium text-cream truncate">00_Master_Video_Overview_Network_Basics_for_Hackers.mp4</span>
-            </div>
-            <span class="font-mono text-aura-sky shrink-0 hidden sm:inline">1080p Stream</span>
-          </div>
-
-          <div class="relative aspect-video bg-black w-full overflow-hidden">
-            <iframe 
-              id="youtubeLectureFrame"
-              src="https://www.youtube.com/embed/GiEET1j6B5Q?rel=0" 
-              title="CyberAura Module 1 Sample Lecture" 
-              class="w-full h-full border-0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-              allowfullscreen>
-            </iframe>
-          </div>
-
-          <div class="p-4 sm:p-5 bg-obsidian-surface border-t border-obsidian-border">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-mono text-gold uppercase tracking-wider font-semibold">Interactive Lecture Chapters (Click to Jump):</span>
-              <span class="text-[11px] font-mono text-cream-muted">4 Timestamp Markers</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
-              <button onclick="seekYouTubeChapter(0, '00:00 — The Hacker Myth & Protocol Reality', this)" class="chapter-btn p-3 rounded-xl bg-burgundy/40 border border-gold text-left text-cream transition-all cursor-pointer">
-                <span class="text-gold font-mono font-bold tabular-nums block mb-0.5">00:00</span>
-                <span class="font-semibold block truncate">The Hacker Myth</span>
-              </button>
-              <button onclick="seekYouTubeChapter(32, '00:32 — OSI Model vs TCP/IP Stack', this)" class="chapter-btn p-3 rounded-xl bg-obsidian-card hover:bg-obsidian border border-obsidian-border hover:border-gold/50 text-left text-cream-muted hover:text-cream transition-all cursor-pointer">
-                <span class="text-gold font-mono font-bold tabular-nums block mb-0.5">00:32</span>
-                <span class="font-semibold block truncate">OSI vs TCP/IP Stack</span>
-              </button>
-              <button onclick="seekYouTubeChapter(95, '01:35 — Port Scanning & Nmap Recon', this)" class="chapter-btn p-3 rounded-xl bg-obsidian-card hover:bg-obsidian border border-obsidian-border hover:border-gold/50 text-left text-cream-muted hover:text-cream transition-all cursor-pointer">
-                <span class="text-gold font-mono font-bold tabular-nums block mb-0.5">01:35</span>
-                <span class="font-semibold block truncate">Port Scanning & Nmap</span>
-              </button>
-              <button onclick="seekYouTubeChapter(217, '03:37 — ARP Spoofing & MITM Mechanics', this)" class="chapter-btn p-3 rounded-xl bg-obsidian-card hover:bg-obsidian border border-obsidian-border hover:border-gold/50 text-left text-cream-muted hover:text-cream transition-all cursor-pointer">
-                <span class="text-gold font-mono font-bold tabular-nums block mb-0.5">03:37</span>
-                <span class="font-semibold block truncate">ARP Spoofing & MITM</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Syllabus Outcomes & Asset Bundle Column (4 Cols) -->
-        <div class="lg:col-span-4 space-y-5">
-          
-          <div class="p-6 rounded-2xl glass-card border border-obsidian-border">
-            <h3 class="text-xs font-mono text-gold uppercase tracking-wider font-semibold mb-4">Module 01 Core Documents & Topics</h3>
-            <ul class="space-y-3.5 text-xs sm:text-sm text-cream-muted">
-              <li class="flex items-start gap-3">
-                <span class="text-aura-sky font-bold font-mono tabular-nums mt-0.5">01.</span>
-                <span><strong class="text-cream">01_Doc_Tactical_Network_Architecture.pdf</strong>: Moving past high-level abstractions down to raw packet streams.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-aura-sky font-bold font-mono tabular-nums mt-0.5">02.</span>
-                <span><strong class="text-cream">02_Doc_Decoding_the_Wire.pdf</strong>: Frame headers, encapsulation, and packet inspection.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-aura-sky font-bold font-mono tabular-nums mt-0.5">03.</span>
-                <span><strong class="text-cream">03_Doc_Modern_TCP_IP_Architecture.pdf</strong>: SYN/ACK handshakes, buffers, and window scaling.</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-aura-sky font-bold font-mono tabular-nums mt-0.5">04.</span>
-                <span><strong class="text-cream">00_Master_Audio_Overview_Why_QUIC_Chokes.m4a</strong>: Deep audio breakdown of UDP-based QUIC tunnels and throughput bottlenecks.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-gradient-to-br from-obsidian-surface via-obsidian-card to-burgundy-deep/50 border border-gold/40 shadow-xl">
-            <div class="flex items-center justify-between text-xs font-mono text-gold mb-1">
-              <span>MODULE 01 ASSET PACK</span>
-              <span>12 VERIFIED FILES</span>
-            </div>
-            <h4 class="text-base font-bold text-cream mb-2">1 Master Video · 1 Audio · 5 PDFs · 5 Explainers</h4>
-            <p class="text-xs text-cream-muted leading-relaxed mb-5">
-              Every module in the CyberAura curriculum delivers this exact 12-asset blueprint so you can watch, listen, and review architecture diagrams anywhere.
+            <p class="text-base sm:text-lg lg:text-xl text-cream-muted font-normal leading-relaxed mb-6 max-w-2xl">
+              Fortifying digital frontiers by building uncompromising security engineering foundations from the protocol up. Master threat detection, SIEM analytics, network forensics, and cloud defense through structured blueprints and upcoming simulation ranges.
             </p>
-            <a href="#featured-course" class="w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-md">
-              Unlock All 180 Assets ($15 / PKR 1,000)
-            </a>
+
+            <!-- Academy Highlights Callout -->
+            <div class="p-4 sm:p-5 rounded-2xl glass-card border border-gold/35 shadow-xl mb-8 max-w-2xl flex items-start gap-3.5">
+              <div class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+              <div class="text-xs sm:text-sm text-cream/90 leading-relaxed min-w-0">
+                <strong class="text-gold font-mono uppercase tracking-wider block text-xs mb-0.5">Flagship Launch Curriculum Available Now</strong>
+                Our <strong>15-Module Mega-Bundle (180 Digital Assets)</strong> is live now, while Phase 2 <strong>Scenario-Based Practical Labs</strong> and live community webinars are in active production.
+              </div>
+            </div>
+
+            <!-- Primary & Secondary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
+              <a href="/megabundle" onclick="navigateTo('megabundle'); return false;" class="px-7 py-4 rounded-xl bg-burgundy hover:bg-burgundy-hover text-cream font-bold text-sm tracking-wide transition-all duration-200 border border-gold shadow-lg hover:shadow-gold/25 flex items-center justify-center gap-3 group whitespace-nowrap">
+                <span>Explore Mega-Bundle (180 Assets)</span>
+                <svg class="w-5 h-5 text-gold group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                </svg>
+              </a>
+
+              <a href="#mission-vision" onclick="navigateTo('home', 'mission-vision'); return false;" class="px-6 py-4 rounded-xl bg-obsidian-surface hover:bg-obsidian-card text-cream font-semibold text-sm transition-all duration-200 border border-obsidian-border hover:border-gold/50 flex items-center justify-center gap-2 whitespace-nowrap">
+                <span>Our Mission & Vision</span>
+              </a>
+
+              <a href="#practical-labs" onclick="navigateTo('home', 'practical-labs'); return false;" class="px-5 py-4 rounded-xl bg-obsidian-surface/60 hover:bg-obsidian-card text-aura-sky font-semibold text-sm transition-all duration-200 border border-obsidian-border hover:border-aura-cyan flex items-center justify-center gap-2 whitespace-nowrap">
+                <span>Upcoming Labs</span>
+              </a>
+            </div>
+
+            <!-- Verified Academy Metrics Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-obsidian-border/80">
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-white">15</p>
+                <p class="text-xs text-cream-muted mt-0.5">Core Domains</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-aura-sky">180</p>
+                <p class="text-xs text-cream-muted mt-0.5">Digital Assets</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-gold">6</p>
+                <p class="text-xs text-cream-muted mt-0.5">Upcoming Lab Ranges</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-emerald-400">100%</p>
+                <p class="text-xs text-cream-muted mt-0.5">Free Lab Upgrades</p>
+              </div>
+            </div>
+
           </div>
 
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Featured Product Section: Mega-Bundle Architecture & Dynamic Pricing -->
-  <section id="featured-course" class="py-16 sm:py-24 lg:py-28 bg-obsidian border-b border-obsidian-border relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="max-w-3xl mb-12 sm:mb-16">
-        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-3">
-          <span>Featured Curriculum</span>
-          <span aria-hidden="true">·</span>
-          <span>Complete 180-Asset Masterclass</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-cream mb-4" style="text-wrap: balance;">
-          CyberAura Mega-Bundle & 15-Module Curriculum
-        </h2>
-        <p class="text-cream-muted text-base sm:text-lg leading-relaxed">
-          The definitive cybersecurity vault engineered for defenders, SOC analysts, and security engineers. Across 15 core technical disciplines, every single module delivers exactly 12 structured digital assets for complete conceptual and operational clarity.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        
-        <!-- Left Column: Vault Architecture Breakdown (7 Cols) -->
-        <div class="lg:col-span-7 space-y-6">
-          
-          <div class="p-6 sm:p-8 rounded-3xl glass-card border border-obsidian-border">
-            
-            <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between pb-6 border-b border-obsidian-border">
-              <div>
-                <span class="text-xs font-mono text-gold uppercase tracking-wider block mb-1">Standardized Learning Architecture</span>
-                <h3 class="text-xl sm:text-2xl font-bold text-cream">180 Specialized Digital Learning Assets</h3>
-                <p class="text-xs text-cream-muted mt-0.5 font-mono">15 Modules × 12 Assets Per Module = 180 Total Files</p>
+          <!-- Right Column: Academy Ecosystem Card (5 Cols) -->
+          <div class="lg:col-span-5 relative flex justify-center min-w-0">
+            <div class="relative w-full max-w-md rounded-3xl overflow-hidden border border-gold/40 glass-card shadow-2xl p-5 sm:p-6 group hover:border-gold transition-all duration-300 glow-aura">
+              
+              <div class="pb-4 mb-4 border-b border-obsidian-border flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-xs font-mono text-gold uppercase tracking-wider block font-semibold">CyberAura Ecosystem</span>
+                  <span class="text-xs text-cream-muted truncate block">Education · Blueprints · Practical Ranges</span>
+                </div>
+                <span class="text-xs font-mono text-aura-sky shrink-0">Active Academy</span>
               </div>
-              <button onclick="openModal('previewModal')" class="px-4 py-2.5 rounded-xl bg-obsidian-surface border border-gold/50 text-gold hover:bg-gold hover:text-obsidian text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shrink-0">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <span>Browse All 180 Files</span>
-              </button>
-            </div>
 
-            <div class="mt-6">
-              <h4 class="text-xs font-mono uppercase tracking-wider text-cream-muted mb-4">Inside Every Single Module (12 Assets):</h4>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
-                <div class="p-4 rounded-2xl bg-obsidian-surface/80 border border-obsidian-border flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-burgundy/60 border border-gold/40 flex items-center justify-center text-gold font-bold font-mono text-sm shrink-0">
-                    1
-                  </div>
-                  <div>
-                    <h5 class="text-sm font-bold text-cream">Master Video Lecture</h5>
-                    <p class="text-xs text-cream-muted mt-1 leading-relaxed"><span class="font-mono text-gold">00_Master_Video_...mp4</span>: Full-length structured master presentation.</p>
-                  </div>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-obsidian-surface/80 border border-obsidian-border flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-aura-cyan/20 border border-aura-cyan/40 flex items-center justify-center text-aura-sky font-bold font-mono text-sm shrink-0">
-                    1
-                  </div>
-                  <div>
-                    <h5 class="text-sm font-bold text-cream">Master Audio Breakdown</h5>
-                    <p class="text-xs text-cream-muted mt-1 leading-relaxed"><span class="font-mono text-aura-sky">00_Master_Audio_...m4a</span>: Deep audio track for commute and spaced review.</p>
-                  </div>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-obsidian-surface/80 border border-obsidian-border flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-bold font-mono text-sm shrink-0">
-                    5
-                  </div>
-                  <div>
-                    <h5 class="text-sm font-bold text-cream">PDF Technical Blueprints</h5>
-                    <p class="text-xs text-cream-muted mt-1 leading-relaxed"><span class="font-mono text-gold">01_Doc_... to 05_Doc_...pdf</span>: Blueprints, NIST standards, and playbooks.</p>
-                  </div>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-obsidian-surface/80 border border-obsidian-border flex items-start gap-3.5">
-                  <div class="w-9 h-9 rounded-xl bg-aura-magenta/20 border border-aura-magenta/40 flex items-center justify-center text-aura-magenta font-bold font-mono text-sm shrink-0">
-                    5
-                  </div>
-                  <div>
-                    <h5 class="text-sm font-bold text-cream">Architecture Explainer Videos</h5>
-                    <p class="text-xs text-cream-muted mt-1 leading-relaxed"><span class="font-mono text-aura-magenta">01_Video_... to 05_Video_...mp4</span>: Targeted tactical walkthroughs.</p>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            <!-- Visual Banner Preview of Bundle -->
-            <div class="mt-6 rounded-2xl overflow-hidden border border-obsidian-border bg-obsidian relative p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="flex items-center gap-4">
+              <!-- Official Emblem Visual -->
+              <div class="relative aspect-square w-full rounded-2xl overflow-hidden bg-black flex items-center justify-center p-6 border border-obsidian-border">
                 <img 
-                  src="/src/assets/images/bundle_cyber_assets_1792049509408.jpg" 
-                  alt="CyberAura Digital Asset Vault" 
+                  src="/src/assets/images/hero_cyber_soc_1792049509333.jpg" 
+                  alt="CyberAura SOC Operations Backdrop" 
                   referrerpolicy="no-referrer"
-                  class="w-16 h-16 rounded-xl object-cover border border-gold/30 shrink-0"
+                  class="absolute inset-0 w-full h-full object-cover opacity-25 group-hover:scale-105 transition-transform duration-500"
                   onerror="this.style.display='none'"
                 />
-                <div>
-                  <span class="text-xs font-mono text-gold uppercase tracking-wider block font-semibold">Complimentary Phase 2 Upgrade</span>
-                  <h5 class="text-sm font-bold text-cream">Hands-On Practical Labs Included Free</h5>
-                  <p class="text-xs text-cream-muted mt-0.5">All enrolled students automatically receive upcoming virtual lab ranges at zero additional cost.</p>
-                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                <img 
+                  src="/src/assets/images/cyberaura_logo.svg" 
+                  alt="CyberAura Academy Official Logo" 
+                  class="relative z-10 w-4/5 h-4/5 object-contain filter drop-shadow-[0_0_25px_rgba(192,38,211,0.5)] group-hover:scale-105 transition-transform duration-300"
+                />
               </div>
-              <a href="#practical-labs" class="text-xs font-mono text-aura-sky hover:underline shrink-0">Explore Labs →</a>
-            </div>
 
+              <!-- Ecosystem Pillars -->
+              <div class="mt-5 space-y-2.5 text-xs">
+                <a href="/megabundle" onclick="navigateTo('megabundle'); return false;" class="p-3 rounded-xl bg-obsidian-surface/90 hover:bg-obsidian border border-gold/40 flex items-center justify-between transition-colors">
+                  <div>
+                    <span class="text-gold font-mono font-bold block">PHASE 1 · AVAILABLE NOW</span>
+                    <span class="text-cream font-semibold">15-Module Mega-Bundle (180 Assets)</span>
+                  </div>
+                  <span class="font-mono text-gold">Open →</span>
+                </a>
+                <a href="#practical-labs" onclick="navigateTo('home', 'practical-labs'); return false;" class="p-3 rounded-xl bg-obsidian-surface/90 hover:bg-obsidian border border-obsidian-border hover:border-aura-cyan/50 flex items-center justify-between transition-colors">
+                  <div>
+                    <span class="text-aura-sky font-mono font-bold block">PHASE 2 · IN PRODUCTION</span>
+                    <span class="text-cream font-semibold">6 Scenario-Based Practical Lab Ranges</span>
+                  </div>
+                  <span class="font-mono text-aura-sky">Roadmap ↓</span>
+                </a>
+              </div>
+
+            </div>
           </div>
 
         </div>
 
-        <!-- Right Column: Dynamic Currency & Checkout Card (5 Cols) -->
-        <div class="lg:col-span-5 lg:sticky lg:top-28">
+      </div>
+    </section>
+
+    <!-- Mission & Vision Section (Core Home Section) -->
+    <section id="mission-vision" class="py-16 sm:py-24 lg:py-28 bg-obsidian-deep border-b border-obsidian-border relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mb-12 sm:mb-16">
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-3">
+            <span>Academy Philosophy</span>
+            <span aria-hidden="true">·</span>
+            <span>Our Mission & Vision</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-cream mb-4" style="text-wrap: balance;">
+            Engineering Uncompromising Defenders from the Protocol Up
+          </h2>
+          <p class="text-cream-muted text-base sm:text-lg leading-relaxed">
+            Modern security teams face adversaries who exploit deep architectural seams—not textbook definitions. CyberAura was founded to replace superficial tool-button training with rigorous, first-principles security engineering.
+          </p>
+        </div>
+
+        <!-- Mission & Vision 2-Column Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           
-          <div class="p-6 sm:p-8 rounded-3xl bg-obsidian-card border-2 border-gold/70 shadow-2xl relative overflow-hidden glow-burgundy">
-            
-            <div class="mb-6">
-              <div class="flex items-center justify-between gap-2 text-xs font-mono">
-                <span class="uppercase tracking-widest text-gold font-semibold">Lifetime Vault Access</span>
-                <span class="text-emerald-400">Instant Digital Delivery</span>
+          <!-- Mission Card -->
+          <div class="p-7 sm:p-9 rounded-3xl glass-card border border-gold/40 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-gold mb-4">
+                <span>01 · OUR MISSION</span>
+                <span>PROTOCOL-FIRST MASTERY</span>
               </div>
-              <h3 class="text-2xl font-black text-cream mt-2">CyberAura Mega-Bundle</h3>
-              <p class="text-xs sm:text-sm text-cream-muted mt-1">15 Core Modules · 180 Real Assets · Future Labs</p>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-cream mb-4">
+                Democratizing Elite Security Engineering & Tactical Defense
+              </h3>
+              <p class="text-sm sm:text-base text-cream-muted leading-relaxed mb-4">
+                Our mission is to empower aspiring analysts, SOC operators, and security engineers with deep architectural clarity across networking, Linux internals, cryptography, SIEM operations, digital forensics, and AI risk governance.
+              </p>
+              <p class="text-sm sm:text-base text-cream-muted leading-relaxed">
+                By pairing rigorous NIST and FIPS standards with multi-modal learning assets at a subsidized community rate, we ensure world-class cybersecurity education is accessible to defenders everywhere.
+              </p>
             </div>
+            <div class="mt-6 pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono text-gold">
+              <span>15 Core Technical Disciplines</span>
+              <span>Global & Community Access</span>
+            </div>
+          </div>
 
-            <!-- Interactive Currency Switcher -->
-            <div class="p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border mb-6">
-              
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span class="text-xs text-cream-muted font-medium">Select Your Region / Currency:</span>
-                <div class="inline-flex rounded-xl bg-obsidian p-1 border border-obsidian-border text-xs">
-                  <button id="btnUSD" type="button" onclick="setCurrency('USD')" class="px-3 py-1.5 rounded-lg font-semibold transition-all bg-burgundy text-cream border border-gold/50 cursor-pointer">
-                    Global / USD ($)
-                  </button>
-                  <button id="btnPKR" type="button" onclick="setCurrency('PKR')" class="px-3 py-1.5 rounded-lg font-semibold transition-all text-cream-muted hover:text-cream cursor-pointer">
-                    Pakistan / PKR (₨)
-                  </button>
-                </div>
+          <!-- Vision Card -->
+          <div class="p-7 sm:p-9 rounded-3xl glass-card border border-aura-cyan/40 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-aura-sky mb-4">
+                <span>02 · OUR VISION</span>
+                <span>THE COMPLETE DEFENDER ECOSYSTEM</span>
               </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-cream mb-4">
+                Bridging Theoretical Blueprints with Live Adversary Simulation
+              </h3>
+              <p class="text-sm sm:text-base text-cream-muted leading-relaxed mb-4">
+                Our vision is to build a unified, end-to-end learning ecosystem where students first master the underlying packet structures, cryptographic boundaries, and detection logic—and then test their skills inside realistic, scenario-based lab ranges.
+              </p>
+              <p class="text-sm sm:text-base text-cream-muted leading-relaxed">
+                Every student who joins CyberAura becomes part of a lifelong defensive community, receiving continuous curriculum updates, live technical briefings, and complimentary access to upcoming virtual simulation labs.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono text-aura-sky">
+              <span>180 Digital Assets + Phase 2 Labs</span>
+              <span>Continuous Evolution</span>
+            </div>
+          </div>
 
-              <!-- Dynamic Price Display -->
-              <div class="flex flex-wrap items-baseline gap-3 mb-1">
-                <span id="priceDisplay" class="text-4xl sm:text-5xl font-black font-mono text-gold tabular-nums">$15</span>
-                <span id="discountBadge" class="hidden text-xs font-mono text-emerald-400">
-                  · Subsidized Pakistan Community Rate
-                </span>
+        </div>
+
+        <!-- 3 Pedagogical Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border">
+            <span class="text-xs font-mono text-gold font-bold block mb-2">PILLAR 01 · DEPTH OVER HYPE</span>
+            <h4 class="text-base font-bold text-cream mb-2">Raw Protocol & Architecture Focus</h4>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              From QUIC transport bottlenecks and FIPS 140-3 boundaries to memory dump observer effects, we teach how systems actually behave under attack.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border">
+            <span class="text-xs font-mono text-aura-sky font-bold block mb-2">PILLAR 02 · MULTI-MODAL VAULT</span>
+            <h4 class="text-base font-bold text-cream mb-2">Watch, Listen, and Reference Anywhere</h4>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              Every module is engineered with 1 Master Video, 1 Master Audio track, 5 PDF Technical Blueprints, and 5 focused Architecture Explainer Videos.
+            </p>
+          </div>
+          <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border">
+            <span class="text-xs font-mono text-emerald-400 font-bold block mb-2">PILLAR 03 · COMMUNITY COMMITMENT</span>
+            <h4 class="text-base font-bold text-cream mb-2">Accessible Pricing & Free Upgrades</h4>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              Available globally for $15 USD and subsidized in Pakistan at PKR 1,000, with all future Phase 2 hands-on practical labs included free.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mega-Bundle Teaser & Portal Gateway on Home -->
+    <section id="megabundle-teaser" class="py-16 sm:py-24 bg-obsidian border-b border-obsidian-border relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="p-7 sm:p-10 lg:p-12 rounded-3xl bg-gradient-to-br from-obsidian-card via-obsidian-surface to-burgundy-deep/60 border-2 border-gold/60 shadow-2xl glow-burgundy">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold">
+                <span>Flagship Course Package</span>
+                <span aria-hidden="true">·</span>
+                <span class="text-aura-sky">cyberaura.academy/megabundle</span>
               </div>
-              
-              <p id="priceNotice" class="text-xs text-cream-muted mt-2 font-mono leading-relaxed">
-                One-time payment for international learners via Credit/Debit Card (Visa, MasterCard).
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-cream tracking-tight" style="text-wrap: balance;">
+                The CyberAura 15-Module Mega-Bundle (180 Real Digital Assets)
+              </h2>
+              <p class="text-cream-muted text-sm sm:text-base leading-relaxed max-w-2xl">
+                Ready to dive into the full curriculum? Visit our dedicated Mega-Bundle portal to watch the Module 01 sample lecture, explore all 15 technical modules, search the complete 180-asset vault, and enroll for instant lifetime access ($15 USD / PKR 1,000).
               </p>
 
-              <!-- Pakistan EasyPaisa / JazzCash Box -->
-              <div id="pkPaymentDetails" class="hidden mt-4 pt-3.5 border-t border-obsidian-border text-xs text-cream-muted space-y-1.5">
-                <p class="text-gold font-semibold font-mono">EasyPaisa, JazzCash & Local Bank Transfer:</p>
-                <p>Enroll for <strong>PKR 1,000</strong> flat using EasyPaisa, JazzCash, or local bank transfer on our official checkout portal.</p>
-              </div>
-
-            </div>
-
-            <!-- Value Checklist -->
-            <div class="space-y-3 mb-7 text-xs sm:text-sm text-cream-muted">
-              <div class="flex items-start gap-3">
-                <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-                </svg>
-                <span><strong class="text-cream">180 Real Digital Assets</strong> (15 Modules × 12 Assets)</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-                </svg>
-                <span><strong class="text-cream">15 Master Videos + 15 Master Audios</strong> (Complete Overview Tracks)</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-                </svg>
-                <span><strong class="text-cream">75 Technical Blueprint PDFs</strong> (NIST, FIPS, PTES, IAM, Cloud)</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-                </svg>
-                <span><strong class="text-cream">75 Architecture Explainer Videos</strong> (Tactical attack & defense paths)</span>
-              </div>
-              <div class="flex items-start gap-3">
-                <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
-                </svg>
-                <span><strong class="text-cream">Complimentary Practical Labs</strong> upon Phase 2 deployment</span>
+              <!-- Compact Summary Strip -->
+              <div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-cream">
+                <span><strong class="text-gold">15</strong> Master Videos (.mp4)</span>
+                <span>·</span>
+                <span><strong class="text-aura-sky">15</strong> Master Audios (.m4a)</span>
+                <span>·</span>
+                <span><strong class="text-gold">75</strong> PDF Blueprints (.pdf)</span>
+                <span>·</span>
+                <span><strong class="text-aura-magenta">75</strong> Explainer Videos (.mp4)</span>
               </div>
             </div>
 
-            <!-- Primary Checkout Link -->
-            <a 
-              id="buyNowBtn"
-              href="https://sites.google.com/view/cyberaura-mega-bundle/home" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="w-full py-4 px-6 rounded-xl bg-burgundy hover:bg-burgundy-hover text-cream font-extrabold text-center block text-sm sm:text-base tracking-wide uppercase transition-all duration-200 border-2 border-gold shadow-xl hover:shadow-gold/30 active:scale-[0.99]"
-            >
-              Buy Course Now ($15 / PKR 1,000)
-            </a>
-
-            <!-- Sub-CTA Links -->
-            <div class="mt-4 pt-3 border-t border-obsidian-border flex items-center justify-between text-xs text-cream-muted">
-              <button onclick="openModal('contactModal')" class="hover:text-gold underline cursor-pointer">Need Payment Help?</button>
-              <button onclick="openModal('previewModal')" class="text-gold hover:underline font-medium cursor-pointer">
-                Inspect 180 Real Assets →
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <a 
+                href="/megabundle" 
+                onclick="navigateTo('megabundle'); return false;" 
+                class="w-full py-4 px-6 rounded-xl bg-burgundy hover:bg-burgundy-hover border-2 border-gold text-cream font-extrabold text-xs sm:text-sm uppercase tracking-wider text-center shadow-xl hover:shadow-gold/30 transition-all flex items-center justify-center gap-2"
+              >
+                <span>Go to Mega-Bundle Page</span>
+                <span>→</span>
+              </a>
+              <button 
+                type="button"
+                onclick="openModal('previewModal')" 
+                class="w-full py-3 px-5 rounded-xl bg-obsidian-card hover:bg-obsidian border border-gold/40 text-gold font-mono font-semibold text-xs uppercase tracking-wider text-center transition-colors cursor-pointer"
+              >
+                Quick-Search All 180 Files
               </button>
             </div>
 
           </div>
-
         </div>
 
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- The 15 Core Curriculum Modules Section (Aligned with Real 180 Assets) -->
-  <section id="modules" class="py-16 sm:py-24 lg:py-28 bg-obsidian-deep border-b border-obsidian-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto mb-10">
-        <div class="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-2">
-          <span>Complete Technical Roadmap</span>
-          <span aria-hidden="true">·</span>
-          <span>15 Specialized Domains</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-cream mb-4" style="text-wrap: balance;">
-          The 15 Core Curriculum Modules
-        </h2>
-        <p class="text-cream-muted text-sm sm:text-base leading-relaxed">
-          Filter by track below or click any module card to inspect its exact 12 real digital assets (1 Master Video, 1 Master Audio, 5 PDF Blueprints, and 5 Architecture Explainer Videos).
-        </p>
-      </div>
-
-      <!-- Domain Track Filter Bar -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
-        <button type="button" onclick="filterModules('all', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-burgundy text-cream border border-gold transition-all cursor-pointer">
-          All 15 Modules (180 Files)
-        </button>
-        <button type="button" onclick="filterModules('foundations', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian-card text-cream-muted hover:text-cream border border-obsidian-border hover:border-gold/40 transition-all cursor-pointer">
-          Foundations & Systems (01–03)
-        </button>
-        <button type="button" onclick="filterModules('soc-dfir', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian-card text-cream-muted hover:text-cream border border-obsidian-border hover:border-gold/40 transition-all cursor-pointer">
-          SOC, SIEM & DFIR (04, 06, 10, 13)
-        </button>
-        <button type="button" onclick="filterModules('offensive', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian-card text-cream-muted hover:text-cream border border-obsidian-border hover:border-gold/40 transition-all cursor-pointer">
-          VAPT, AppSec & Malware (07–09)
-        </button>
-        <button type="button" onclick="filterModules('cloud-defense', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian-card text-cream-muted hover:text-cream border border-obsidian-border hover:border-gold/40 transition-all cursor-pointer">
-          Cloud, IAM, OT & AI Governance (05, 11–12, 14–15)
-        </button>
-      </div>
-
-      <!-- 15 Real Modules Grid -->
-      <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Upcoming Section 1: Practical Labs Roadmap (Phase 2) -->
+    <section id="practical-labs" class="py-16 sm:py-24 lg:py-28 bg-obsidian-deep border-b border-obsidian-border relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Module 01 -->
-        <div data-track="foundations" onclick="openModuleInspector(1)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 01</span>
-              <span class="text-cream-muted">Foundations · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Network Basics & Modern Protocol Architecture
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Decoding the wire, modern TCP/IP architecture, QUIC bottlenecks, tunnels for legacy TCP, and practical packet analysis.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Network_Basics_for_Hackers.mp4
-            </div>
+        <div class="max-w-3xl mb-12 sm:mb-16">
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-aura-sky mb-2">
+            <span>Upcoming Academy Roadmap · Phase 2</span>
+            <span aria-hidden="true">·</span>
+            <span>In Active Production</span>
           </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-aura-sky">Sample Video Active</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-cream mb-4" style="text-wrap: balance;">
+            Scenario-Based Practical Labs <span class="text-gold font-normal">(Coming Soon)</span>
+          </h2>
+          <p class="text-cream-muted text-base sm:text-lg leading-relaxed">
+            Interactive simulation ranges and packet capture sandboxes are currently being engineered to pair with the 15 core modules. <strong class="text-cream">All students who enroll in the Mega-Bundle receive lifetime access to these labs as a complimentary update upon launch.</strong>
+          </p>
         </div>
 
-        <!-- Module 02 -->
-        <div data-track="foundations" onclick="openModuleInspector(2)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 02</span>
-              <span class="text-cream-muted">Foundations · 12 Real Assets</span>
+        <!-- 6 Lab Ranges Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
+            <div class="flex items-center justify-between text-xs font-mono mb-3">
+              <span class="text-gold font-bold">LAB RANGE 01</span>
+              <span class="text-aura-sky">In Production</span>
             </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Advanced Bash, Kali Linux & Container Security
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Decoding Bash scripts, Kali Linux blueprints, NIST container security, RHEL 10 secure features, and metastable ion erasure.
+            <h3 class="text-base font-bold text-cream mb-2">SIEM Log Ingestion & Threat Hunting Sandbox</h3>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              Live Wazuh and Elastic environment configured to parse real adversarial telemetry. Write custom correlation rules and triage multi-stage intrusion alerts.
             </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Decoding_Bash.mp4
+          </div>
+
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
+            <div class="flex items-center justify-between text-xs font-mono mb-3">
+              <span class="text-gold font-bold">LAB RANGE 02</span>
+              <span class="text-aura-sky">In Production</span>
             </div>
+            <h3 class="text-base font-bold text-cream mb-2">Active Directory Attack Path & Kerberoasting</h3>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              Hands-on domain controller virtual range. Detect ticket-granting service abuse, audit SPN enumeration, and harden enterprise identity boundaries.
+            </p>
           </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
+            <div class="flex items-center justify-between text-xs font-mono mb-3">
+              <span class="text-gold font-bold">LAB RANGE 03</span>
+              <span class="text-aura-sky">In Production</span>
+            </div>
+            <h3 class="text-base font-bold text-cream mb-2">Cloud Incident Response & AWS CloudTrail</h3>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              Simulated cloud breach scenario. Audit IAM privilege escalation, trace unauthorized S3 bucket access, and isolate compromised compute instances.
+            </p>
           </div>
+
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
+            <div class="flex items-center justify-between text-xs font-mono mb-3">
+              <span class="text-gold font-bold">LAB RANGE 04</span>
+              <span class="text-aura-sky">In Production</span>
+            </div>
+            <h3 class="text-base font-bold text-cream mb-2">Deep Packet Forensics & C2 Beacon Extraction</h3>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              Hands-on Wireshark and Zeek analysis on raw malicious PCAP files. Uncover DNS exfiltration channels and encrypted command-and-control intervals.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
+            <div class="flex items-center justify-between text-xs font-mono mb-3">
+              <span class="text-gold font-bold">LAB RANGE 05</span>
+              <span class="text-aura-sky">In Production</span>
+            </div>
+            <h3 class="text-base font-bold text-cream mb-2">Deception Engineering & Canary Decoy Grid</h3>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              Deploy dynamic honeytokens, decoy database tables, and tripwired credentials that fire high-fidelity alerts instantaneously upon attacker touch.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
+            <div class="flex items-center justify-between text-xs font-mono mb-3">
+              <span class="text-gold font-bold">LAB RANGE 06</span>
+              <span class="text-aura-sky">In Production</span>
+            </div>
+            <h3 class="text-base font-bold text-cream mb-2">End-to-End Enterprise Breach Capstone</h3>
+            <p class="text-xs text-cream-muted leading-relaxed">
+              Full-spectrum defender challenge: reconstruct the attack timeline from perimeter exploitation to root-cause containment and executive reporting.
+            </p>
+          </div>
+
         </div>
 
-        <!-- Module 03 -->
-        <div data-track="foundations" onclick="openModuleInspector(3)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 03</span>
-              <span class="text-cream-muted">Foundations · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Cryptography, PKI & FIPS 140-3 Boundaries
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Post-quantum shield, federal TLS guidelines, NIST SP 800-57 key management, FIPS 140-3 boundaries, and digital trust architecture.
+        <!-- Complimentary Upgrade Banner -->
+        <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-obsidian-card via-obsidian-surface to-burgundy-deep/70 border border-gold/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+          <div class="max-w-2xl">
+            <span class="text-xs font-mono text-gold uppercase tracking-wider font-bold">100% Free Practical Upgrade Guarantee</span>
+            <h3 class="text-lg sm:text-xl font-bold text-cream mt-1">Get the Mega-Bundle Today & Lock In All Future Labs</h3>
+            <p class="text-xs sm:text-sm text-cream-muted mt-1.5 leading-relaxed">
+              When you enroll in the CyberAura Mega-Bundle ($15 / PKR 1,000), all upcoming practical labs, PCAP challenges, and walkthroughs are automatically added to your account at zero extra cost.
             </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: FIPS_140-3_Boundaries.mp4
-            </div>
           </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 04 -->
-        <div data-track="soc-dfir" onclick="openModuleInspector(4)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 04</span>
-              <span class="text-cream-muted">SOC & SIEM · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Security Operations (SOC), Incident Response & RF
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Taming the SLED, NIST incident response playbooks, forensic blueprints, NIST SP 800-92 log systems, and Diamond II RF architecture.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Taming_the_SLED.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 05 -->
-        <div data-track="cloud-defense" onclick="openModuleInspector(5)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 05</span>
-              <span class="text-cream-muted">Cloud Defense · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Cloud Security, AI Agents & Zero Trust
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Alert parroting trap, AWS security, SIR-Bench AI forensic evaluation, Zero Trust engineering, and NIST cloud access control.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: The_Alert_Parroting_Trap.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 06 -->
-        <div data-track="soc-dfir" onclick="openModuleInspector(6)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 06</span>
-              <span class="text-cream-muted">DFIR · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Digital Forensics, Memory Analysis & AI Detectives
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Hunting fileless malware, TLS blind spots, observer effect in memory dumps, and GenDFIR incident timeline reconstruction.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Scaling_Truth.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 07 -->
-        <div data-track="offensive" onclick="openModuleInspector(7)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 07</span>
-              <span class="text-cream-muted">VAPT · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Penetration Testing, PTES & Technical Assessments
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              NIST 800-115 assessment blueprints, the PTES framework, PETDet detection performance, and minuscule quantum K-theory.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Re-engineering_the_RPN.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 08 -->
-        <div data-track="offensive" onclick="openModuleInspector(8)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 08</span>
-              <span class="text-cream-muted">AppSec · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Secure Software Pipelines & Systems Architecture
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Diagnosing model failure, NIST SSDF v1, secure SOA blueprints, micro-aquatic analytics, solver architectures, and cosmic forensics.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Diagnosing_Model_Failure.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 09 -->
-        <div data-track="offensive" onclick="openModuleInspector(9)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 09</span>
-              <span class="text-cream-muted">Malware · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Malware Defense, Viscous Fluids & Quantum Shift
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Architecting HiMSNet, NIST malware playbook, quantum shift current, perfect fluids simulation, and debiasing AI models.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Architecting_HiMSNet.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 10 -->
-        <div data-track="soc-dfir" onclick="openModuleInspector(10)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 10</span>
-              <span class="text-cream-muted">Threat Intel · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Cyber Threat Intelligence (CTI) & Autonomous Systems
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Geometry of loss, NIST 800-150 threat intelligence guide, AmbieGen autonomous testing, deep learning constellations, and biometrics.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: The_Geometry_of_Loss.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 11 -->
-        <div data-track="cloud-defense" onclick="openModuleInspector(11)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 11</span>
-              <span class="text-cream-muted">Identity · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Digital Identity, ABAC & Advanced Authentication
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Automating the anomaly, NIST SP 800-63-3 digital identity, enterprise ABAC, Scramblon signatures, and hyperuniformity.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Automating_the_Anomaly.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 12 -->
-        <div data-track="cloud-defense" onclick="openModuleInspector(12)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 12</span>
-              <span class="text-cream-muted">Microservices · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Microservices Security, Kinematic Flow & Systems
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Kinematic signatures, securing microservices, NGC 1850 hidden binaries, Kähler-Ricci flows, and conflict routing solutions.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Kinematic_Signatures_Hidden_Mass.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 13 -->
-        <div data-track="soc-dfir" onclick="openModuleInspector(13)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 13</span>
-              <span class="text-cream-muted">Endpoint & Patch · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Enterprise Patch Management & Applied AI Modeling
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Constraining chaos, enterprise patch management, GraphLayoutLM blueprints, LLMs for particle accelerators, and AI weather forecasting.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Constraining_Chaos.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 14 -->
-        <div data-track="cloud-defense" onclick="openModuleInspector(14)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 14</span>
-              <span class="text-cream-muted">OT & IIoT · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              Manufacturing, Industrial IoT & Cyber-Physical Security
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              The geometry of reality, NISTIR 8183 manufacturing, cyber-physical blueprints, IIoT fault detection, and spacetime blueprints.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: The_Geometry_of_Reality.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
-        </div>
-
-        <!-- Module 15 -->
-        <div data-track="cloud-defense" onclick="openModuleInspector(15)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-4">
-              <span class="text-gold font-bold">MODULE 15</span>
-              <span class="text-cream-muted">AI Risk · 12 Real Assets</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
-              AI Risk Governance, Latent Space & Fluid Dynamics
-            </h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-3">
-              Symmetries in latent space, AI risk management framework, Navier-Stokes decoupling, linear system autoencoders, and noise paradox.
-            </p>
-            <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
-              Master Video: Symmetries_in_the_Latent_Space.mp4
-            </div>
-          </div>
-          <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
-            <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
-          </div>
+          <a href="/megabundle" onclick="navigateTo('megabundle'); return false;" class="w-full md:w-auto text-center shrink-0 px-7 py-3.5 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
+            View Mega-Bundle →
+          </a>
         </div>
 
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- Practical Labs Section -->
-  <section id="practical-labs" class="py-16 sm:py-24 lg:py-28 bg-obsidian border-b border-obsidian-border relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="max-w-3xl mb-12 sm:mb-16">
-        <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-aura-sky mb-2">
-          <span>Curriculum Roadmap Phase 2</span>
-          <span aria-hidden="true">·</span>
-          <span>In Active Development</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-cream mb-4" style="text-wrap: balance;">
-          Scenario-Based Practical Labs <span class="text-gold font-normal">(Coming Soon)</span>
-        </h2>
-        <p class="text-cream-muted text-base sm:text-lg leading-relaxed">
-          Interactive simulation ranges and packet capture sandboxes are currently being engineered to pair with the 15 core modules. <strong class="text-cream">All students who enroll in the launch Mega-Bundle receive lifetime access to these labs as a complimentary update.</strong>
-        </p>
-      </div>
-
-      <!-- 6 Lab Ranges Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Upcoming Section 2: Events & Interactive Webinars -->
+    <section id="events" class="py-16 sm:py-24 lg:py-28 bg-obsidian border-b border-obsidian-border relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
-          <div class="flex items-center justify-between text-xs font-mono mb-3">
-            <span class="text-gold font-bold">LAB RANGE 01</span>
-            <span class="text-aura-sky">In Production</span>
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-6">
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-2">
+              <span>Upcoming Community Sessions</span>
+              <span aria-hidden="true">·</span>
+              <span>Live Briefings</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-cream mb-3" style="text-wrap: balance;">
+              Upcoming Events & Interactive Webinars
+            </h2>
+            <p class="text-cream-muted text-sm sm:text-base">
+              Join live technical briefings, architecture breakdowns, and career Q&A sessions hosted by Touheed Ahmed.
+            </p>
           </div>
-          <h3 class="text-base font-bold text-cream mb-2">SIEM Log Ingestion & Threat Hunting Sandbox</h3>
-          <p class="text-xs text-cream-muted leading-relaxed">
-            Live Wazuh and Elastic environment configured to parse real adversarial telemetry. Write custom correlation rules and triage multi-stage intrusion alerts.
-          </p>
+          <button onclick="openModal('webinarModal')" class="self-start md:self-auto shrink-0 px-6 py-3 rounded-xl bg-obsidian-card hover:bg-obsidian-surface border border-gold/60 text-gold hover:text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2">
+            <span>Reserve Free Seat</span>
+            <span>→</span>
+          </button>
         </div>
 
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
-          <div class="flex items-center justify-between text-xs font-mono mb-3">
-            <span class="text-gold font-bold">LAB RANGE 02</span>
-            <span class="text-aura-sky">In Production</span>
+        <!-- 3 Events Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/40 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-3">
+                <span class="text-gold font-semibold">LIVE WEBINAR</span>
+                <span class="text-cream-muted">Upcoming Session</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream mb-2">Anatomy of an Adversary Breach: From Initial Access to SIEM Detection</h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-4">
+                Step-by-step walkthrough tracing how an attacker pivots from unmonitored port exposure to domain escalation, and how modern SIEMs correlate the forensic trail.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">Free for Community</span>
+              <button onclick="openModal('webinarModal')" class="text-gold font-bold hover:underline cursor-pointer">Register →</button>
+            </div>
           </div>
-          <h3 class="text-base font-bold text-cream mb-2">Active Directory Attack Path & Kerberoasting</h3>
-          <p class="text-xs text-cream-muted leading-relaxed">
-            Hands-on domain controller virtual range. Detect ticket-granting service abuse, audit SPN enumeration, and harden enterprise identity boundaries.
-          </p>
-        </div>
 
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
-          <div class="flex items-center justify-between text-xs font-mono mb-3">
-            <span class="text-gold font-bold">LAB RANGE 03</span>
-            <span class="text-aura-sky">In Production</span>
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/40 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-3">
+                <span class="text-aura-sky font-semibold">TECHNICAL BRIEFING</span>
+                <span class="text-cream-muted">Upcoming Session</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream mb-2">Decoy Architectures: Deploying Dynamic Honeytokens to Trap Attackers</h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-4">
+                Practical session on engineering believable canary credentials, decoy database rows, and tripwire files that alert defenders before exfiltration begins.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">Live Q&A Included</span>
+              <button onclick="openModal('webinarModal')" class="text-gold font-bold hover:underline cursor-pointer">Register →</button>
+            </div>
           </div>
-          <h3 class="text-base font-bold text-cream mb-2">Cloud Incident Response & AWS CloudTrail</h3>
-          <p class="text-xs text-cream-muted leading-relaxed">
-            Simulated cloud breach scenario. Audit IAM privilege escalation, trace unauthorized S3 bucket access, and isolate compromised compute instances.
-          </p>
-        </div>
 
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
-          <div class="flex items-center justify-between text-xs font-mono mb-3">
-            <span class="text-gold font-bold">LAB RANGE 04</span>
-            <span class="text-aura-sky">In Production</span>
+          <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/40 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-3">
+                <span class="text-gold font-semibold">CAREER AMA</span>
+                <span class="text-cream-muted">Upcoming Session</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream mb-2">Breaking Into SOC Operations & DFIR in 2026</h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-4">
+                Direct discussion with Touheed Ahmed on core protocol mastery, interview preparation, and building demonstrable engineering credibility.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">Open Access</span>
+              <button onclick="openModal('webinarModal')" class="text-gold font-bold hover:underline cursor-pointer">Register →</button>
+            </div>
           </div>
-          <h3 class="text-base font-bold text-cream mb-2">Deep Packet Forensics & C2 Beacon Extraction</h3>
-          <p class="text-xs text-cream-muted leading-relaxed">
-            Hands-on Wireshark and Zeek analysis on raw malicious PCAP files. Uncover DNS exfiltration channels and encrypted command-and-control intervals.
-          </p>
-        </div>
 
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
-          <div class="flex items-center justify-between text-xs font-mono mb-3">
-            <span class="text-gold font-bold">LAB RANGE 05</span>
-            <span class="text-aura-sky">In Production</span>
-          </div>
-          <h3 class="text-base font-bold text-cream mb-2">Deception Engineering & Canary Decoy Grid</h3>
-          <p class="text-xs text-cream-muted leading-relaxed">
-            Deploy dynamic honeytokens, decoy database tables, and tripwired credentials that fire high-fidelity alerts instantaneously upon attacker touch.
-          </p>
-        </div>
-
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-aura-cyan/50 transition-colors">
-          <div class="flex items-center justify-between text-xs font-mono mb-3">
-            <span class="text-gold font-bold">LAB RANGE 06</span>
-            <span class="text-aura-sky">In Production</span>
-          </div>
-          <h3 class="text-base font-bold text-cream mb-2">End-to-End Enterprise Breach Capstone</h3>
-          <p class="text-xs text-cream-muted leading-relaxed">
-            Full-spectrum defender challenge: reconstruct the attack timeline from perimeter exploitation to root-cause containment and executive reporting.
-          </p>
         </div>
 
       </div>
+    </section>
 
-      <!-- Complimentary Upgrade Banner -->
-      <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-obsidian-card via-obsidian-surface to-burgundy-deep/70 border border-gold/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
-        <div class="max-w-2xl">
-          <span class="text-xs font-mono text-gold uppercase tracking-wider font-bold">100% Free Practical Upgrade Guarantee</span>
-          <h3 class="text-lg sm:text-xl font-bold text-cream mt-1">Enroll in the 15 Modules Today & Lock In All Future Labs</h3>
-          <p class="text-xs sm:text-sm text-cream-muted mt-1.5 leading-relaxed">
-            When you purchase the CyberAura Mega-Bundle for $15 (or PKR 1,000 in Pakistan), all upcoming practical labs, PCAP challenges, and walkthroughs are automatically added to your access vault at zero extra cost.
-          </p>
+    <!-- About Section: Instructor & Brand Authority -->
+    <section id="about" class="py-16 sm:py-24 lg:py-28 bg-obsidian-deep border-b border-obsidian-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left: Portrait Card (4 Cols) -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="relative w-full max-w-sm rounded-3xl overflow-hidden border border-gold/40 glass-card shadow-2xl p-3 glow-gold-hover transition-all">
+              <div class="aspect-square rounded-2xl overflow-hidden bg-obsidian-surface relative">
+                <img 
+                  src="/src/assets/images/instructor_cyber_lab_1792049509060.jpg" 
+                  alt="Touheed Ahmed - Lead Cybersecurity Instructor & Founder at CyberAura" 
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; document.getElementById('instructorFallback').style.display='flex';"
+                />
+                <div id="instructorFallback" class="hidden absolute inset-0 bg-obsidian-surface flex-col items-center justify-center p-6 text-center">
+                  <div class="w-16 h-16 rounded-full bg-burgundy flex items-center justify-center text-gold text-2xl font-bold mb-3">TA</div>
+                  <h4 class="font-bold text-cream">Touheed Ahmed</h4>
+                  <p class="text-xs text-gold">CyberAura Founder</p>
+                </div>
+              </div>
+              
+              <div class="p-4 text-center">
+                <h3 class="text-xl font-bold text-cream">Touheed Ahmed</h3>
+                <p class="text-xs font-mono text-gold tracking-wide mt-0.5">Founder & Lead Security Architect</p>
+                <p class="text-xs text-cream-muted mt-2">Network Security · Digital Forensics · Cloud Defense</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Editorial Bio (8 Cols) -->
+          <div class="lg:col-span-8 space-y-6">
+            
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold">
+              <span>Founder & Lead Instructor</span>
+              <span aria-hidden="true">·</span>
+              <span>cyberaura.academy</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-cream leading-tight" style="text-wrap: balance;">
+              Building Uncompromising Security Foundations from the Protocol Up
+            </h2>
+
+            <p class="text-cream-muted text-base sm:text-lg leading-relaxed">
+              At <strong class="text-cream">CyberAura</strong>, our mission is to build rock-solid foundational security engineering skills for aspiring defenders and seasoned security practitioners alike. Founded by <strong class="text-cream">Touheed Ahmed</strong>, CyberAura delivers an uncompromising curriculum covering network packet behavior, cloud posture, and forensic investigation.
+            </p>
+
+            <p class="text-cream-muted text-sm sm:text-base leading-relaxed">
+              Specializing in <strong class="text-cream">Network Security, Digital Forensics, and Active Cloud Defense</strong>, Touheed structured the 180-Asset Cybersecurity Mega-Bundle so every learner masters the intricate architectural blueprints, communication flows, and threat models before stepping into live adversary combat.
+            </p>
+
+            <!-- Official Links -->
+            <div class="pt-3 flex flex-wrap gap-3.5 items-center">
+              
+              <a 
+                href="https://www.linkedin.com/in/touheedahmed" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="px-5 py-3 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-cream text-xs font-semibold flex items-center gap-3 transition-colors"
+              >
+                <svg class="w-5 h-5 text-[#0A66C2] shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                <div>
+                  <span class="block text-cream">Touheed Ahmed</span>
+                  <span class="text-[11px] text-cream-muted font-mono">Personal LinkedIn ↗</span>
+                </div>
+              </a>
+
+              <a 
+                href="https://www.linkedin.com/company/cyberaura" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="px-5 py-3 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-cream text-xs font-semibold flex items-center gap-3 transition-colors"
+              >
+                <div class="w-5 h-5 rounded bg-black flex items-center justify-center p-0.5 shrink-0">
+                  <img src="/src/assets/images/cyberaura_logo.svg" alt="CyberAura" class="w-full h-full object-contain" />
+                </div>
+                <div>
+                  <span class="block text-cream">CyberAura Academy</span>
+                  <span class="text-[11px] text-cream-muted font-mono">Company LinkedIn ↗</span>
+                </div>
+              </a>
+
+              <a 
+                href="/megabundle" 
+                onclick="navigateTo('megabundle'); return false;" 
+                class="px-5 py-3 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream text-xs font-mono font-bold transition-colors"
+              >
+                Explore Mega-Bundle →
+              </a>
+
+            </div>
+
+          </div>
+
         </div>
-        <a href="https://sites.google.com/view/cyberaura-mega-bundle/home" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto text-center shrink-0 px-7 py-3.5 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider transition-all shadow-lg">
-          Lock In Launch Access ($15 / PKR 1,000)
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       VIEW 2: MEGA-BUNDLE DEDICATED PORTAL (cyberaura.academy/megabundle)
+       Contains: Mega-Bundle Sub-Nav, Pricing & Vault Architecture,
+       Sample Lecture Video Showcase, All 15 Curriculum Modules Catalog
+       ========================================================================= -->
+  <div id="megaBundleView" class="hidden">
+
+    <!-- Sub-Navigation & Breadcrumb Bar for /megabundle -->
+    <div class="bg-obsidian-deep border-b border-obsidian-border py-3 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2 font-mono">
+          <a href="/" onclick="navigateTo('home'); return false;" class="text-cream-muted hover:text-gold transition-colors">cyberaura.academy</a>
+          <span class="text-obsidian-border">/</span>
+          <span class="text-gold font-bold">megabundle</span>
+        </div>
+
+        <div class="hidden md:flex items-center gap-5 font-mono text-cream-muted">
+          <a href="#featured-course" onclick="navigateTo('megabundle', 'featured-course'); return false;" class="hover:text-gold transition-colors">Bundle & Pricing</a>
+          <span>·</span>
+          <a href="#sample-lecture" onclick="navigateTo('megabundle', 'sample-lecture'); return false;" class="hover:text-gold transition-colors">Mod 01 Sample Lecture</a>
+          <span>·</span>
+          <a href="#modules" onclick="navigateTo('megabundle', 'modules'); return false;" class="hover:text-gold transition-colors">15 Modules (180 Assets)</a>
+          <span>·</span>
+          <button onclick="openModal('previewModal')" class="text-aura-sky hover:underline cursor-pointer">Search 180 Files</button>
+        </div>
+
+        <a href="/" onclick="navigateTo('home'); return false;" class="font-mono text-gold hover:text-gold-light flex items-center gap-1.5 transition-colors">
+          <span>← Back to Academy Home</span>
         </a>
       </div>
-
     </div>
-  </section>
 
-  <!-- Events & Interactive Webinars Section -->
-  <section id="events" class="py-16 sm:py-24 lg:py-28 bg-obsidian-deep border-b border-obsidian-border relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-6">
-        <div class="max-w-2xl">
-          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-2">
-            <span>Community Knowledge Sharing</span>
-            <span aria-hidden="true">·</span>
-            <span>Live Briefings</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-cream mb-3" style="text-wrap: balance;">
-            Events & Interactive Webinars
-          </h2>
-          <p class="text-cream-muted text-sm sm:text-base">
-            Join live technical briefings, architecture breakdowns, and career Q&A sessions hosted by Touheed Ahmed.
-          </p>
-        </div>
-        <button onclick="openModal('webinarModal')" class="self-start md:self-auto shrink-0 px-6 py-3 rounded-xl bg-obsidian-card hover:bg-obsidian-surface border border-gold/60 text-gold hover:text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2">
-          <span>Reserve Free Seat</span>
-          <span>→</span>
-        </button>
-      </div>
-
-      <!-- 3 Events Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Mega-Bundle Hero, Vault Architecture & Dynamic Pricing -->
+    <section id="featured-course" class="py-12 sm:py-20 lg:py-24 cyber-grid-pattern border-b border-obsidian-border relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/40 transition-colors flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-3">
-              <span class="text-gold font-semibold">LIVE WEBINAR</span>
-              <span class="text-cream-muted">Upcoming Session</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream mb-2">Anatomy of an Adversary Breach: From Initial Access to SIEM Detection</h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-4">
-              Step-by-step walkthrough tracing how an attacker pivots from unmonitored port exposure to domain escalation, and how modern SIEMs correlate the forensic trail.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">Free for Community</span>
-            <button onclick="openModal('webinarModal')" class="text-gold font-bold hover:underline cursor-pointer">Register →</button>
-          </div>
-        </div>
-
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/40 transition-colors flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-3">
-              <span class="text-aura-sky font-semibold">TECHNICAL BRIEFING</span>
-              <span class="text-cream-muted">Upcoming Session</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream mb-2">Decoy Architectures: Deploying Dynamic Honeytokens to Trap Attackers</h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-4">
-              Practical session on engineering believable canary credentials, decoy database rows, and tripwire files that alert defenders before exfiltration begins.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">Live Q&A Included</span>
-            <button onclick="openModal('webinarModal')" class="text-gold font-bold hover:underline cursor-pointer">Register →</button>
-          </div>
-        </div>
-
-        <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/40 transition-colors flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-mono mb-3">
-              <span class="text-gold font-semibold">CAREER AMA</span>
-              <span class="text-cream-muted">Upcoming Session</span>
-            </div>
-            <h3 class="text-lg font-bold text-cream mb-2">Breaking Into SOC Operations & DFIR in 2026</h3>
-            <p class="text-xs text-cream-muted leading-relaxed mb-4">
-              Direct discussion with Touheed Ahmed on core protocol mastery, interview preparation, and building demonstrable engineering credibility.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-            <span class="text-cream-muted">Open Access</span>
-            <button onclick="openModal('webinarModal')" class="text-gold font-bold hover:underline cursor-pointer">Register →</button>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- About Section: Instructor & Brand Authority -->
-  <section id="about" class="py-16 sm:py-24 lg:py-28 bg-obsidian border-b border-obsidian-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        
-        <!-- Left: Portrait Card (4 Cols) -->
-        <div class="lg:col-span-4 flex justify-center">
-          <div class="relative w-full max-w-sm rounded-3xl overflow-hidden border border-gold/40 glass-card shadow-2xl p-3 glow-gold-hover transition-all">
-            <div class="aspect-square rounded-2xl overflow-hidden bg-obsidian-surface relative">
-              <img 
-                src="/src/assets/images/instructor_cyber_lab_1792049509060.jpg" 
-                alt="Touheed Ahmed - Lead Cybersecurity Instructor & Founder at CyberAura" 
-                referrerpolicy="no-referrer"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none'; document.getElementById('instructorFallback').style.display='flex';"
-              />
-              <div id="instructorFallback" class="hidden absolute inset-0 bg-obsidian-surface flex-col items-center justify-center p-6 text-center">
-                <div class="w-16 h-16 rounded-full bg-burgundy flex items-center justify-center text-gold text-2xl font-bold mb-3">TA</div>
-                <h4 class="font-bold text-cream">Touheed Ahmed</h4>
-                <p class="text-xs text-gold">CyberAura Founder</p>
-              </div>
-            </div>
-            
-            <div class="p-4 text-center">
-              <h3 class="text-xl font-bold text-cream">Touheed Ahmed</h3>
-              <p class="text-xs font-mono text-gold tracking-wide mt-0.5">Founder & Lead Security Architect</p>
-              <p class="text-xs text-cream-muted mt-2">Network Security · Digital Forensics · Cloud Defense</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Editorial Bio (8 Cols) -->
-        <div class="lg:col-span-8 space-y-6">
-          
-          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold">
-            <span>Leadership & Academy Pedagogy</span>
+        <div class="max-w-3xl mb-10 sm:mb-14">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-3">
+            <span>Official Course Portal</span>
             <span aria-hidden="true">·</span>
-            <span>cyberaura.academy</span>
+            <span class="text-aura-sky">15 Core Modules</span>
+            <span aria-hidden="true">·</span>
+            <span>180 Verified Digital Assets</span>
           </div>
-
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-cream leading-tight" style="text-wrap: balance;">
-            Building Uncompromising Security Foundations from the Protocol Up
-          </h2>
-
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-cream mb-4" style="text-wrap: balance;">
+            CyberAura Mega-Bundle & 15-Module Curriculum
+          </h1>
           <p class="text-cream-muted text-base sm:text-lg leading-relaxed">
-            At <strong class="text-cream">CyberAura</strong>, our mission is to build rock-solid foundational security engineering skills for aspiring defenders and seasoned security practitioners alike. Founded by <strong class="text-cream">Touheed Ahmed</strong>, CyberAura delivers an uncompromising curriculum covering network packet behavior, cloud posture, and forensic investigation.
+            The complete cybersecurity vault engineered for defenders, SOC analysts, and security practitioners. Across 15 core technical disciplines, every single module delivers 12 real, structured digital assets (180 total files) plus complimentary access to Phase 2 Practical Labs.
           </p>
+        </div>
 
-          <p class="text-cream-muted text-sm sm:text-base leading-relaxed">
-            Specializing in <strong class="text-cream">Network Security, Digital Forensics, and Active Cloud Defense</strong>, Touheed structured the 180-Asset Cybersecurity Mega-Bundle so every learner masters the intricate architectural blueprints, communication flows, and threat models before stepping into live adversary combat.
-          </p>
-
-          <!-- Official Links -->
-          <div class="pt-3 flex flex-wrap gap-3.5 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          
+          <!-- Left Column: Vault Architecture Breakdown (7 Cols) -->
+          <div class="lg:col-span-7 space-y-6">
             
-            <a 
-              href="https://www.linkedin.com/in/touheedahmed" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="px-5 py-3 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-cream text-xs font-semibold flex items-center gap-3 transition-colors"
-            >
-              <svg class="w-5 h-5 text-[#0A66C2] shrink-0" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-              <div>
-                <span class="block text-cream">Touheed Ahmed</span>
-                <span class="text-[11px] text-cream-muted font-mono">Personal LinkedIn ↗</span>
+            <div class="p-6 sm:p-8 rounded-3xl glass-card border border-obsidian-border">
+              
+              <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between pb-6 border-b border-obsidian-border">
+                <div>
+                  <span class="text-xs font-mono text-gold uppercase tracking-wider block mb-1">Standardized Learning Architecture</span>
+                  <h2 class="text-xl sm:text-2xl font-bold text-cream">180 Real Digital Learning Assets</h2>
+                  <p class="text-xs text-cream-muted mt-0.5 font-mono">15 Modules × 12 Assets Per Module = 180 Total Files</p>
+                </div>
+                <button onclick="openModal('previewModal')" class="px-4 py-2.5 rounded-xl bg-obsidian-surface border border-gold/50 text-gold hover:bg-gold hover:text-obsidian text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Browse All 180 Files</span>
+                </button>
               </div>
-            </a>
 
-            <a 
-              href="https://www.linkedin.com/company/cyberaura" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="px-5 py-3 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-cream text-xs font-semibold flex items-center gap-3 transition-colors"
-            >
-              <div class="w-5 h-5 rounded bg-black flex items-center justify-center p-0.5 shrink-0">
-                <img src="/src/assets/images/cyberaura_logo.svg" alt="CyberAura" class="w-full h-full object-contain" />
-              </div>
-              <div>
-                <span class="block text-cream">CyberAura Academy</span>
-                <span class="text-[11px] text-cream-muted font-mono">Company LinkedIn ↗</span>
-              </div>
-            </a>
+              <div class="mt-6">
+                <h3 class="text-xs font-mono uppercase tracking-wider text-cream-muted mb-4">Inside Every Single Module (12 Assets):</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  
+                  <div class="p-4 rounded-2xl bg-obsidian-surface/80 border border-obsidian-border flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-xl bg-burgundy/60 border border-gold/40 flex items-center justify-center text-gold font-bold font-mono text-sm shrink-0">
+                      1
+                    </div>
+                    <div>
+                      <h4 class="text-sm font-bold text-cream">Master Video Lecture</h4>
+                      <p class="text-xs text-cream-muted mt-1 leading-relaxed"><span class="font-mono text-gold">00_Master_Video_...mp4</span>: Full-length structured master presentation.</p>
+                    </div>
+                  </div>
 
-            <button 
-              onclick="openModal('contactModal')" 
-              class="px-5 py-3 rounded-xl bg-obsidian-card hover:bg-obsidian-surface border border-gold/40 text-gold text-xs font-mono font-semibold transition-colors cursor-pointer"
-            >
-              Direct Inquiry →
-            </button>
+                  <div class="p-4 rounded-2xl bg-obsidian-surface/80 border border-obsidian-border flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-xl bg-aura-cyan/20 border border-aura-cyan/40 flex items-center justify-center text-aura-sky font-bold font-mono text-sm shrink-0">
+                      1
+                    </div>
+                    <div>
+                      <h4 class="text-sm font-bold text-cream">Master Audio Breakdown</h4>
+                      <p class="text-xs text-cream-muted mt-1 leading-relaxed"><span class="font-mono text-aura-sky">00_Master_Audio_...m4a</span>: Deep audio track for commute and spaced review.</p>
+                    </div>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-obsidian-surface/80 border border-obsidian-border flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-bold font-mono text-sm shrink-0">
+                      5
+                    </div>
+                    <div>
+                      <h4 class="text-sm font-bold text-cream">PDF Technical Blueprints</h4>
+                      <p class="text-xs text-cream-muted mt-1 leading-relaxed"><span class="font-mono text-gold">01_Doc_... to 05_Doc_...pdf</span>: Blueprints, NIST standards, and playbooks.</p>
+                    </div>
+                  </div>
+
+                  <div class="p-4 rounded-2xl bg-obsidian-surface/80 border border-obsidian-border flex items-start gap-3.5">
+                    <div class="w-9 h-9 rounded-xl bg-aura-magenta/20 border border-aura-magenta/40 flex items-center justify-center text-aura-magenta font-bold font-mono text-sm shrink-0">
+                      5
+                    </div>
+                    <div>
+                      <h4 class="text-sm font-bold text-cream">Architecture Explainer Videos</h4>
+                      <p class="text-xs text-cream-muted mt-1 leading-relaxed"><span class="font-mono text-aura-magenta">01_Video_... to 05_Video_...mp4</span>: Targeted tactical walkthroughs.</p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Quick Navigation Jumps inside Mega-Bundle -->
+              <div class="mt-6 pt-5 border-t border-obsidian-border flex flex-wrap items-center justify-between gap-4">
+                <a href="#sample-lecture" onclick="navigateTo('megabundle', 'sample-lecture'); return false;" class="text-xs font-mono text-aura-sky hover:underline flex items-center gap-1.5">
+                  <span>↓ Watch Module 01 Sample Lecture</span>
+                </a>
+                <a href="#modules" onclick="navigateTo('megabundle', 'modules'); return false;" class="text-xs font-mono text-gold hover:underline flex items-center gap-1.5">
+                  <span>↓ Explore All 15 Modules below</span>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Right Column: Dynamic Currency & Checkout Card (5 Cols) -->
+          <div id="checkout-card" class="lg:col-span-5 lg:sticky lg:top-28">
+            
+            <div class="p-6 sm:p-8 rounded-3xl bg-obsidian-card border-2 border-gold/70 shadow-2xl relative overflow-hidden glow-burgundy">
+              
+              <div class="mb-6">
+                <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                  <span class="uppercase tracking-widest text-gold font-semibold">Lifetime Vault Access</span>
+                  <span class="text-emerald-400">Instant Digital Delivery</span>
+                </div>
+                <h2 class="text-2xl font-black text-cream mt-2">CyberAura Mega-Bundle</h2>
+                <p class="text-xs sm:text-sm text-cream-muted mt-1">15 Core Modules · 180 Real Assets · Future Labs</p>
+              </div>
+
+              <!-- Interactive Currency Switcher -->
+              <div class="p-5 rounded-2xl bg-obsidian-surface border border-obsidian-border mb-6">
+                
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span class="text-xs text-cream-muted font-medium">Select Your Region / Currency:</span>
+                  <div class="inline-flex rounded-xl bg-obsidian p-1 border border-obsidian-border text-xs">
+                    <button id="btnUSD" type="button" onclick="setCurrency('USD')" class="px-3 py-1.5 rounded-lg font-semibold transition-all bg-burgundy text-cream border border-gold/50 cursor-pointer">
+                      Global / USD ($)
+                    </button>
+                    <button id="btnPKR" type="button" onclick="setCurrency('PKR')" class="px-3 py-1.5 rounded-lg font-semibold transition-all text-cream-muted hover:text-cream cursor-pointer">
+                      Pakistan / PKR (₨)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dynamic Price Display -->
+                <div class="flex flex-wrap items-baseline gap-3 mb-1">
+                  <span id="priceDisplay" class="text-4xl sm:text-5xl font-black font-mono text-gold tabular-nums">$15</span>
+                  <span id="discountBadge" class="hidden text-xs font-mono text-emerald-400">
+                    · Subsidized Pakistan Community Rate
+                  </span>
+                </div>
+                
+                <p id="priceNotice" class="text-xs text-cream-muted mt-2 font-mono leading-relaxed">
+                  One-time payment for international learners via Credit/Debit Card (Visa, MasterCard).
+                </p>
+
+                <!-- Pakistan EasyPaisa / JazzCash Box -->
+                <div id="pkPaymentDetails" class="hidden mt-4 pt-3.5 border-t border-obsidian-border text-xs text-cream-muted space-y-1.5">
+                  <p class="text-gold font-semibold font-mono">EasyPaisa, JazzCash & Local Bank Transfer:</p>
+                  <p>Enroll for <strong>PKR 1,000</strong> flat using EasyPaisa, JazzCash, or local bank transfer on our official checkout portal.</p>
+                </div>
+
+              </div>
+
+              <!-- Value Checklist -->
+              <div class="space-y-3 mb-7 text-xs sm:text-sm text-cream-muted">
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                  </svg>
+                  <span><strong class="text-cream">180 Real Digital Assets</strong> (15 Modules × 12 Assets)</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                  </svg>
+                  <span><strong class="text-cream">15 Master Videos + 15 Master Audios</strong> (Complete Overview Tracks)</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                  </svg>
+                  <span><strong class="text-cream">75 Technical Blueprint PDFs</strong> (NIST, FIPS, PTES, IAM, Cloud)</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                  </svg>
+                  <span><strong class="text-cream">75 Architecture Explainer Videos</strong> (Tactical attack & defense paths)</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+                  </svg>
+                  <span><strong class="text-cream">Complimentary Practical Labs</strong> upon Phase 2 deployment</span>
+                </div>
+              </div>
+
+              <!-- Primary Checkout Link -->
+              <a 
+                id="buyNowBtn"
+                href="https://sites.google.com/view/cyberaura-mega-bundle/home" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="w-full py-4 px-6 rounded-xl bg-burgundy hover:bg-burgundy-hover text-cream font-extrabold text-center block text-sm sm:text-base tracking-wide uppercase transition-all duration-200 border-2 border-gold shadow-xl hover:shadow-gold/30 active:scale-[0.99]"
+              >
+                Buy Course Now ($15 / PKR 1,000)
+              </a>
+
+              <!-- Sub-CTA Links -->
+              <div class="mt-4 pt-3 border-t border-obsidian-border flex items-center justify-between text-xs text-cream-muted">
+                <button onclick="openModal('contactModal')" class="hover:text-gold underline cursor-pointer">Need Payment Help?</button>
+                <button onclick="openModal('previewModal')" class="text-gold hover:underline font-medium cursor-pointer">
+                  Inspect 180 Real Assets →
+                </button>
+              </div>
+
+            </div>
 
           </div>
 
         </div>
 
       </div>
+    </section>
 
-    </div>
-  </section>
+    <!-- Sample Video Showcase Section (Inside Mega-Bundle Page) -->
+    <section id="sample-lecture" class="py-16 sm:py-24 bg-obsidian-deep border-b border-obsidian-border relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div class="max-w-3xl">
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-aura-sky mb-2">
+              <span>Sample Lecture Showcase</span>
+              <span aria-hidden="true">·</span>
+              <span>Module 01 Full Preview</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-cream tracking-tight" style="text-wrap: balance;">
+              Module 01: Network Basics for Hackers & Protocol Architecture
+            </h2>
+            <p class="text-cream-muted text-sm sm:text-base mt-2 leading-relaxed">
+              Featured Asset: <span class="font-mono text-gold">00_Master_Video_Overview_Network_Basics_for_Hackers.mp4</span>. Dissecting packet analysis, OSI vs TCP/IP encapsulation, QUIC bottlenecks, and Layer 2 ARP spoofing attacks. Use the chapter buttons below to jump directly to key segments.
+            </p>
+          </div>
+          <button onclick="openModuleInspector(1)" class="self-start md:self-auto shrink-0 px-4 py-2.5 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-gold/40 text-gold text-xs font-mono font-semibold transition-colors cursor-pointer">
+            Inspect Module 01 (All 12 Real Assets) →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Video Player Column (8 Cols) -->
+          <div class="lg:col-span-8 rounded-2xl overflow-hidden border border-obsidian-border bg-obsidian-card shadow-2xl">
+            
+            <div class="px-4 sm:px-5 py-3.5 bg-obsidian-surface border-b border-obsidian-border flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="font-mono text-gold font-bold shrink-0">MOD-01</span>
+                <span class="text-obsidian-border" aria-hidden="true">|</span>
+                <span id="activeChapterLabel" class="font-medium text-cream truncate">00_Master_Video_Overview_Network_Basics_for_Hackers.mp4</span>
+              </div>
+              <span class="font-mono text-aura-sky shrink-0 hidden sm:inline">1080p Stream</span>
+            </div>
+
+            <div class="relative aspect-video bg-black w-full overflow-hidden">
+              <iframe 
+                id="youtubeLectureFrame"
+                src="https://www.youtube.com/embed/GiEET1j6B5Q?rel=0" 
+                title="CyberAura Module 1 Sample Lecture" 
+                class="w-full h-full border-0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <div class="p-4 sm:p-5 bg-obsidian-surface border-t border-obsidian-border">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-mono text-gold uppercase tracking-wider font-semibold">Interactive Lecture Chapters (Click to Jump):</span>
+                <span class="text-[11px] font-mono text-cream-muted">4 Timestamp Markers</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
+                <button onclick="seekYouTubeChapter(0, '00:00 — The Hacker Myth & Protocol Reality', this)" class="chapter-btn p-3 rounded-xl bg-burgundy/40 border border-gold text-left text-cream transition-all cursor-pointer">
+                  <span class="text-gold font-mono font-bold tabular-nums block mb-0.5">00:00</span>
+                  <span class="font-semibold block truncate">The Hacker Myth</span>
+                </button>
+                <button onclick="seekYouTubeChapter(32, '00:32 — OSI Model vs TCP/IP Stack', this)" class="chapter-btn p-3 rounded-xl bg-obsidian-card hover:bg-obsidian border border-obsidian-border hover:border-gold/50 text-left text-cream-muted hover:text-cream transition-all cursor-pointer">
+                  <span class="text-gold font-mono font-bold tabular-nums block mb-0.5">00:32</span>
+                  <span class="font-semibold block truncate">OSI vs TCP/IP Stack</span>
+                </button>
+                <button onclick="seekYouTubeChapter(95, '01:35 — Port Scanning & Nmap Recon', this)" class="chapter-btn p-3 rounded-xl bg-obsidian-card hover:bg-obsidian border border-obsidian-border hover:border-gold/50 text-left text-cream-muted hover:text-cream transition-all cursor-pointer">
+                  <span class="text-gold font-mono font-bold tabular-nums block mb-0.5">01:35</span>
+                  <span class="font-semibold block truncate">Port Scanning & Nmap</span>
+                </button>
+                <button onclick="seekYouTubeChapter(217, '03:37 — ARP Spoofing & MITM Mechanics', this)" class="chapter-btn p-3 rounded-xl bg-obsidian-card hover:bg-obsidian border border-obsidian-border hover:border-gold/50 text-left text-cream-muted hover:text-cream transition-all cursor-pointer">
+                  <span class="text-gold font-mono font-bold tabular-nums block mb-0.5">03:37</span>
+                  <span class="font-semibold block truncate">ARP Spoofing & MITM</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Syllabus Outcomes & Asset Bundle Column (4 Cols) -->
+          <div class="lg:col-span-4 space-y-5">
+            
+            <div class="p-6 rounded-2xl glass-card border border-obsidian-border">
+              <h3 class="text-xs font-mono text-gold uppercase tracking-wider font-semibold mb-4">Module 01 Core Documents & Topics</h3>
+              <ul class="space-y-3.5 text-xs sm:text-sm text-cream-muted">
+                <li class="flex items-start gap-3">
+                  <span class="text-aura-sky font-bold font-mono tabular-nums mt-0.5">01.</span>
+                  <span><strong class="text-cream">01_Doc_Tactical_Network_Architecture.pdf</strong>: Moving past high-level abstractions down to raw packet streams.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-aura-sky font-bold font-mono tabular-nums mt-0.5">02.</span>
+                  <span><strong class="text-cream">02_Doc_Decoding_the_Wire.pdf</strong>: Frame headers, encapsulation, and packet inspection.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-aura-sky font-bold font-mono tabular-nums mt-0.5">03.</span>
+                  <span><strong class="text-cream">03_Doc_Modern_TCP_IP_Architecture.pdf</strong>: SYN/ACK handshakes, buffers, and window scaling.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-aura-sky font-bold font-mono tabular-nums mt-0.5">04.</span>
+                  <span><strong class="text-cream">00_Master_Audio_Overview_Why_QUIC_Chokes.m4a</strong>: Deep audio breakdown of UDP-based QUIC tunnels and throughput bottlenecks.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-obsidian-surface via-obsidian-card to-burgundy-deep/50 border border-gold/40 shadow-xl">
+              <div class="flex items-center justify-between text-xs font-mono text-gold mb-1">
+                <span>MODULE 01 ASSET PACK</span>
+                <span>12 VERIFIED FILES</span>
+              </div>
+              <h4 class="text-base font-bold text-cream mb-2">1 Master Video · 1 Audio · 5 PDFs · 5 Explainers</h4>
+              <p class="text-xs text-cream-muted leading-relaxed mb-5">
+                Every module in the CyberAura curriculum delivers this exact 12-asset blueprint so you can watch, listen, and review architecture diagrams anywhere.
+              </p>
+              <a href="#checkout-card" onclick="navigateTo('megabundle', 'checkout-card'); return false;" class="w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider text-center block transition-all shadow-md">
+                Unlock All 180 Assets ($15 / PKR 1,000)
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- The 15 Core Curriculum Modules Section (Inside Mega-Bundle Page) -->
+    <section id="modules" class="py-16 sm:py-24 lg:py-28 bg-obsidian border-b border-obsidian-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <div class="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-2">
+            <span>Complete Mega-Bundle Syllabus</span>
+            <span aria-hidden="true">·</span>
+            <span>15 Specialized Domains</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-cream mb-4" style="text-wrap: balance;">
+            The 15 Core Curriculum Modules (180 Real Assets)
+          </h2>
+          <p class="text-cream-muted text-sm sm:text-base leading-relaxed">
+            Filter by track below or click any module card to inspect its exact 12 real digital assets (1 Master Video, 1 Master Audio, 5 PDF Blueprints, and 5 Architecture Explainer Videos).
+          </p>
+        </div>
+
+        <!-- Domain Track Filter Bar -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-10">
+          <button type="button" onclick="filterModules('all', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-burgundy text-cream border border-gold transition-all cursor-pointer">
+            All 15 Modules (180 Files)
+          </button>
+          <button type="button" onclick="filterModules('foundations', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian-card text-cream-muted hover:text-cream border border-obsidian-border hover:border-gold/40 transition-all cursor-pointer">
+            Foundations & Systems (01–03)
+          </button>
+          <button type="button" onclick="filterModules('soc-dfir', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian-card text-cream-muted hover:text-cream border border-obsidian-border hover:border-gold/40 transition-all cursor-pointer">
+            SOC, SIEM & DFIR (04, 06, 10, 13)
+          </button>
+          <button type="button" onclick="filterModules('offensive', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian-card text-cream-muted hover:text-cream border border-obsidian-border hover:border-gold/40 transition-all cursor-pointer">
+            VAPT, AppSec & Malware (07–09)
+          </button>
+          <button type="button" onclick="filterModules('cloud-defense', this)" class="module-filter-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-obsidian-card text-cream-muted hover:text-cream border border-obsidian-border hover:border-gold/40 transition-all cursor-pointer">
+            Cloud, IAM, OT & AI Governance (05, 11–12, 14–15)
+          </button>
+        </div>
+
+        <!-- 15 Real Modules Grid -->
+        <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Module 01 -->
+          <div data-track="foundations" onclick="openModuleInspector(1)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 01</span>
+                <span class="text-cream-muted">Foundations · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Network Basics & Modern Protocol Architecture
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Decoding the wire, modern TCP/IP architecture, QUIC bottlenecks, tunnels for legacy TCP, and practical packet analysis.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Network_Basics_for_Hackers.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-aura-sky">Sample Video Active</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 02 -->
+          <div data-track="foundations" onclick="openModuleInspector(2)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 02</span>
+                <span class="text-cream-muted">Foundations · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Advanced Bash, Kali Linux & Container Security
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Decoding Bash scripts, Kali Linux blueprints, NIST container security, RHEL 10 secure features, and metastable ion erasure.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Decoding_Bash.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 03 -->
+          <div data-track="foundations" onclick="openModuleInspector(3)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 03</span>
+                <span class="text-cream-muted">Foundations · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Cryptography, PKI & FIPS 140-3 Boundaries
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Post-quantum shield, federal TLS guidelines, NIST SP 800-57 key management, FIPS 140-3 boundaries, and digital trust architecture.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: FIPS_140-3_Boundaries.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 04 -->
+          <div data-track="soc-dfir" onclick="openModuleInspector(4)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 04</span>
+                <span class="text-cream-muted">SOC & SIEM · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Security Operations (SOC), Incident Response & RF
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Taming the SLED, NIST incident response playbooks, forensic blueprints, NIST SP 800-92 log systems, and Diamond II RF architecture.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Taming_the_SLED.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 05 -->
+          <div data-track="cloud-defense" onclick="openModuleInspector(5)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 05</span>
+                <span class="text-cream-muted">Cloud Defense · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Cloud Security, AI Agents & Zero Trust
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Alert parroting trap, AWS security, SIR-Bench AI forensic evaluation, Zero Trust engineering, and NIST cloud access control.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: The_Alert_Parroting_Trap.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 06 -->
+          <div data-track="soc-dfir" onclick="openModuleInspector(6)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 06</span>
+                <span class="text-cream-muted">DFIR · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Digital Forensics, Memory Analysis & AI Detectives
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Hunting fileless malware, TLS blind spots, observer effect in memory dumps, and GenDFIR incident timeline reconstruction.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Scaling_Truth.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 07 -->
+          <div data-track="offensive" onclick="openModuleInspector(7)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 07</span>
+                <span class="text-cream-muted">VAPT · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Penetration Testing, PTES & Technical Assessments
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                NIST 800-115 assessment blueprints, the PTES framework, PETDet detection performance, and minuscule quantum K-theory.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Re-engineering_the_RPN.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 08 -->
+          <div data-track="offensive" onclick="openModuleInspector(8)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 08</span>
+                <span class="text-cream-muted">AppSec · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Secure Software Pipelines & Systems Architecture
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Diagnosing model failure, NIST SSDF v1, secure SOA blueprints, micro-aquatic analytics, solver architectures, and cosmic forensics.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Diagnosing_Model_Failure.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 09 -->
+          <div data-track="offensive" onclick="openModuleInspector(9)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 09</span>
+                <span class="text-cream-muted">Malware · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Malware Defense, Viscous Fluids & Quantum Shift
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Architecting HiMSNet, NIST malware playbook, quantum shift current, perfect fluids simulation, and debiasing AI models.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Architecting_HiMSNet.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 10 -->
+          <div data-track="soc-dfir" onclick="openModuleInspector(10)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 10</span>
+                <span class="text-cream-muted">Threat Intel · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Cyber Threat Intelligence (CTI) & Autonomous Systems
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Geometry of loss, NIST 800-150 threat intelligence guide, AmbieGen autonomous testing, deep learning constellations, and biometrics.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: The_Geometry_of_Loss.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 11 -->
+          <div data-track="cloud-defense" onclick="openModuleInspector(11)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 11</span>
+                <span class="text-cream-muted">Identity · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Digital Identity, ABAC & Advanced Authentication
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Automating the anomaly, NIST SP 800-63-3 digital identity, enterprise ABAC, Scramblon signatures, and hyperuniformity.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Automating_the_Anomaly.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 12 -->
+          <div data-track="cloud-defense" onclick="openModuleInspector(12)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 12</span>
+                <span class="text-cream-muted">Microservices · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Microservices Security, Kinematic Flow & Systems
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Kinematic signatures, securing microservices, NGC 1850 hidden binaries, Kähler-Ricci flows, and conflict routing solutions.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Kinematic_Signatures_Hidden_Mass.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 13 -->
+          <div data-track="soc-dfir" onclick="openModuleInspector(13)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 13</span>
+                <span class="text-cream-muted">Endpoint & Patch · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Enterprise Patch Management & Applied AI Modeling
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Constraining chaos, enterprise patch management, GraphLayoutLM blueprints, LLMs for particle accelerators, and AI weather forecasting.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Constraining_Chaos.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 14 -->
+          <div data-track="cloud-defense" onclick="openModuleInspector(14)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 14</span>
+                <span class="text-cream-muted">OT & IIoT · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                Manufacturing, Industrial IoT & Cyber-Physical Security
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                The geometry of reality, NISTIR 8183 manufacturing, cyber-physical blueprints, IIoT fault detection, and spacetime blueprints.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: The_Geometry_of_Reality.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+          <!-- Module 15 -->
+          <div data-track="cloud-defense" onclick="openModuleInspector(15)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono mb-4">
+                <span class="text-gold font-bold">MODULE 15</span>
+                <span class="text-cream-muted">AI Risk · 12 Real Assets</span>
+              </div>
+              <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">
+                AI Risk Governance, Latent Space & Fluid Dynamics
+              </h3>
+              <p class="text-xs text-cream-muted leading-relaxed mb-3">
+                Symmetries in latent space, AI risk management framework, Navier-Stokes decoupling, linear system autoencoders, and noise paradox.
+              </p>
+              <div class="text-[11px] font-mono text-gold/80 bg-obsidian-deep/80 p-2.5 rounded-lg border border-obsidian-border truncate">
+                Master Video: Symmetries_in_the_Latent_Space.mp4
+              </div>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
+              <span class="text-cream-muted">1 Audio · 1 Video · 5 Docs · 5 Vids</span>
+              <span class="text-gold group-hover:translate-x-0.5 transition-transform">Inspect 12 Files →</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Action Card on Mega-Bundle Page -->
+        <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-obsidian-surface border border-gold/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-mono text-gold uppercase tracking-wider block font-semibold">Ready to Start Your Training?</span>
+            <h3 class="text-lg sm:text-xl font-bold text-cream mt-0.5">Unlock All 15 Modules & 180 Real Assets Today</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <button onclick="openModal('previewModal')" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-obsidian-card hover:bg-obsidian border border-gold/40 text-gold text-xs font-mono font-semibold cursor-pointer">
+              Search All 180 Files
+            </button>
+            <a href="https://sites.google.com/view/cyberaura-mega-bundle/home" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider text-center shadow-lg">
+              Enroll Now ($15 / PKR 1,000) ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
 
   <!-- Interactive 180-Asset Vault & Module Inspector Modal (Real Assets & Live Search) -->
   <div id="previewModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1515,7 +1719,7 @@
 
       <!-- Dynamic Real Asset List Body -->
       <div class="p-4 sm:p-6 overflow-y-auto space-y-2 max-h-[50vh]" id="assetContainer">
-        <!-- Rendered dynamically by renderModuleAssets() -->
+        <!-- Rendered dynamically by renderModalAssets() -->
       </div>
 
       <!-- Modal Footer -->
@@ -1670,21 +1874,23 @@
             Next-Generation Cybersecurity Education and Training. 15 core curriculum modules paired with 180 digital learning assets and upcoming hands-on practical labs.
           </p>
 
-          <p class="text-xs font-mono text-gold">
-            Official Domain: <a href="https://cyberaura.academy" class="hover:underline">cyberaura.academy</a>
-          </p>
+          <div class="space-y-1 text-xs font-mono">
+            <p class="text-gold">Academy Home: <a href="/" onclick="navigateTo('home'); return false;" class="hover:underline">cyberaura.academy</a></p>
+            <p class="text-aura-sky">Mega-Bundle Portal: <a href="/megabundle" onclick="navigateTo('megabundle'); return false;" class="hover:underline">cyberaura.academy/megabundle</a></p>
+          </div>
         </div>
 
         <div class="md:col-span-4 space-y-3">
           <h4 class="text-xs font-mono uppercase tracking-wider text-cream font-bold">Academy Navigation</h4>
           <ul class="space-y-2 text-sm text-cream-muted">
-            <li><a href="#hero" class="hover:text-gold transition-colors">Home Overview</a></li>
-            <li><a href="#sample-lecture" class="hover:text-gold transition-colors">Module 01 Sample Lecture</a></li>
-            <li><a href="#featured-course" class="hover:text-gold transition-colors">Mega-Bundle & Pricing ($15 / PKR 1,000)</a></li>
-            <li><a href="#modules" class="hover:text-gold transition-colors">The 15 Curriculum Modules</a></li>
-            <li><a href="#practical-labs" class="text-aura-sky hover:text-white transition-colors">Practical Labs Roadmap</a></li>
-            <li><a href="#events" class="hover:text-gold transition-colors">Events & Webinars</a></li>
-            <li><a href="#about" class="hover:text-gold transition-colors">About Touheed Ahmed</a></li>
+            <li><a href="/" onclick="navigateTo('home'); return false;" class="hover:text-gold transition-colors">Home Overview</a></li>
+            <li><a href="/#mission-vision" onclick="navigateTo('home', 'mission-vision'); return false;" class="hover:text-gold transition-colors">Our Mission & Vision</a></li>
+            <li><a href="/megabundle" onclick="navigateTo('megabundle'); return false;" class="text-gold font-semibold hover:underline transition-colors">Mega-Bundle Portal (/megabundle)</a></li>
+            <li><a href="/megabundle#sample-lecture" onclick="navigateTo('megabundle', 'sample-lecture'); return false;" class="hover:text-gold transition-colors">Module 01 Sample Lecture</a></li>
+            <li><a href="/megabundle#modules" onclick="navigateTo('megabundle', 'modules'); return false;" class="hover:text-gold transition-colors">The 15 Curriculum Modules</a></li>
+            <li><a href="/#practical-labs" onclick="navigateTo('home', 'practical-labs'); return false;" class="text-aura-sky hover:text-white transition-colors">Upcoming Practical Labs</a></li>
+            <li><a href="/#events" onclick="navigateTo('home', 'events'); return false;" class="hover:text-gold transition-colors">Upcoming Events & Webinars</a></li>
+            <li><a href="/#about" onclick="navigateTo('home', 'about'); return false;" class="hover:text-gold transition-colors">About Touheed Ahmed</a></li>
           </ul>
         </div>
 
@@ -1720,7 +1926,7 @@
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-muted gap-4">
         <div>
-          &copy; 2026 <strong class="text-cream">CyberAura</strong> (<a href="https://cyberaura.academy" class="text-gold hover:underline">cyberaura.academy</a>). All rights reserved.
+          &copy; 2026 <strong class="text-cream">CyberAura</strong> (<a href="/" onclick="navigateTo('home'); return false;" class="text-gold hover:underline">cyberaura.academy</a>). All rights reserved.
         </div>
         <div class="flex flex-wrap items-center gap-3 font-mono text-[11px]">
           <span>Authored by Touheed Ahmed</span>
@@ -1734,9 +1940,96 @@
     </div>
   </footer>
 
-  <!-- Complete Real 180-Asset JavaScript Registry & Interactivity -->
+  <!-- Complete Real 180-Asset JavaScript Registry, Multi-Page Router & Interactivity -->
   <script>
-    // EXACT Real 180 Assets Registry provided by the instructor
+    // =========================================================================
+    // 1. MULTI-VIEW SPA ROUTER (/ vs /megabundle)
+    // =========================================================================
+    let currentView = 'home'; // 'home' or 'megabundle'
+
+    function navigateTo(view, sectionId = null, pushHistory = true) {
+      const homeEl = document.getElementById('homeView');
+      const megaEl = document.getElementById('megaBundleView');
+      const urlIndicator = document.getElementById('headerUrlIndicator');
+      const navHome = document.getElementById('nav-home');
+      const navMega = document.getElementById('nav-megabundle');
+      const headerCtaText = document.getElementById('headerPrimaryCtaText');
+
+      currentView = view;
+
+      if (view === 'megabundle') {
+        homeEl.classList.add('hidden');
+        megaEl.classList.remove('hidden');
+        if (urlIndicator) urlIndicator.textContent = 'cyberaura.academy/megabundle';
+        if (headerCtaText) headerCtaText.textContent = 'Enroll ($15 / PKR 1,000)';
+        if (navHome) navHome.className = 'nav-link text-cream-muted hover:text-gold transition-colors whitespace-nowrap shrink-0';
+        if (navMega) navMega.className = 'nav-link text-gold font-bold transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 underline underline-offset-8';
+
+        if (pushHistory) {
+          const targetUrl = sectionId ? `/megabundle#${sectionId}` : '/megabundle';
+          try {
+            window.history.pushState({ view: 'megabundle', sectionId }, '', targetUrl);
+          } catch (e) {}
+        }
+      } else {
+        megaEl.classList.add('hidden');
+        homeEl.classList.remove('hidden');
+        if (urlIndicator) urlIndicator.textContent = 'cyberaura.academy';
+        if (headerCtaText) headerCtaText.textContent = 'Mega-Bundle Portal';
+        if (navHome) navHome.className = 'nav-link text-gold font-bold transition-colors whitespace-nowrap shrink-0 underline underline-offset-8';
+        if (navMega) navMega.className = 'nav-link text-gold hover:text-gold-light font-semibold transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5';
+
+        if (pushHistory) {
+          const targetUrl = sectionId ? `/#${sectionId}` : '/';
+          try {
+            window.history.pushState({ view: 'home', sectionId }, '', targetUrl);
+          } catch (e) {}
+        }
+      }
+
+      if (sectionId) {
+        setTimeout(() => {
+          const target = document.getElementById(sectionId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }, 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function handleHeaderCtaClick(e) {
+      e.preventDefault();
+      if (currentView === 'home') {
+        navigateTo('megabundle');
+      } else {
+        navigateTo('megabundle', 'checkout-card');
+      }
+    }
+
+    function syncRouteFromLocation() {
+      const path = window.location.pathname.toLowerCase();
+      const hash = window.location.hash.replace('#', '');
+      const megaHashes = ['megabundle', 'megabudle', 'featured-course', 'sample-lecture', 'modules', 'checkout-card'];
+
+      if (path.includes('/megabundle') || path.includes('/megabudle') || megaHashes.includes(hash)) {
+        const targetSection = (hash && hash !== 'megabundle' && hash !== 'megabudle') ? hash : null;
+        navigateTo('megabundle', targetSection, false);
+      } else {
+        navigateTo('home', hash || null, false);
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      syncRouteFromLocation();
+    });
+
+    // =========================================================================
+    // 2. EXACT REAL 180 ASSETS REGISTRY
+    // =========================================================================
     const REAL_MODULES_VAULT = {
       1: {
         title: "Network Basics & Modern Protocol Architecture",
@@ -2025,18 +2318,16 @@
       }
     };
 
-    let activeModalModule = '1'; // '1'..'15' or 'all'
-    let currentModalCategory = 'all'; // 'all', 'master-video', 'master-audio', 'pdf', 'architecture-video'
+    let activeModalModule = '1';
+    let currentModalCategory = 'all';
     let currentSearchTerm = '';
 
-    // Build the master list of all 180 item objects
     function getAll180Items() {
       const allItems = [];
       for (let m = 1; m <= 15; m++) {
         const mod = REAL_MODULES_VAULT[m];
         const pad = String(m).padStart(2, '0');
 
-        // Master Video
         allItems.push({
           moduleNum: m,
           moduleTitle: mod.title,
@@ -2048,7 +2339,6 @@
           desc: `Full-length master presentation covering Module ${pad} core architectures.`
         });
 
-        // Master Audio
         allItems.push({
           moduleNum: m,
           moduleTitle: mod.title,
@@ -2060,7 +2350,6 @@
           desc: `High-fidelity audio overview track for spaced repetition and offline review.`
         });
 
-        // 5 Docs (PDFs)
         mod.docs.forEach((pdf, idx) => {
           allItems.push({
             moduleNum: m,
@@ -2074,7 +2363,6 @@
           });
         });
 
-        // 5 Videos (Explainers)
         mod.videos.forEach((vid, idx) => {
           allItems.push({
             moduleNum: m,
@@ -2097,17 +2385,13 @@
       const container = document.getElementById('assetContainer');
       const search = currentSearchTerm.trim().toLowerCase();
 
-      // Filter by module, category, and search query
       const filtered = ALL_180_ITEMS.filter(item => {
-        // Module check
         if (activeModalModule !== 'all' && String(item.moduleNum) !== String(activeModalModule)) {
           return false;
         }
-        // Category check
         if (currentModalCategory !== 'all' && item.category !== currentModalCategory) {
           return false;
         }
-        // Search query check
         if (search) {
           const matchName = item.filename.toLowerCase().includes(search);
           const matchTitle = item.moduleTitle.toLowerCase().includes(search);
@@ -2117,7 +2401,6 @@
         return true;
       });
 
-      // Update counter labels
       const baseForCounts = ALL_180_ITEMS.filter(item => {
         if (activeModalModule !== 'all' && String(item.moduleNum) !== String(activeModalModule)) return false;
         if (search) {
@@ -2186,6 +2469,11 @@
 
     function handleVaultSearch(val) {
       currentSearchTerm = val;
+      if (val.trim().length > 0 && activeModalModule !== 'all') {
+        activeModalModule = 'all';
+        const selectEl = document.getElementById('moduleSelectDropdown');
+        if (selectEl) selectEl.value = 'all';
+      }
       renderModalAssets();
     }
 
@@ -2248,14 +2536,6 @@
     if (mobileMenuBtn) {
       mobileMenuBtn.addEventListener('click', toggleMobileMenu);
     }
-
-    document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        if (!mobileMenu.classList.contains('hidden')) {
-          toggleMobileMenu();
-        }
-      });
-    });
 
     // YouTube Interactive Chapter Seeking
     function seekYouTubeChapter(seconds, labelText, btnEl) {
@@ -2403,9 +2683,10 @@
       }, 500);
     }
 
-    // Initial render on load
+    // Initialize Route & Assets on Load
     document.addEventListener('DOMContentLoaded', () => {
       renderModalAssets();
+      syncRouteFromLocation();
     });
   </script>
 </body>
