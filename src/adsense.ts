@@ -4,7 +4,7 @@
 // Defers adsbygoogle.push() until the ad container is actually visible with a non-zero layout width
 // to prevent "TagError: adsbygoogle.push() error: No slot size for availableWidth=0" across SPA views.
 
-const ADSENSE_CLIENT_ID = (import.meta.env.VITE_ADSENSE_CLIENT_ID || '').trim();
+const ADSENSE_CLIENT_ID = (import.meta.env.VITE_ADSENSE_CLIENT_ID || 'ca-pub-4506503552536122').trim();
 const ADSENSE_SLOT_HOME = (import.meta.env.VITE_ADSENSE_SLOT_HOME || '').trim();
 const ADSENSE_SLOT_ARENA = (import.meta.env.VITE_ADSENSE_SLOT_ARENA || '').trim();
 
@@ -21,6 +21,10 @@ declare global {
 
 function ensureAdSenseScript(): void {
   if (!ADSENSE_CLIENT_ID || adsenseScriptInjected || typeof document === 'undefined') return;
+  if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+    adsenseScriptInjected = true;
+    return;
+  }
   adsenseScriptInjected = true;
   const script = document.createElement('script');
   script.async = true;
