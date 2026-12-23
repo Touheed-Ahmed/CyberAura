@@ -262,7 +262,7 @@
     }
 
     /* =======================================================================
-       INTERACTIVE MOUSE GLOW & TWO-FINGER SCROLL MOMENTUM FX
+       SUBTLE MOUSE GLOW & CLEAN TOP SCROLL BAR FX
        GPU-composited only (transform / opacity / radial-gradient custom props)
        ======================================================================= */
     #scrollMomentumBar {
@@ -270,69 +270,30 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3.5px;
+      height: 2.5px;
       z-index: 95;
       pointer-events: none;
       transform-origin: 0% 50%;
       transform: scaleX(0);
-      background: linear-gradient(90deg, #800020 0%, #D4AF37 52%, #00E5FF 100%);
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
-      transition: background 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+      background: linear-gradient(90deg, #800020 0%, #D4AF37 58%, #00E5FF 100%);
+      transition: background 0.25s ease, opacity 0.25s ease;
       will-change: transform;
     }
     #scrollMomentumBar.scroll-dir-up {
       background: linear-gradient(90deg, #00E5FF 0%, #B886F8 55%, #D4AF37 100%);
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
-    }
-    #scrollMomentumBar.scroll-wave-active {
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.78);
-    }
-    #scrollMomentumBar.scroll-dir-up.scroll-wave-active {
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.9);
-    }
-    #scrollWaveGlow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 44;
-      opacity: 0;
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity;
-    }
-    #scrollWaveGlow[data-wave="up"] {
-      background: radial-gradient(85% 170px at 50% 0%, rgba(0, 229, 255, 0.22) 0%, rgba(184, 134, 248, 0.11) 48%, transparent 100%);
-    }
-    #scrollWaveGlow[data-wave="down"] {
-      background: radial-gradient(85% 170px at 50% 100%, rgba(212, 175, 55, 0.22) 0%, rgba(128, 0, 32, 0.14) 50%, transparent 100%);
     }
     #cursorAuraOrb {
       position: fixed;
       top: 0;
       left: 0;
-      width: 440px;
-      height: 440px;
+      width: 190px;
+      height: 190px;
       border-radius: 9999px;
       pointer-events: none;
       z-index: 45;
       opacity: 0;
-      mix-blend-mode: screen;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(0, 229, 255, 0.14) 34%, rgba(184, 134, 248, 0.08) 58%, transparent 72%);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(0, 229, 255, 0.04) 42%, transparent 70%);
       transition: opacity 0.3s ease;
-      will-change: transform, opacity;
-    }
-    #cursorAuraCore {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 140px;
-      height: 140px;
-      border-radius: 9999px;
-      pointer-events: none;
-      z-index: 46;
-      opacity: 0;
-      mix-blend-mode: screen;
-      background: radial-gradient(circle, rgba(243, 229, 171, 0.32) 0%, rgba(0, 229, 255, 0.16) 44%, transparent 72%);
-      transition: opacity 0.22s ease;
       will-change: transform, opacity;
     }
     .fx-card {
@@ -348,18 +309,17 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.22s ease;
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.22), rgba(0, 229, 255, 0.10) 44%, transparent 70%);
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.10), rgba(0, 229, 255, 0.04) 44%, transparent 68%);
     }
     .fx-card:hover::after {
       opacity: 1;
     }
     header.header-scrolled {
-      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
-      border-bottom-color: rgba(212, 175, 55, 0.34);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border-bottom-color: rgba(212, 175, 55, 0.28);
     }
     header.header-scroll-up {
-      border-bottom-color: rgba(0, 229, 255, 0.55);
-      box-shadow: 0 10px 34px rgba(0, 229, 255, 0.14);
+      border-bottom-color: rgba(0, 229, 255, 0.42);
     }
     .fx-reveal {
       opacity: 0;
@@ -392,8 +352,6 @@
         animation: none !important;
       }
       #cursorAuraOrb,
-      #cursorAuraCore,
-      #scrollWaveGlow,
       #scrollMomentumBar {
         display: none !important;
       }
@@ -409,11 +367,9 @@
 </head>
 <body class="bg-obsidian text-cream selection:bg-burgundy selection:text-gold-light antialiased overflow-x-hidden">
 
-  <!-- Two-Finger Scroll Momentum Ribbon, Directional Wave Glow & Dual-Layer Ambient Pointer Spotlight -->
+  <!-- Thin Top Scroll Progress Ribbon & Faint Compact Pointer Halo -->
   <div id="scrollMomentumBar" aria-hidden="true"></div>
-  <div id="scrollWaveGlow" aria-hidden="true"></div>
   <div id="cursorAuraOrb" aria-hidden="true"></div>
-  <div id="cursorAuraCore" aria-hidden="true"></div>
 
   <!-- Sticky Navigation Header (Arena-First, Auth-Aware & Multi-View) -->
   <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-obsidian/90 border-b border-obsidian-border transition-all duration-200">

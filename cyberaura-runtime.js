@@ -112,7 +112,7 @@ async function initFirebase() {
     appleProvider.addScope('email');
     appleProvider.addScope('name');
 
-    fb = { auth, db, googleProvider, appleProvider, authMod, fsMod };
+    fb = { auth, db, googleProvider, appleProvider, authMod, fsMod, projectId: cfg.projectId || 'glossy-spring-t4flp' };
     state.firebaseReady = true;
     state.firebaseError = null;
 
@@ -380,10 +380,26 @@ async function loadOrCreateUserProfile(user) {
   }
 }
 
-function setAuthModalStatus(msg, tone) {
+function setAuthModalStatus(msg, tone, linkInfo) {
   const el = document.getElementById('authModalStatus');
   if (!el) return;
-  el.textContent = msg;
+  el.textContent = '';
+  const textNode = document.createElement('span');
+  textNode.textContent = msg;
+  el.appendChild(textNode);
+
+  if (linkInfo && linkInfo.href && linkInfo.label) {
+    const br = document.createElement('br');
+    const a = document.createElement('a');
+    a.href = linkInfo.href;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = linkInfo.label;
+    a.className = 'inline-block mt-2 font-mono font-bold underline text-gold hover:text-gold-light';
+    el.appendChild(br);
+    el.appendChild(a);
+  }
+
   el.classList.remove(
     'hidden',
     'bg-rose-950/80',
@@ -403,6 +419,14 @@ function setAuthModalStatus(msg, tone) {
   } else {
     el.classList.add('bg-obsidian-surface', 'border-gold/40', 'text-gold');
   }
+}
+
+function getAuthorizedDomainsLink() {
+  const projectId = (fb && fb.projectId) || 'glossy-spring-t4flp';
+  return {
+    href: `https://console.firebase.google.com/project/${encodeURIComponent(projectId)}/authentication/settings`,
+    label: 'Open Firebase Authorized Domains Settings →',
+  };
 }
 
 function setAuthButtonsDisabled(disabled) {
@@ -436,8 +460,9 @@ async function signInGoogle() {
     const host = window.location.hostname || 'this domain';
     if (code === 'auth/unauthorized-domain') {
       setAuthModalStatus(
-        `Domain "${host}" is not yet authorized in Firebase Authentication. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains, then click Continue with Google again.`,
-        'error'
+        `Domain "${host}" is not yet authorized in Firebase Authentication. Open Settings → Authorized domains, add "${host}", then click Continue with Google again.`,
+        'error',
+        getAuthorizedDomainsLink()
       );
     } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
       setAuthModalStatus('Sign-in popup closed. Click Continue with Google to try again.', 'info');
@@ -478,8 +503,9 @@ async function signInApple() {
     const host = window.location.hostname || 'this domain';
     if (code === 'auth/unauthorized-domain') {
       setAuthModalStatus(
-        `Domain "${host}" is not yet authorized in Firebase Authentication. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains.`,
-        'error'
+        `Domain "${host}" is not yet authorized in Firebase Authentication. Open Settings → Authorized domains and add "${host}".`,
+        'error',
+        getAuthorizedDomainsLink()
       );
     } else if (code === 'auth/operation-not-allowed' || code === 'auth/invalid-credential') {
       setAuthModalStatus(
