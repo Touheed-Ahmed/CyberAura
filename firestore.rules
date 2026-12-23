@@ -1,0 +1,287 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Default-Deny Safety Net (Pillar 1 / Phase 4.1)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidCodeId(id) {
+      return id is string && id.size() >= 6 && id.size() <= 64 && id.matches('^[A-Z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'ttouheedahmed@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // =========================================================================
+    // Validation Blueprints (Pillar 2 — Anti-Update-Gap)
+    // =========================================================================
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+        'uid',
+        'email',
+        'displayName',
+        'photoURL',
+        'provider',
+        'plan',
+        'planCycle',
+        'redeemedCode',
+        'completedLessons',
+        'bossBadges',
+        'redRating',
+        'blueRating',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid',
+        'email',
+        'displayName',
+        'photoURL',
+        'provider',
+        'plan',
+        'planCycle',
+        'redeemedCode',
+        'completedLessons',
+        'bossBadges',
+        'redRating',
+        'blueRating',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+      data.displayName is string && data.displayName.size() <= 100 &&
+      data.photoURL is string && data.photoURL.size() <= 500 &&
+      data.provider is string && data.provider.size() <= 20 && data.provider in ['google', 'apple'] &&
+      data.plan is string && data.plan.size() <= 10 && data.plan in ['free', 'pro'] &&
+      data.planCycle is string && data.planCycle.size() <= 16 && data.planCycle in ['none', 'monthly', 'annual', 'lifetime'] &&
+      data.redeemedCode is string && data.redeemedCode.size() <= 64 &&
+      data.completedLessons is list && data.completedLessons.size() <= 50 &&
+      (data.completedLessons.size() == 0 || (data.completedLessons[0] is string && data.completedLessons[0].size() <= 32)) &&
+      data.bossBadges is list && data.bossBadges.size() <= 15 &&
+      (data.bossBadges.size() == 0 || (data.bossBadges[0] is string && data.bossBadges[0].size() <= 32)) &&
+      data.redRating is number && data.redRating >= 0 && data.redRating <= 100 &&
+      data.blueRating is number && data.blueRating >= 0 && data.blueRating <= 100 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidRedeemCode(data) {
+      return data.keys().hasAll([
+        'code',
+        'planCycle',
+        'status',
+        'note',
+        'createdByUid',
+        'redeemedByUid',
+        'redeemedByEmail',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'code',
+        'planCycle',
+        'status',
+        'note',
+        'createdByUid',
+        'redeemedByUid',
+        'redeemedByEmail',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidCodeId(data.code) &&
+      data.planCycle is string && data.planCycle.size() <= 16 && data.planCycle in ['monthly', 'annual', 'lifetime'] &&
+      data.status is string && data.status.size() <= 16 && data.status in ['active', 'redeemed', 'revoked'] &&
+      data.note is string && data.note.size() <= 200 &&
+      isValidId(data.createdByUid) &&
+      data.redeemedByUid is string && data.redeemedByUid.size() <= 128 &&
+      data.redeemedByEmail is string && data.redeemedByEmail.size() <= 254 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt']) &&
+      data.keys().hasOnly(['uid', 'email', 'role', 'createdAt']) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 254 &&
+      data.role is string && data.role.size() <= 16 && data.role == 'admin' &&
+      data.createdAt is timestamp;
+    }
+
+    // =========================================================================
+    // Collection 1: /users/{userId} (PII Isolated — Owner or Admin Only)
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (userId == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        userId == request.auth.uid &&
+        incoming().uid == request.auth.uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().plan == 'free' &&
+        incoming().planCycle == 'none' &&
+        incoming().redeemedCode == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().provider == existing().provider &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action 1: Owner updates display info or Arena progress (NO plan modification)
+          (
+            userId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'photoURL',
+              'completedLessons',
+              'bossBadges',
+              'redRating',
+              'blueRating',
+              'updatedAt'
+            ])
+          ) ||
+          // Action 2: Owner atomically redeems an active Pro code (Pillar 7 Atomicity)
+          (
+            userId == request.auth.uid &&
+            existing().plan == 'free' &&
+            incoming().plan == 'pro' &&
+            isValidCodeId(incoming().redeemedCode) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'plan',
+              'planCycle',
+              'redeemedCode',
+              'updatedAt'
+            ]) &&
+            get(/databases/$(database)/documents/redeem_codes/$(incoming().redeemedCode)).data.status == 'active' &&
+            get(/databases/$(database)/documents/redeem_codes/$(incoming().redeemedCode)).data.planCycle == incoming().planCycle &&
+            getAfter(/databases/$(database)/documents/redeem_codes/$(incoming().redeemedCode)).data.status == 'redeemed' &&
+            getAfter(/databases/$(database)/documents/redeem_codes/$(incoming().redeemedCode)).data.redeemedByUid == request.auth.uid
+          ) ||
+          // Action 3: Founder Admin updates membership plan directly
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'plan',
+              'planCycle',
+              'redeemedCode',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // =========================================================================
+    // Collection 2: /redeem_codes/{codeId} (Single-Use Pro Activation Keys)
+    // =========================================================================
+    match /redeem_codes/{codeId} {
+      // Exact-ID lookup only for authenticated users (prevents code scraping)
+      allow get: if isVerifiedUser() && isValidCodeId(codeId);
+      allow list: if isAdmin();
+
+      allow create: if isAdmin() &&
+        isValidCodeId(codeId) &&
+        isValidRedeemCode(incoming()) &&
+        incoming().code == codeId &&
+        incoming().status == 'active' &&
+        incoming().createdByUid == request.auth.uid &&
+        incoming().redeemedByUid == '' &&
+        incoming().redeemedByEmail == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidCodeId(codeId) &&
+        isValidRedeemCode(incoming()) &&
+        incoming().code == existing().code &&
+        incoming().createdByUid == existing().createdByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action 1: Verified learner atomically claims an active code (Terminal lock once redeemed/revoked)
+          (
+            existing().status == 'active' &&
+            incoming().status == 'redeemed' &&
+            incoming().redeemedByUid == request.auth.uid &&
+            incoming().redeemedByEmail == request.auth.token.email &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'redeemedByUid',
+              'redeemedByEmail',
+              'updatedAt'
+            ]) &&
+            getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.plan == 'pro' &&
+            getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.redeemedCode == codeId
+          ) ||
+          // Action 2: Founder Admin updates code status/note (e.g. revoke or reactivate)
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status',
+              'note',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidCodeId(codeId);
+    }
+
+    // =========================================================================
+    // Collection 3: /admins/{adminId} (RBAC Admin Registry)
+    // =========================================================================
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && (adminId == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(adminId) && isValidAdminRecord(incoming()) && incoming().uid == adminId && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(adminId) && isValidAdminRecord(incoming()) && incoming().uid == existing().uid && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(adminId);
+    }
+
+    // =========================================================================
+    // Health Check Document (Read-Only for Startup Connection Test)
+    // =========================================================================
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+  }
+}
