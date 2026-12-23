@@ -1,11 +1,25 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function copyFirebaseConfigPlugin() {
+  return {
+    name: 'copy-firebase-applet-config',
+    writeBundle(options: {dir?: string}) {
+      const src = path.resolve(__dirname, 'firebase-applet-config.json');
+      const outDir = options.dir ? path.resolve(options.dir) : path.resolve(__dirname, 'dist');
+      if (fs.existsSync(src) && fs.existsSync(outDir)) {
+        fs.copyFileSync(src, path.join(outDir, 'firebase-applet-config.json'));
+      }
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), copyFirebaseConfigPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

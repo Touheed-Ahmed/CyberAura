@@ -262,7 +262,7 @@
     }
 
     /* =======================================================================
-       REFINED INTERACTIVE POINTER & TWO-FINGER SCROLL MOMENTUM FX
+       INTERACTIVE MOUSE GLOW & TWO-FINGER SCROLL MOMENTUM FX
        GPU-composited only (transform / opacity / radial-gradient custom props)
        ======================================================================= */
     #scrollMomentumBar {
@@ -270,32 +270,70 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
+      height: 3.5px;
       z-index: 95;
       pointer-events: none;
       transform-origin: 0% 50%;
       transform: scaleX(0);
-      background: linear-gradient(90deg, #6A1B2E 0%, #D4AF37 52%, #00E5FF 100%);
-      transition: background 0.25s ease, opacity 0.25s ease;
+      background: linear-gradient(90deg, #800020 0%, #D4AF37 52%, #00E5FF 100%);
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+      transition: background 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
       will-change: transform;
     }
     #scrollMomentumBar.scroll-dir-up {
       background: linear-gradient(90deg, #00E5FF 0%, #B886F8 55%, #D4AF37 100%);
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
+    }
+    #scrollMomentumBar.scroll-wave-active {
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.78);
+    }
+    #scrollMomentumBar.scroll-dir-up.scroll-wave-active {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.9);
+    }
+    #scrollWaveGlow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 44;
+      opacity: 0;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    #scrollWaveGlow[data-wave="up"] {
+      background: radial-gradient(85% 170px at 50% 0%, rgba(0, 229, 255, 0.22) 0%, rgba(184, 134, 248, 0.11) 48%, transparent 100%);
+    }
+    #scrollWaveGlow[data-wave="down"] {
+      background: radial-gradient(85% 170px at 50% 100%, rgba(212, 175, 55, 0.22) 0%, rgba(128, 0, 32, 0.14) 50%, transparent 100%);
     }
     #cursorAuraOrb {
       position: fixed;
       top: 0;
       left: 0;
-      width: 360px;
-      height: 360px;
+      width: 440px;
+      height: 440px;
       border-radius: 9999px;
       pointer-events: none;
-      z-index: 5;
+      z-index: 45;
       opacity: 0;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.11) 0%, rgba(0, 229, 255, 0.06) 38%, rgba(106, 27, 46, 0.04) 62%, transparent 74%);
-      transition: opacity 0.35s ease;
-      will-change: transform;
+      mix-blend-mode: screen;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(0, 229, 255, 0.14) 34%, rgba(184, 134, 248, 0.08) 58%, transparent 72%);
+      transition: opacity 0.3s ease;
+      will-change: transform, opacity;
+    }
+    #cursorAuraCore {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 140px;
+      height: 140px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 46;
+      opacity: 0;
+      mix-blend-mode: screen;
+      background: radial-gradient(circle, rgba(243, 229, 171, 0.32) 0%, rgba(0, 229, 255, 0.16) 44%, transparent 72%);
+      transition: opacity 0.22s ease;
+      will-change: transform, opacity;
     }
     .fx-card {
       position: relative;
@@ -309,19 +347,19 @@
       border-radius: inherit;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.25s ease;
-      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.13), rgba(0, 229, 255, 0.05) 45%, transparent 72%);
+      transition: opacity 0.22s ease;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 175, 55, 0.22), rgba(0, 229, 255, 0.10) 44%, transparent 70%);
     }
     .fx-card:hover::after {
       opacity: 1;
     }
     header.header-scrolled {
       box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
-      border-bottom-color: rgba(212, 175, 55, 0.28);
+      border-bottom-color: rgba(212, 175, 55, 0.34);
     }
     header.header-scroll-up {
-      border-bottom-color: rgba(0, 229, 255, 0.45);
-      box-shadow: 0 10px 34px rgba(0, 229, 255, 0.08);
+      border-bottom-color: rgba(0, 229, 255, 0.55);
+      box-shadow: 0 10px 34px rgba(0, 229, 255, 0.14);
     }
     .fx-reveal {
       opacity: 0;
@@ -331,6 +369,17 @@
     .fx-reveal.fx-visible {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+    }
+
+    /* Automatic Ad-Free Guarantee for CyberAura Pro & Founder Admin */
+    body.cyberaura-pro-adfree .google-auto-placed,
+    body.cyberaura-pro-adfree ins.adsbygoogle,
+    body.cyberaura-pro-adfree [data-cyberaura-ad-slot] {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -343,6 +392,8 @@
         animation: none !important;
       }
       #cursorAuraOrb,
+      #cursorAuraCore,
+      #scrollWaveGlow,
       #scrollMomentumBar {
         display: none !important;
       }
@@ -358,9 +409,11 @@
 </head>
 <body class="bg-obsidian text-cream selection:bg-burgundy selection:text-gold-light antialiased overflow-x-hidden">
 
-  <!-- Two-Finger Scroll Momentum Ribbon & Ambient Pointer Spotlight -->
+  <!-- Two-Finger Scroll Momentum Ribbon, Directional Wave Glow & Dual-Layer Ambient Pointer Spotlight -->
   <div id="scrollMomentumBar" aria-hidden="true"></div>
+  <div id="scrollWaveGlow" aria-hidden="true"></div>
   <div id="cursorAuraOrb" aria-hidden="true"></div>
+  <div id="cursorAuraCore" aria-hidden="true"></div>
 
   <!-- Sticky Navigation Header (Arena-First, Auth-Aware & Multi-View) -->
   <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-obsidian/90 border-b border-obsidian-border transition-all duration-200">
@@ -1302,18 +1355,15 @@
       </div>
     </section>
 
-    <!-- Subtle Google AdSense Placement #1 (Home — Automatically Hidden for CyberAura Pro) -->
-    <section data-cyberaura-ad-slot="home" class="py-6 bg-obsidian-deep/90 border-b border-obsidian-border">
+    <!-- Optional Manual Google AdSense Slot (Home — Auto-hidden in Auto Ads mode and for CyberAura Pro) -->
+    <section data-cyberaura-ad-slot="home" aria-hidden="true" class="hidden py-6 bg-obsidian-deep/90 border-b border-obsidian-border">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="rounded-2xl bg-obsidian-card/80 border border-obsidian-border/90 px-4 py-3.5 sm:px-6 sm:py-4">
           <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-cream-muted mb-2.5">
             <span class="uppercase tracking-widest">Advertisement · Supports Free Easy &amp; Medium Labs</span>
             <button type="button" onclick="openProUpgradeModal()" class="text-gold hover:underline cursor-pointer">Remove ads with CyberAura Pro →</button>
           </div>
-          <div data-ad-body class="min-h-[82px] rounded-xl bg-obsidian-deep/80 border border-dashed border-obsidian-border flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 text-xs text-cream-muted">
-            <span class="font-mono">Google AdSense Responsive Banner Slot (Home)</span>
-            <span class="text-[11px] font-mono text-cream-muted/80">Auto-hidden immediately when signed in with CyberAura Pro</span>
-          </div>
+          <div data-ad-body class="block w-full min-h-[90px] rounded-xl overflow-hidden"></div>
         </div>
       </div>
     </section>
@@ -2900,16 +2950,13 @@
               <button type="button" onclick="document.getElementById('arenaLessonNotice').classList.add('hidden')" class="text-cream-muted hover:text-cream cursor-pointer">Dismiss ✕</button>
             </div>
 
-            <!-- Subtle Google AdSense Placement #2 (Arena Hub — Automatically Hidden for CyberAura Pro) -->
-            <div data-cyberaura-ad-slot="arena" class="mt-6 rounded-2xl bg-obsidian-card/80 border border-obsidian-border px-4 py-3 sm:px-5 sm:py-3.5">
+            <!-- Optional Manual Google AdSense Slot (Arena Hub — Auto-hidden in Auto Ads mode and for CyberAura Pro) -->
+            <div data-cyberaura-ad-slot="arena" aria-hidden="true" class="hidden mt-6 rounded-2xl bg-obsidian-card/80 border border-obsidian-border px-4 py-3 sm:px-5 sm:py-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-cream-muted mb-2">
                 <span class="uppercase tracking-widest">Sponsored · Keeps Easy &amp; Medium Labs Free</span>
                 <button type="button" onclick="openProUpgradeModal()" class="text-gold hover:underline cursor-pointer">Go Ad-Free with CyberAura Pro →</button>
               </div>
-              <div data-ad-body class="min-h-[76px] rounded-xl bg-obsidian-deep/80 border border-dashed border-obsidian-border flex flex-col sm:flex-row items-center justify-between gap-2 px-4 py-2.5 text-xs text-cream-muted">
-                <span class="font-mono">Google AdSense Responsive Banner Slot (Arena Hub)</span>
-                <span class="text-[11px] font-mono text-cream-muted/80">Never shown inside the live lab workspace · Hidden for Pro members</span>
-              </div>
+              <div data-ad-body class="block w-full min-h-[90px] rounded-xl overflow-hidden"></div>
             </div>
           </div>
 
@@ -3877,8 +3924,9 @@
 
         <!-- Google Sign-In -->
         <button
+          id="googleSignInBtn"
           type="button"
-          onclick="window.CyberAuraPro && window.CyberAuraPro.signInGoogle()"
+          onclick="triggerCyberAuraSignIn('google')"
           class="w-full py-3.5 px-5 rounded-xl bg-white hover:bg-gray-100 text-gray-900 font-bold text-sm flex items-center justify-center gap-3 shadow-md transition-colors cursor-pointer"
         >
           <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -3892,8 +3940,9 @@
 
         <!-- Apple Sign-In -->
         <button
+          id="appleSignInBtn"
           type="button"
-          onclick="window.CyberAuraPro && window.CyberAuraPro.signInApple()"
+          onclick="triggerCyberAuraSignIn('apple')"
           class="w-full py-3.5 px-5 rounded-xl bg-black hover:bg-neutral-900 border border-obsidian-border hover:border-cream/50 text-white font-bold text-sm flex items-center justify-center gap-3 shadow-md transition-colors cursor-pointer"
         >
           <svg class="w-5 h-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -30488,7 +30537,23 @@
       if (noteEl) noteEl.value = '';
     }
 
-    // Receive live Auth & Firestore Pro state from /src/cyberaura-pro.ts
+    function triggerCyberAuraSignIn(provider) {
+      if (window.CyberAuraPro) {
+        if (provider === 'apple') {
+          window.CyberAuraPro.signInApple();
+        } else {
+          window.CyberAuraPro.signInGoogle();
+        }
+        return;
+      }
+      const statusEl = document.getElementById('authModalStatus');
+      if (statusEl) {
+        statusEl.textContent = 'Authentication runtime is still initializing — please wait a second and click again, or refresh the page.';
+        statusEl.className = 'p-3.5 rounded-xl border text-xs leading-relaxed bg-obsidian-surface border-gold/40 text-gold';
+      }
+    }
+
+    // Receive live Auth & Firestore Pro state from ./cyberaura-runtime.js
     window.onCyberAuraAuthUpdate = function(payload) {
       if (typeof purpleState !== 'undefined') {
         purpleState.paidAccess = Boolean(payload.isPro);
@@ -30534,7 +30599,7 @@
     });
   </script>
 
-  <!-- CyberAura Pro: Firebase Passwordless Auth, Firestore RBAC, AdSense & Interactive FX -->
-  <script type="module" src="/src/cyberaura-pro.ts"></script>
+  <!-- CyberAura Pro: Browser-Native Firebase Auth, Firestore RBAC, AdSense & Interactive FX (GitHub Pages + Vite ready) -->
+  <script type="module" src="./cyberaura-runtime.js"></script>
 </body>
 </html>

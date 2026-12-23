@@ -1,125 +1,39 @@
-import {
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  type User,
-} from 'firebase/auth';
-import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  limit,
-  query,
-  serverTimestamp,
-  setDoc,
-  updateDoc,
-  writeBatch,
-} from 'firebase/firestore';
-import { auth, db, googleProvider, appleProvider } from './firebase';
-import { handleFirestoreError, OperationType } from './firestoreErrors';
-import { syncAdSenseVisibility } from './adsense';
-import { initInteractiveFX } from './interactive-fx';
+// CyberAura Academy — Browser-Native Firebase Auth, Firestore Pro & Admin Runtime
+// Pure ES Module JavaScript using Official Firebase 11.4.0 CDN ESM.
+// Executes natively on GitHub Pages (cyberaura.academy) AND inside Vite preview/build.
 
+import { initInteractiveFX } from './cyberaura-fx.js';
+import { syncAdSenseVisibility } from './cyberaura-ads.js';
+
+const FIREBASE_CDN_BASE = 'https://www.gstatic.com/firebasejs/11.4.0';
 const FOUNDER_ADMIN_EMAIL = 'ttouheedahmed@gmail.com';
 
-export interface UserProfileDoc {
-  uid: string;
-  email: string;
-  displayName: string;
-  photoURL: string;
-  provider: 'google' | 'apple';
-  plan: 'free' | 'pro';
-  planCycle: 'none' | 'monthly' | 'annual' | 'lifetime';
-  redeemedCode: string;
-  completedLessons: string[];
-  bossBadges: string[];
-  redRating: number;
-  blueRating: number;
-}
+const OperationType = {
+  CREATE: 'create',
+  UPDATE: 'update',
+  DELETE: 'delete',
+  LIST: 'list',
+  GET: 'get',
+  WRITE: 'write',
+};
 
-export interface RedeemCodeDoc {
-  code: string;
-  planCycle: 'monthly' | 'annual' | 'lifetime';
-  status: 'active' | 'redeemed' | 'revoked';
-  note: string;
-  createdByUid: string;
-  redeemedByUid: string;
-  redeemedByEmail: string;
-}
-
-interface AuthBridgeState {
-  authReady: boolean;
-  user: User | null;
-  profile: UserProfileDoc | null;
-  isAdmin: boolean;
-  isPro: boolean;
-}
-
-const state: AuthBridgeState = {
+const state = {
   authReady: false,
+  firebaseReady: false,
+  firebaseError: null,
   user: null,
   profile: null,
   isAdmin: false,
   isPro: false,
+  signInBusy: false,
 };
 
-let progressSyncTimer: number | null = null;
+let fb = null; // { auth, db, googleProvider, appleProvider, authMod, fsMod }
+let fbInitPromise = null;
+let progressSyncTimer = null;
 let lastSyncedHash = '';
 
-declare global {
-  interface Window {
-    CyberAuraPro?: {
-      isAuthReady: () => boolean;
-      isSignedIn: () => boolean;
-      isPro: () => boolean;
-      isAdmin: () => boolean;
-      getProfile: () => UserProfileDoc | null;
-      getUser: () => User | null;
-      signInGoogle: () => Promise<void>;
-      signInApple: () => Promise<void>;
-      logOut: () => Promise<void>;
-      redeemProCode: (rawCode: string) => Promise<{ ok: boolean; message: string }>;
-      syncLocalProgressToCloud: (payload: {
-        completedLessons: string[];
-        bossBadges: string[];
-        redRating: number;
-        blueRating: number;
-      }) => void;
-      openAdminPanel: () => Promise<void>;
-      adminRefreshAll: () => Promise<void>;
-      adminToggleUserPlan: (
-        targetUid: string,
-        nextPlan: 'free' | 'pro',
-        nextCycle?: 'none' | 'monthly' | 'annual' | 'lifetime'
-      ) => Promise<void>;
-      adminGenerateCode: (
-        planCycle: 'monthly' | 'annual' | 'lifetime',
-        note: string
-      ) => Promise<string | null>;
-      adminSetCodeStatus: (
-        codeId: string,
-        nextStatus: 'active' | 'revoked'
-      ) => Promise<void>;
-    };
-    onCyberAuraAuthUpdate?: (payload: {
-      authReady: boolean;
-      signedIn: boolean;
-      isPro: boolean;
-      isAdmin: boolean;
-      email: string;
-      displayName: string;
-      photoURL: string;
-      planCycle: string;
-      completedLessons: string[];
-      bossBadges: string[];
-    }) => void;
-    closeModal?: (id: string) => void;
-    openModal?: (id: string) => void;
-  }
-}
-
-function escapeHtml(str: string): string {
+function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -128,7 +42,118 @@ function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function computeIsAdmin(user: User | null): boolean {
+function handleFirestoreError(error, operationType, path) {
+  const currentUser = fb?.auth?.currentUser || null;
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: currentUser?.uid,
+      email: currentUser?.email,
+      emailVerified: currentUser?.emailVerified,
+      isAnonymous: currentUser?.isAnonymous,
+      tenantId: currentUser?.tenantId,
+      providerInfo:
+        currentUser?.providerData?.map((provider) => ({
+          providerId: provider.providerId,
+          email: provider.email,
+        })) || [],
+    },
+    operationType,
+    path,
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+async function fetchFirebaseConfig() {
+  const candidates = ['./firebase-applet-config.json', '/firebase-applet-config.json'];
+  let lastError = null;
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (res.ok) {
+        const cfg = await res.json();
+        if (cfg && cfg.apiKey && cfg.projectId) {
+          return cfg;
+        }
+      }
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  throw new Error(
+    `Unable to load firebase-applet-config.json (${lastError instanceof Error ? lastError.message : 'not found'}).`
+  );
+}
+
+async function initFirebase() {
+  if (fb) return fb;
+  if (fbInitPromise) return fbInitPromise;
+
+  fbInitPromise = (async () => {
+    const [cfg, appMod, authMod, fsMod] = await Promise.all([
+      fetchFirebaseConfig(),
+      import(/* @vite-ignore */ `${FIREBASE_CDN_BASE}/firebase-app.js`),
+      import(/* @vite-ignore */ `${FIREBASE_CDN_BASE}/firebase-auth.js`),
+      import(/* @vite-ignore */ `${FIREBASE_CDN_BASE}/firebase-firestore.js`),
+    ]);
+
+    const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+    // CRITICAL: Explicitly pass firestoreDatabaseId from firebase-applet-config.json
+    const db = cfg.firestoreDatabaseId
+      ? fsMod.getFirestore(app, cfg.firestoreDatabaseId)
+      : fsMod.getFirestore(app);
+    const auth = authMod.getAuth(app);
+
+    const googleProvider = new authMod.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    const appleProvider = new authMod.OAuthProvider('apple.com');
+    appleProvider.addScope('email');
+    appleProvider.addScope('name');
+
+    fb = { auth, db, googleProvider, appleProvider, authMod, fsMod };
+    state.firebaseReady = true;
+    state.firebaseError = null;
+
+    // Non-blocking connection test
+    fsMod
+      .getDocFromServer(fsMod.doc(db, 'test', 'connection'))
+      .catch((error) => {
+        if (error instanceof Error && error.message.includes('the client is offline')) {
+          console.error('Please check your Firebase configuration.');
+        }
+      });
+
+    // Attach live auth state listener
+    authMod.onAuthStateChanged(auth, async (user) => {
+      state.user = user;
+      if (user) {
+        try {
+          state.profile = await loadOrCreateUserProfile(user);
+        } catch (err) {
+          console.error('Failed loading CyberAura profile:', err);
+          state.profile = null;
+        }
+      } else {
+        state.profile = null;
+      }
+      state.authReady = true;
+      notifyApp();
+    });
+
+    return fb;
+  })().catch((err) => {
+    state.firebaseError = err instanceof Error ? err.message : String(err);
+    fbInitPromise = null;
+    console.error('CyberAura Firebase initialization error:', err);
+    throw err;
+  });
+
+  return fbInitPromise;
+}
+
+function computeIsAdmin(user) {
   if (!user || !user.email) return false;
   return (
     user.email.toLowerCase() === FOUNDER_ADMIN_EMAIL &&
@@ -136,12 +161,12 @@ function computeIsAdmin(user: User | null): boolean {
   );
 }
 
-function computeIsPro(profile: UserProfileDoc | null, isAdmin: boolean): boolean {
+function computeIsPro(profile, isAdmin) {
   if (isAdmin) return true;
   return Boolean(profile && profile.plan === 'pro');
 }
 
-function notifyApp(): void {
+function notifyApp() {
   state.isAdmin = computeIsAdmin(state.user);
   state.isPro = computeIsPro(state.profile, state.isAdmin);
 
@@ -170,10 +195,10 @@ function notifyApp(): void {
   }
 }
 
-function renderHeaderAuthUI(): void {
+function renderHeaderAuthUI() {
   const signInBtn = document.getElementById('headerSignInBtn');
   const accountChip = document.getElementById('headerAccountChip');
-  const accountAvatar = document.getElementById('headerAccountAvatar') as HTMLImageElement | null;
+  const accountAvatar = document.getElementById('headerAccountAvatar');
   const accountInitials = document.getElementById('headerAccountInitials');
   const accountName = document.getElementById('headerAccountName');
   const accountPlanBadge = document.getElementById('headerAccountPlanBadge');
@@ -191,11 +216,12 @@ function renderHeaderAuthUI(): void {
     state.user?.displayName ||
     state.user?.email?.split('@')[0] ||
     'Learner';
-  const initials = displayName
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((s) => s[0]?.toUpperCase() || '')
-    .join('') || 'CA';
+  const initials =
+    displayName
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((s) => (s[0] ? s[0].toUpperCase() : ''))
+      .join('') || 'CA';
 
   if (signInBtn) {
     signInBtn.classList.toggle('hidden', signedIn);
@@ -241,11 +267,7 @@ function renderHeaderAuthUI(): void {
   }
 
   if (upgradeCtaBtn && upgradeCtaText) {
-    if (state.isPro) {
-      upgradeCtaText.textContent = 'Practice Arena (Pro)';
-    } else {
-      upgradeCtaText.textContent = 'Go Pro · Arena';
-    }
+    upgradeCtaText.textContent = state.isPro ? 'Practice Arena (Pro)' : 'Go Pro · Arena';
   }
 
   if (redeemSignedOutGate && redeemFormEl) {
@@ -277,7 +299,6 @@ function renderHeaderAuthUI(): void {
     }
   }
 
-  // Update Account Modal info if present
   const accEmailEl = document.getElementById('accountModalEmail');
   const accPlanEl = document.getElementById('accountModalPlan');
   const accProviderEl = document.getElementById('accountModalProvider');
@@ -297,14 +318,15 @@ function renderHeaderAuthUI(): void {
   }
 }
 
-async function loadOrCreateUserProfile(user: User): Promise<UserProfileDoc | null> {
-  const userRef = doc(db, 'users', user.uid);
+async function loadOrCreateUserProfile(user) {
+  const { db, fsMod } = await initFirebase();
+  const userRef = fsMod.doc(db, 'users', user.uid);
   const path = `users/${user.uid}`;
 
   try {
-    const snap = await getDoc(userRef);
+    const snap = await fsMod.getDoc(userRef);
     if (snap.exists()) {
-      const data = snap.data() as Partial<UserProfileDoc>;
+      const data = snap.data() || {};
       return {
         uid: user.uid,
         email: data.email || user.email || '',
@@ -331,8 +353,8 @@ async function loadOrCreateUserProfile(user: User): Promise<UserProfileDoc | nul
     }
 
     const providerId = user.providerData?.[0]?.providerId || 'google.com';
-    const provider: 'google' | 'apple' = providerId.includes('apple') ? 'apple' : 'google';
-    const newProfile: UserProfileDoc = {
+    const provider = providerId.includes('apple') ? 'apple' : 'google';
+    const newProfile = {
       uid: user.uid,
       email: (user.email || '').slice(0, 254),
       displayName: (user.displayName || user.email?.split('@')[0] || 'Learner').slice(0, 100),
@@ -347,10 +369,10 @@ async function loadOrCreateUserProfile(user: User): Promise<UserProfileDoc | nul
       blueRating: 0,
     };
 
-    await setDoc(userRef, {
+    await fsMod.setDoc(userRef, {
       ...newProfile,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
+      createdAt: fsMod.serverTimestamp(),
+      updatedAt: fsMod.serverTimestamp(),
     });
     return newProfile;
   } catch (error) {
@@ -358,7 +380,7 @@ async function loadOrCreateUserProfile(user: User): Promise<UserProfileDoc | nul
   }
 }
 
-function setAuthModalStatus(msg: string, tone: 'info' | 'error' | 'success'): void {
+function setAuthModalStatus(msg, tone) {
   const el = document.getElementById('authModalStatus');
   if (!el) return;
   el.textContent = msg;
@@ -383,54 +405,111 @@ function setAuthModalStatus(msg: string, tone: 'info' | 'error' | 'success'): vo
   }
 }
 
-async function signInGoogle(): Promise<void> {
+function setAuthButtonsDisabled(disabled) {
+  const gBtn = document.getElementById('googleSignInBtn');
+  const aBtn = document.getElementById('appleSignInBtn');
+  [gBtn, aBtn].forEach((btn) => {
+    if (!btn) return;
+    btn.disabled = disabled;
+    btn.classList.toggle('opacity-70', disabled);
+  });
+}
+
+async function signInGoogle() {
+  if (state.signInBusy) return;
+  state.signInBusy = true;
+  setAuthButtonsDisabled(true);
+
   try {
-    setAuthModalStatus('Opening Google Sign-In...', 'info');
-    await signInWithPopup(auth, googleProvider);
+    setAuthModalStatus(
+      state.firebaseReady ? 'Opening Google Sign-In...' : 'Connecting to Google Sign-In...',
+      'info'
+    );
+    const { auth, googleProvider, authMod } = await initFirebase();
+    await authMod.signInWithPopup(auth, googleProvider);
     setAuthModalStatus('Signed in with Google! Syncing your CyberAura profile...', 'success');
     setTimeout(() => {
       if (typeof window.closeModal === 'function') window.closeModal('authModal');
     }, 550);
-  } catch (err: unknown) {
-    const code = (err as { code?: string })?.code || '';
-    if (code === 'auth/popup-closed-by-user') {
+  } catch (err) {
+    const code = (err && err.code) || '';
+    const host = window.location.hostname || 'this domain';
+    if (code === 'auth/unauthorized-domain') {
+      setAuthModalStatus(
+        `Domain "${host}" is not yet authorized in Firebase Authentication. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains, then click Continue with Google again.`,
+        'error'
+      );
+    } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
       setAuthModalStatus('Sign-in popup closed. Click Continue with Google to try again.', 'info');
     } else if (code === 'auth/popup-blocked') {
-      setAuthModalStatus('Popup was blocked by your browser. Please allow popups for CyberAura Academy.', 'error');
+      setAuthModalStatus('Popup was blocked by your browser. Please allow popups for CyberAura Academy and try again.', 'error');
+    } else if (code === 'auth/operation-not-allowed') {
+      setAuthModalStatus('Google Sign-In is disabled in Firebase Console. Enable Authentication → Sign-in method → Google.', 'error');
     } else {
-      setAuthModalStatus(`Google Sign-In error: ${err instanceof Error ? err.message : String(err)}`, 'error');
+      setAuthModalStatus(
+        `Google Sign-In error: ${err instanceof Error ? err.message : String(err)}`,
+        'error'
+      );
     }
+  } finally {
+    state.signInBusy = false;
+    setAuthButtonsDisabled(false);
   }
 }
 
-async function signInApple(): Promise<void> {
+async function signInApple() {
+  if (state.signInBusy) return;
+  state.signInBusy = true;
+  setAuthButtonsDisabled(true);
+
   try {
-    setAuthModalStatus('Opening Apple Sign-In...', 'info');
-    await signInWithPopup(auth, appleProvider);
+    setAuthModalStatus(
+      state.firebaseReady ? 'Opening Apple Sign-In...' : 'Connecting to Apple Sign-In...',
+      'info'
+    );
+    const { auth, appleProvider, authMod } = await initFirebase();
+    await authMod.signInWithPopup(auth, appleProvider);
     setAuthModalStatus('Signed in with Apple! Syncing your CyberAura profile...', 'success');
     setTimeout(() => {
       if (typeof window.closeModal === 'function') window.closeModal('authModal');
     }, 550);
-  } catch (err: unknown) {
-    const code = (err as { code?: string })?.code || '';
-    if (code === 'auth/operation-not-allowed' || code === 'auth/invalid-credential') {
+  } catch (err) {
+    const code = (err && err.code) || '';
+    const host = window.location.hostname || 'this domain';
+    if (code === 'auth/unauthorized-domain') {
+      setAuthModalStatus(
+        `Domain "${host}" is not yet authorized in Firebase Authentication. Add "${host}" under Firebase Console → Authentication → Settings → Authorized domains.`,
+        'error'
+      );
+    } else if (code === 'auth/operation-not-allowed' || code === 'auth/invalid-credential') {
       setAuthModalStatus(
         'Apple Sign-In is wired and ready—enable the Apple provider in your Firebase Console (Authentication → Sign-in method → Apple) with your Apple Developer Service ID, or sign in instantly with Google above.',
         'info'
       );
-    } else if (code === 'auth/popup-closed-by-user') {
+    } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
       setAuthModalStatus('Apple Sign-In popup closed before completion.', 'info');
+    } else if (code === 'auth/popup-blocked') {
+      setAuthModalStatus('Popup was blocked by your browser. Please allow popups for CyberAura Academy.', 'error');
     } else {
       setAuthModalStatus(
         'Apple Sign-In requires the Apple provider to be enabled in Firebase Console. Use Continue with Google for instant sign-in right now.',
         'info'
       );
     }
+  } finally {
+    state.signInBusy = false;
+    setAuthButtonsDisabled(false);
   }
 }
 
-async function logOut(): Promise<void> {
-  await signOut(auth);
+async function logOut() {
+  try {
+    if (fb) {
+      await fb.authMod.signOut(fb.auth);
+    }
+  } catch (err) {
+    console.warn('Sign out notice:', err);
+  }
   state.user = null;
   state.profile = null;
   state.isAdmin = false;
@@ -443,7 +522,7 @@ async function logOut(): Promise<void> {
   }
 }
 
-async function redeemProCode(rawCode: string): Promise<{ ok: boolean; message: string }> {
+async function redeemProCode(rawCode) {
   const user = state.user;
   if (!user || !state.profile) {
     return {
@@ -452,7 +531,7 @@ async function redeemProCode(rawCode: string): Promise<{ ok: boolean; message: s
     };
   }
 
-  const normalized = rawCode
+  const normalized = String(rawCode || '')
     .trim()
     .toUpperCase()
     .replace(/[^A-Z0-9-]/g, '')
@@ -472,13 +551,14 @@ async function redeemProCode(rawCode: string): Promise<{ ok: boolean; message: s
     };
   }
 
+  const { db, fsMod } = await initFirebase();
   const codePath = `redeem_codes/${normalized}`;
-  const codeRef = doc(db, 'redeem_codes', normalized);
-  const userRef = doc(db, 'users', user.uid);
+  const codeRef = fsMod.doc(db, 'redeem_codes', normalized);
+  const userRef = fsMod.doc(db, 'users', user.uid);
 
   let codeSnap;
   try {
-    codeSnap = await getDoc(codeRef);
+    codeSnap = await fsMod.getDoc(codeRef);
   } catch (error) {
     handleFirestoreError(error, OperationType.GET, codePath);
   }
@@ -490,7 +570,7 @@ async function redeemProCode(rawCode: string): Promise<{ ok: boolean; message: s
     };
   }
 
-  const codeData = codeSnap.data() as RedeemCodeDoc;
+  const codeData = codeSnap.data();
   if (codeData.status !== 'active') {
     return {
       ok: false,
@@ -502,18 +582,18 @@ async function redeemProCode(rawCode: string): Promise<{ ok: boolean; message: s
   }
 
   try {
-    const batch = writeBatch(db);
+    const batch = fsMod.writeBatch(db);
     batch.update(userRef, {
       plan: 'pro',
       planCycle: codeData.planCycle,
       redeemedCode: normalized,
-      updatedAt: serverTimestamp(),
+      updatedAt: fsMod.serverTimestamp(),
     });
     batch.update(codeRef, {
       status: 'redeemed',
       redeemedByUid: user.uid,
       redeemedByEmail: (user.email || '').slice(0, 254),
-      updatedAt: serverTimestamp(),
+      updatedAt: fsMod.serverTimestamp(),
     });
     await batch.commit();
 
@@ -526,25 +606,20 @@ async function redeemProCode(rawCode: string): Promise<{ ok: boolean; message: s
     notifyApp();
     return {
       ok: true,
-      message: `CyberAura Pro (${codeData.planCycle.toUpperCase()}) unlocked! All 21 Hard & Extreme Boss labs are now open and ads are removed.`,
+      message: `CyberAura Pro (${String(codeData.planCycle || 'pro').toUpperCase()}) unlocked! All 21 Hard & Extreme Boss labs are now open and ads are removed.`,
     };
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, `${codePath} + users/${user.uid}`);
   }
 }
 
-function syncLocalProgressToCloud(payload: {
-  completedLessons: string[];
-  bossBadges: string[];
-  redRating: number;
-  blueRating: number;
-}): void {
-  if (!state.authReady || !state.user || !state.profile) return;
+function syncLocalProgressToCloud(payload) {
+  if (!state.authReady || !state.user || !state.profile || !fb) return;
 
-  const cleanLessons = Array.from(new Set(payload.completedLessons))
+  const cleanLessons = Array.from(new Set(payload.completedLessons || []))
     .map((s) => String(s).slice(0, 32))
     .slice(0, 50);
-  const cleanBadges = Array.from(new Set(payload.bossBadges))
+  const cleanBadges = Array.from(new Set(payload.bossBadges || []))
     .map((s) => String(s).slice(0, 32))
     .slice(0, 15);
   const cleanRed = Math.max(0, Math.min(100, Math.round(Number(payload.redRating) || 0)));
@@ -559,18 +634,19 @@ function syncLocalProgressToCloud(payload: {
 
   progressSyncTimer = window.setTimeout(async () => {
     progressSyncTimer = null;
-    if (!state.user || !state.profile) return;
-    const userRef = doc(db, 'users', state.user.uid);
+    if (!state.user || !state.profile || !fb) return;
+    const { db, fsMod } = fb;
+    const userRef = fsMod.doc(db, 'users', state.user.uid);
     const path = `users/${state.user.uid}`;
     try {
-      await updateDoc(userRef, {
-        displayName: state.profile.displayName.slice(0, 100),
-        photoURL: state.profile.photoURL.slice(0, 500),
+      await fsMod.updateDoc(userRef, {
+        displayName: String(state.profile.displayName || 'Learner').slice(0, 100),
+        photoURL: String(state.profile.photoURL || '').slice(0, 500),
         completedLessons: cleanLessons,
         bossBadges: cleanBadges,
         redRating: cleanRed,
         blueRating: cleanBlue,
-        updatedAt: serverTimestamp(),
+        updatedAt: fsMod.serverTimestamp(),
       });
       lastSyncedHash = hash;
       state.profile = {
@@ -589,28 +665,29 @@ function syncLocalProgressToCloud(payload: {
 // =========================================================================
 // Founder Admin Panel Actions (Strictly Enforced by Firestore Rules)
 // =========================================================================
-function setAdminStatus(msg: string): void {
+function setAdminStatus(msg) {
   const el = document.getElementById('adminStatusNotice');
   if (!el) return;
   el.textContent = msg;
   el.classList.remove('hidden');
 }
 
-async function adminRefreshAll(): Promise<void> {
+async function adminRefreshAll() {
   if (!state.isAdmin) return;
+  const { db, fsMod } = await initFirebase();
   const usersListEl = document.getElementById('adminUsersList');
   const codesListEl = document.getElementById('adminCodesList');
-  const searchInput = document.getElementById('adminUserSearch') as HTMLInputElement | null;
-  const filterText = (searchInput?.value || '').trim().toLowerCase();
+  const searchInput = document.getElementById('adminUserSearch');
+  const filterText = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
 
   try {
-    const usersSnap = await getDocs(query(collection(db, 'users'), limit(50)));
-    const users: UserProfileDoc[] = usersSnap.docs.map((d) => d.data() as UserProfileDoc);
+    const usersSnap = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'users'), fsMod.limit(50)));
+    const users = usersSnap.docs.map((d) => d.data());
     const filteredUsers = filterText
       ? users.filter(
           (u) =>
-            u.email.toLowerCase().includes(filterText) ||
-            u.displayName.toLowerCase().includes(filterText)
+            String(u.email || '').toLowerCase().includes(filterText) ||
+            String(u.displayName || '').toLowerCase().includes(filterText)
         )
       : users;
 
@@ -657,8 +734,8 @@ async function adminRefreshAll(): Promise<void> {
   }
 
   try {
-    const codesSnap = await getDocs(query(collection(db, 'redeem_codes'), limit(50)));
-    const codes: RedeemCodeDoc[] = codesSnap.docs.map((d) => d.data() as RedeemCodeDoc);
+    const codesSnap = await fsMod.getDocs(fsMod.query(fsMod.collection(db, 'redeem_codes'), fsMod.limit(50)));
+    const codes = codesSnap.docs.map((d) => d.data());
 
     if (codesListEl) {
       if (!codes.length) {
@@ -712,20 +789,17 @@ async function adminRefreshAll(): Promise<void> {
   }
 }
 
-async function adminToggleUserPlan(
-  targetUid: string,
-  nextPlan: 'free' | 'pro',
-  nextCycle: 'none' | 'monthly' | 'annual' | 'lifetime' = 'annual'
-): Promise<void> {
+async function adminToggleUserPlan(targetUid, nextPlan, nextCycle = 'annual') {
   if (!state.isAdmin) return;
-  const userRef = doc(db, 'users', targetUid);
+  const { db, fsMod } = await initFirebase();
+  const userRef = fsMod.doc(db, 'users', targetUid);
   const path = `users/${targetUid}`;
   try {
-    await updateDoc(userRef, {
+    await fsMod.updateDoc(userRef, {
       plan: nextPlan,
       planCycle: nextPlan === 'pro' ? nextCycle : 'none',
       redeemedCode: nextPlan === 'pro' ? 'ADMIN-GRANT' : '',
-      updatedAt: serverTimestamp(),
+      updatedAt: fsMod.serverTimestamp(),
     });
     if (state.user?.uid === targetUid && state.profile) {
       state.profile = {
@@ -735,29 +809,27 @@ async function adminToggleUserPlan(
       };
       notifyApp();
     }
-    setAdminStatus(`Updated learner plan to ${nextPlan.toUpperCase()} (${nextCycle}).`);
+    setAdminStatus(`Updated learner plan to ${String(nextPlan).toUpperCase()} (${nextCycle}).`);
     await adminRefreshAll();
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
 }
 
-function generateRandomCodeString(): string {
+function generateRandomCodeString() {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   const seg = () =>
     Array.from({ length: 4 }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
   return `CYBERAURA-PRO-${seg()}-${seg()}`;
 }
 
-async function adminGenerateCode(
-  planCycle: 'monthly' | 'annual' | 'lifetime',
-  note: string
-): Promise<string | null> {
+async function adminGenerateCode(planCycle, note) {
   if (!state.isAdmin || !state.user) return null;
+  const { db, fsMod } = await initFirebase();
   const code = generateRandomCodeString();
   const path = `redeem_codes/${code}`;
   try {
-    await setDoc(doc(db, 'redeem_codes', code), {
+    await fsMod.setDoc(fsMod.doc(db, 'redeem_codes', code), {
       code,
       planCycle,
       status: 'active',
@@ -765,10 +837,10 @@ async function adminGenerateCode(
       createdByUid: state.user.uid,
       redeemedByUid: '',
       redeemedByEmail: '',
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
+      createdAt: fsMod.serverTimestamp(),
+      updatedAt: fsMod.serverTimestamp(),
     });
-    setAdminStatus(`Generated single-use ${planCycle.toUpperCase()} code: ${code}`);
+    setAdminStatus(`Generated single-use ${String(planCycle).toUpperCase()} code: ${code}`);
     await adminRefreshAll();
     return code;
   } catch (error) {
@@ -776,31 +848,29 @@ async function adminGenerateCode(
   }
 }
 
-async function adminSetCodeStatus(
-  codeId: string,
-  nextStatus: 'active' | 'revoked'
-): Promise<void> {
+async function adminSetCodeStatus(codeId, nextStatus) {
   if (!state.isAdmin) return;
+  const { db, fsMod } = await initFirebase();
   const path = `redeem_codes/${codeId}`;
   try {
-    await updateDoc(doc(db, 'redeem_codes', codeId), {
+    await fsMod.updateDoc(fsMod.doc(db, 'redeem_codes', codeId), {
       status: nextStatus,
-      updatedAt: serverTimestamp(),
+      updatedAt: fsMod.serverTimestamp(),
     });
-    setAdminStatus(`Updated code ${codeId} to ${nextStatus.toUpperCase()}.`);
+    setAdminStatus(`Updated code ${codeId} to ${String(nextStatus).toUpperCase()}.`);
     await adminRefreshAll();
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
 }
 
-async function openAdminPanel(): Promise<void> {
+async function openAdminPanel() {
   if (!state.isAdmin) return;
   if (typeof window.openModal === 'function') window.openModal('adminModal');
   await adminRefreshAll();
 }
 
-// Initialize bridge & Auth listener
+// Expose bridge synchronously BEFORE async Firebase CDN imports finish so UI clicks never fail silently
 window.CyberAuraPro = {
   isAuthReady: () => state.authReady,
   isSignedIn: () => Boolean(state.user),
@@ -820,30 +890,19 @@ window.CyberAuraPro = {
   adminSetCodeStatus,
 };
 
-onAuthStateChanged(auth, async (user) => {
-  state.user = user;
-  if (user) {
-    try {
-      state.profile = await loadOrCreateUserProfile(user);
-    } catch (err) {
-      console.error('Failed loading CyberAura profile:', err);
-      state.profile = null;
-    }
-  } else {
-    state.profile = null;
-  }
-  state.authReady = true;
-  notifyApp();
-});
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    syncAdSenseVisibility(state.isPro);
-    initInteractiveFX();
-    renderHeaderAuthUI();
-  });
-} else {
-  syncAdSenseVisibility(state.isPro);
+function bootUI() {
   initInteractiveFX();
+  syncAdSenseVisibility(state.isPro);
   renderHeaderAuthUI();
 }
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootUI, { once: true });
+} else {
+  bootUI();
+}
+
+// Start Firebase CDN ESM initialization in background immediately
+initFirebase().catch((err) => {
+  console.warn('Firebase background init deferred until sign-in:', err);
+});
