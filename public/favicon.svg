@@ -1,39 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
   <defs>
-    <linearGradient id="caBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#131320" />
-      <stop offset="100%" stop-color="#07070A" />
+    <linearGradient id="caAuraLeft" x1="8" y1="56" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9B1138" />
+      <stop offset="52%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#D946EF" />
     </linearGradient>
-    <linearGradient id="caGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F3E5AB" />
-      <stop offset="50%" stop-color="#D4AF37" />
-      <stop offset="100%" stop-color="#A28424" />
-    </linearGradient>
-    <linearGradient id="caRedSide" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#C026D3" />
-      <stop offset="55%" stop-color="#9B1138" />
-      <stop offset="100%" stop-color="#800020" />
-    </linearGradient>
-    <linearGradient id="caCyanSide" x1="100%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="caAuraRight" x1="30" y1="6" x2="56" y2="56" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#38BDF8" />
       <stop offset="55%" stop-color="#06B6D4" />
-      <stop offset="100%" stop-color="#0E7490" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="caAuraGold" x1="22" y1="28" x2="42" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="55%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#B48318" />
     </linearGradient>
   </defs>
 
-  <!-- Obsidian Rounded Badge (High contrast on both light & dark browser tabs) -->
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#caBg)" stroke="url(#caGold)" stroke-width="2.5" />
+  <!-- Modern Transparent-Background CyberAura Emblem (No Square Box) -->
+  <!-- Left Sculpted Attack Ribbon (Burgundy -> Crimson -> Magenta) -->
+  <path
+    d="M32 4C29.4 4 27.1 5.5 26 7.8L7.2 47.4C5.4 51.2 8.2 55.6 12.4 55.6H19.8C21.9 55.6 23.8 54.4 24.7 52.5L32 36.8V4Z"
+    fill="url(#caAuraLeft)"
+  />
 
-  <!-- Split Purple-Loop Shield: Left = Attack (Burgundy/Magenta), Right = Defense (Aura Cyan) -->
-  <path d="M32 10 L13 17.5 V31.5 C13 43.2 21.1 51.3 32 55 Z" fill="url(#caRedSide)" />
-  <path d="M32 10 L51 17.5 V31.5 C51 43.2 42.9 51.3 32 55 Z" fill="url(#caCyanSide)" />
+  <!-- Right Sculpted Defense Ribbon (Sky -> Aura Cyan) -->
+  <path
+    d="M32 4C34.6 4 36.9 5.5 38 7.8L56.8 47.4C58.6 51.2 55.8 55.6 51.6 55.6H44.2C42.1 55.6 40.2 54.4 39.3 52.5L32 36.8V4Z"
+    fill="url(#caAuraRight)"
+  />
 
-  <!-- Crisp Gold Shield Outline -->
-  <path d="M32 10 L51 17.5 V31.5 C51 43.2 42.9 51.3 32 55 C21.1 51.3 13 43.2 13 31.5 V17.5 Z" fill="none" stroke="url(#caGold)" stroke-width="2.6" stroke-linejoin="round" />
-
-  <!-- Inner Obsidian Core Facet -->
-  <polygon points="32,19 42,31 32,44 22,31" fill="#07070A" stroke="#F3E5AB" stroke-width="1.8" stroke-linejoin="round" />
-
-  <!-- Luminous 4-Point CyberAura Star Core -->
-  <path d="M32 23.5 Q32 31 39.5 31 Q32 31 32 38.5 Q32 31 24.5 31 Q32 31 32 23.5 Z" fill="#F5F5F0" />
+  <!-- Clean Negative-Space Cutout + Suspended Faceted Gold Aura Core -->
+  <path
+    d="M32 20L24.2 38.2L32 43.2L39.8 38.2L32 20Z"
+    fill="#07070A"
+  />
+  <path
+    d="M32 35.5L41.5 47.5L32 59.5L22.5 47.5L32 35.5Z"
+    fill="url(#caAuraGold)"
+  />
+  <path
+    d="M32 41.2L36.2 47.5L32 53.8L27.8 47.5L32 41.2Z"
+    fill="#FFFBEB"
+    opacity="0.92"
+  />
 </svg>

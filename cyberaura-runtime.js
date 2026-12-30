@@ -302,15 +302,15 @@ function renderHeaderAuthUI() {
   }
 
   if (adminNavBtn) {
-    adminNavBtn.classList.toggle('hidden', !state.isAdmin);
-    adminNavBtn.classList.toggle('inline-flex', state.isAdmin);
+    adminNavBtn.classList.add('hidden');
+    adminNavBtn.classList.toggle('sm:inline-flex', state.isAdmin);
   }
   if (mobileAdminBtn) {
     mobileAdminBtn.classList.toggle('hidden', !state.isAdmin);
   }
 
   if (upgradeCtaBtn && upgradeCtaText) {
-    upgradeCtaText.textContent = state.isPro ? 'Practice Arena (Pro)' : 'Go Pro · Arena';
+    upgradeCtaText.textContent = state.isPro ? 'Arena Pro' : 'Go Pro';
   }
 
   if (redeemSignedOutGate && redeemFormEl) {

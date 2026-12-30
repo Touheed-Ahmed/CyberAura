@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>CyberAura Academy | Hands-On Purple Team Cybersecurity Training</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
-  <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=1" />
-  <link rel="apple-touch-icon" href="/favicon.svg?v=1" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
   <meta name="theme-color" content="#07070A" />
   <meta name="description" content="Hands-on Purple Team cybersecurity training built for students, career switchers, SOC analysts, and security teams. Practice 35 live browser labs across 7 active chapters, explore Chapters 8–10 on our roadmap, and master the 15-Module Mega-Bundle (180 digital assets)." />
   <meta property="og:title" content="CyberAura Academy | Hands-On Purple Team Cybersecurity Training" />
@@ -480,44 +480,44 @@
   <div id="cursorAuraOrb" aria-hidden="true"></div>
 
   <!-- Sticky Navigation Header (Arena-First, Auth-Aware & Multi-View) -->
-  <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-obsidian/90 border-b border-obsidian-border transition-all duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2.5 sm:gap-5 w-full">
+  <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-obsidian/90 border-b border-obsidian-border transition-all duration-200 overflow-x-clip">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3 xl:gap-4 w-full min-w-0">
       
       <!-- Zone 1: Brand Lockup (Navigates to Home) -->
-      <a href="/" onclick="navigateTo('home'); return false;" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0 focus:outline-none">
-        <div class="h-9 w-9 sm:h-11 sm:w-11 rounded-xl bg-black border border-obsidian-border group-hover:border-gold/60 p-1.5 flex items-center justify-center shadow-lg transition-colors duration-200 shrink-0">
+      <a href="/" onclick="navigateTo('home'); return false;" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink-0 focus:outline-none">
+        <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-black border border-obsidian-border group-hover:border-gold/60 p-1.5 flex items-center justify-center shadow-lg transition-colors duration-200 shrink-0">
           <img src="/src/assets/images/cyberaura_logo.svg" alt="CyberAura Logo" class="h-full w-full object-contain" />
         </div>
         <div class="flex flex-col min-w-0">
           <div class="flex items-baseline leading-none">
-            <span class="text-lg sm:text-xl font-black tracking-tight text-white font-sans">Cyber</span>
-            <span class="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-aura-magenta via-purple-400 to-aura-cyan bg-clip-text text-transparent font-sans">Aura</span>
+            <span class="text-base sm:text-lg font-black tracking-tight text-white font-sans">Cyber</span>
+            <span class="text-base sm:text-lg font-black tracking-tight bg-gradient-to-r from-aura-magenta via-purple-400 to-aura-cyan bg-clip-text text-transparent font-sans">Aura</span>
           </div>
-          <span id="headerUrlIndicator" class="text-[10px] sm:text-[11px] font-mono tracking-wider text-gold lowercase truncate mt-0.5">cyberaura.academy</span>
+          <span id="headerUrlIndicator" class="text-[10px] font-mono tracking-wider text-gold lowercase truncate max-w-[125px] sm:max-w-[165px] mt-0.5">cyberaura.academy</span>
         </div>
       </a>
 
       <!-- Zone 2: Desktop Navigation Links (Arena & Pro Pricing First) -->
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-cream-muted">
+      <nav class="hidden xl:flex items-center gap-4 2xl:gap-6 text-[13px] 2xl:text-sm font-medium text-cream-muted min-w-0">
         <a href="/" id="nav-home" onclick="navigateTo('home'); return false;" class="nav-link text-gold font-semibold hover:text-gold transition-colors whitespace-nowrap shrink-0">Home</a>
         <a href="/arena" id="nav-arena" onclick="navigateTo('arena'); return false;" class="nav-link text-aura-cyan hover:text-white font-semibold transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5">
           <span>Practice Arena</span>
         </a>
         <a href="/#pricing" onclick="navigateTo('home', 'pricing'); return false;" class="nav-link text-gold hover:text-gold-light font-semibold transition-colors whitespace-nowrap shrink-0">Pro Pricing</a>
         <a href="/#master-curriculum" onclick="navigateTo('home', 'master-curriculum'); return false;" class="nav-link hover:text-gold transition-colors whitespace-nowrap shrink-0">Curriculum</a>
-        <a href="/#who-we-help" onclick="navigateTo('home', 'who-we-help'); return false;" class="nav-link hover:text-gold transition-colors whitespace-nowrap shrink-0">Who We Help</a>
+        <a href="/#who-we-help" onclick="navigateTo('home', 'who-we-help'); return false;" class="hidden 2xl:inline-block nav-link hover:text-gold transition-colors whitespace-nowrap shrink-0">Who We Help</a>
         <a href="/megabundle" id="nav-megabundle" onclick="navigateTo('megabundle'); return false;" class="nav-link text-cream-muted hover:text-gold transition-colors whitespace-nowrap shrink-0">Study Vault</a>
         <button onclick="openModal('contactModal')" class="hover:text-gold transition-colors whitespace-nowrap shrink-0 cursor-pointer">Contact</button>
       </nav>
 
       <!-- Zone 3: Auth, Founder Admin, Primary Pro CTA & Mobile Menu -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <!-- Founder Admin Button (Visible ONLY to authenticated Founder Admin) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Founder Admin Button (Visible ONLY to authenticated Founder Admin on sm+) -->
         <button
           id="headerAdminBtn"
           type="button"
           onclick="window.CyberAuraPro && window.CyberAuraPro.openAdminPanel()"
-          class="hidden px-3 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-gold/60 text-gold font-mono font-bold text-[11px] uppercase tracking-wider items-center gap-1.5 cursor-pointer whitespace-nowrap"
+          class="hidden px-2.5 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-gold/60 text-gold font-mono font-bold text-[11px] uppercase tracking-wider items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
         >
           <span>Admin</span>
         </button>
@@ -527,13 +527,13 @@
           id="headerCmdPaletteBtn"
           type="button"
           onclick="openCommandPalette()"
+          title="Quick Search Labs & Chapters (Ctrl+K / Cmd+K)"
           aria-label="Quick Search Labs and Chapters (Ctrl+K)"
-          class="inline-flex px-2.5 sm:px-3 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-cream-muted hover:text-cream text-xs font-mono transition-colors items-center gap-2 cursor-pointer whitespace-nowrap"
+          class="inline-flex px-2 sm:px-2.5 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-cream-muted hover:text-cream text-xs font-mono transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
         >
           <svg class="w-3.5 h-3.5 text-aura-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
           </svg>
-          <span class="hidden xl:inline text-[11px] font-sans font-medium text-cream-muted">Search Labs</span>
           <kbd id="headerCmdKHint" class="px-1.5 py-0.5 rounded-md bg-obsidian-deep border border-obsidian-border text-[10px] font-mono text-gold">⌘K</kbd>
         </button>
 
@@ -542,7 +542,7 @@
           id="headerSignInBtn"
           type="button"
           onclick="openModal('authModal')"
-          class="inline-flex px-3.5 py-2 sm:py-2.5 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-aura-cyan/60 text-cream text-xs font-semibold tracking-wide transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
+          class="inline-flex px-3 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-aura-cyan/60 text-cream text-xs font-semibold tracking-wide transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
         >
           <span>Sign In</span>
         </button>
@@ -552,13 +552,13 @@
           id="headerAccountChip"
           type="button"
           onclick="openModal('accountModal')"
-          class="hidden px-2.5 py-1.5 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/50 transition-colors items-center gap-2 cursor-pointer max-w-[175px]"
+          class="hidden px-2 py-1.5 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/50 transition-colors items-center gap-2 cursor-pointer max-w-[138px] shrink-0"
         >
           <img id="headerAccountAvatar" src="" alt="Account avatar" referrerpolicy="no-referrer" class="hidden w-7 h-7 rounded-lg object-cover border border-gold/40 shrink-0" />
           <span id="headerAccountInitials" class="w-7 h-7 rounded-lg bg-burgundy border border-gold/50 text-gold font-mono font-bold text-xs flex items-center justify-center shrink-0">CA</span>
-          <span class="hidden sm:flex flex-col items-start min-w-0 leading-tight text-left">
-            <span id="headerAccountName" class="text-xs font-bold text-cream truncate max-w-[100px]">Learner</span>
-            <span id="headerAccountPlanBadge" class="text-[10px] font-mono font-semibold text-aura-cyan uppercase tracking-wider">FREE TIER</span>
+          <span class="hidden md:flex flex-col items-start min-w-0 leading-tight text-left">
+            <span id="headerAccountName" class="text-[11px] font-bold text-cream truncate max-w-[78px]">Learner</span>
+            <span id="headerAccountPlanBadge" class="text-[9px] font-mono font-semibold text-aura-cyan uppercase tracking-wider truncate max-w-[78px]">FREE TIER</span>
           </span>
         </button>
 
@@ -567,10 +567,10 @@
           href="/#pricing" 
           id="headerPrimaryCta"
           onclick="handleHeaderCtaClick(event)" 
-          class="hidden sm:inline-flex relative group px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs font-bold tracking-wide uppercase transition-all duration-200 bg-burgundy hover:bg-burgundy-hover text-cream border border-gold/60 hover:border-gold shadow-md hover:shadow-gold/20 items-center gap-2 whitespace-nowrap shrink-0"
+          class="hidden sm:inline-flex relative group px-3 sm:px-3.5 py-2 rounded-xl text-xs font-bold tracking-wide uppercase transition-all duration-200 bg-burgundy hover:bg-burgundy-hover text-cream border border-gold/60 hover:border-gold shadow-md hover:shadow-gold/20 items-center gap-1.5 whitespace-nowrap shrink-0"
         >
-          <span id="headerPrimaryCtaText">Go Pro · Arena</span>
-          <svg class="w-4 h-4 text-gold transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <span id="headerPrimaryCtaText">Go Pro</span>
+          <svg class="w-3.5 h-3.5 text-gold transform group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
           </svg>
         </a>
@@ -581,12 +581,12 @@
           type="button"
           aria-label="Toggle Navigation Menu" 
           aria-expanded="false"
-          class="lg:hidden min-h-[44px] min-w-[44px] p-2.5 rounded-xl text-cream hover:text-gold bg-obsidian-surface border border-gold/40 hover:border-gold flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-gold/50 transition-all cursor-pointer shadow-md active:scale-95 shrink-0"
+          class="xl:hidden min-h-[40px] min-w-[40px] p-2 rounded-xl text-cream hover:text-gold bg-obsidian-surface border border-gold/40 hover:border-gold flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-gold/50 transition-all cursor-pointer shadow-md active:scale-95 shrink-0"
         >
-          <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg id="menuIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
-          <svg id="closeIcon" class="w-6 h-6 hidden text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg id="closeIcon" class="w-5 h-5 hidden text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
@@ -595,7 +595,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden w-full px-4 pt-3 pb-6 border-t border-obsidian-border bg-obsidian-deep/98 backdrop-blur-2xl shadow-2xl drawer-enter max-h-[calc(100vh-4rem)] overflow-y-auto">
+    <div id="mobileMenu" class="hidden xl:hidden w-full px-4 pt-3 pb-6 border-t border-obsidian-border bg-obsidian-deep/98 backdrop-blur-2xl shadow-2xl drawer-enter max-h-[calc(100vh-4rem)] overflow-y-auto">
       <div id="mobileAuthSlot" class="mb-3">
         <button type="button" onclick="openModal('authModal'); toggleMobileMenu();" class="w-full py-3 px-4 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-aura-cyan/50 text-aura-cyan font-bold text-xs uppercase tracking-wider text-center cursor-pointer">
           Sign In with Google or Apple →
@@ -30896,7 +30896,7 @@
       }
       const headerCtaText = document.getElementById('headerPrimaryCtaText');
       if (headerCtaText) {
-        headerCtaText.textContent = payload.isPro ? 'Practice Arena (Pro)' : 'Go Pro · Arena';
+        headerCtaText.textContent = payload.isPro ? 'Arena Pro' : 'Go Pro';
       }
 
       // Complete deferred deep-link navigation once Firebase Auth finishes hydrating
