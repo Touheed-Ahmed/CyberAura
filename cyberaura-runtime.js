@@ -4,6 +4,7 @@
 
 import { initInteractiveFX } from './cyberaura-fx.js';
 import { syncAdSenseVisibility } from './cyberaura-ads.js';
+import { initCyberAura3D } from './cyberaura-3d.js';
 
 const FIREBASE_CDN_BASE = 'https://www.gstatic.com/firebasejs/11.4.0';
 const FOUNDER_ADMIN_EMAIL = 'ttouheedahmed@gmail.com';
@@ -42,7 +43,7 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-function handleFirestoreError(error, operationType, path) {
+function logFirestoreError(error, operationType, path) {
   const currentUser = fb?.auth?.currentUser || null;
   const errInfo = {
     error: error instanceof Error ? error.message : String(error),
@@ -62,6 +63,27 @@ function handleFirestoreError(error, operationType, path) {
     path,
   };
   console.error('Firestore Error: ', JSON.stringify(errInfo));
+  return errInfo;
+}
+
+function formatUserFirestoreError(error, fallbackMsg) {
+  const code = String(error?.code || '').toLowerCase();
+  const msg = String(error instanceof Error ? error.message : error || '').toLowerCase();
+  if (code.includes('permission-denied') || msg.includes('missing or insufficient permissions')) {
+    return 'Permission denied for this action. Please make sure you are signed in with a verified account.';
+  }
+  if (
+    code.includes('unavailable') ||
+    msg.includes('client is offline') ||
+    msg.includes('could not reach cloud firestore')
+  ) {
+    return 'Unable to reach CyberAura cloud right now. Please check your internet connection and try again.';
+  }
+  return fallbackMsg;
+}
+
+function handleFirestoreError(error, operationType, path) {
+  const errInfo = logFirestoreError(error, operationType, path);
   throw new Error(JSON.stringify(errInfo));
 }
 
@@ -100,9 +122,21 @@ async function initFirebase() {
 
     const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
     // CRITICAL: Explicitly pass firestoreDatabaseId from firebase-applet-config.json
-    const db = cfg.firestoreDatabaseId
-      ? fsMod.getFirestore(app, cfg.firestoreDatabaseId)
-      : fsMod.getFirestore(app);
+    // Use experimentalAutoDetectLongPolling to prevent 10s WebChannel stalls in iframes/proxies
+    const dbId = cfg.firestoreDatabaseId || undefined;
+    let db;
+    try {
+      db = fsMod.initializeFirestore(
+        app,
+        {
+          experimentalAutoDetectLongPolling: true,
+          useFetchStreams: false,
+        },
+        dbId
+      );
+    } catch (_) {
+      db = dbId ? fsMod.getFirestore(app, dbId) : fsMod.getFirestore(app);
+    }
     const auth = authMod.getAuth(app);
 
     const googleProvider = new authMod.GoogleAuthProvider();
@@ -116,14 +150,23 @@ async function initFirebase() {
     state.firebaseReady = true;
     state.firebaseError = null;
 
-    // Non-blocking connection test
-    fsMod
-      .getDocFromServer(fsMod.doc(db, 'test', 'connection'))
-      .catch((error) => {
-        if (error instanceof Error && error.message.includes('the client is offline')) {
-          console.error('Please check your Firebase configuration.');
+    // Non-blocking startup connection test with one retry while long-polling negotiates
+    const testConnection = async (attempt = 0) => {
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      try {
+        await fsMod.getDocFromServer(fsMod.doc(db, 'test', 'connection'));
+      } catch (error) {
+        const msg = error instanceof Error ? error.message : String(error);
+        if (msg.includes('the client is offline')) {
+          if (attempt < 1) {
+            setTimeout(() => testConnection(attempt + 1), 2500);
+          } else {
+            console.error('Please check your Firebase configuration.');
+          }
         }
-      });
+      }
+    };
+    testConnection();
 
     // Attach live auth state listener
     authMod.onAuthStateChanged(auth, async (user) => {
@@ -586,7 +629,11 @@ async function redeemProCode(rawCode) {
   try {
     codeSnap = await fsMod.getDoc(codeRef);
   } catch (error) {
-    handleFirestoreError(error, OperationType.GET, codePath);
+    logFirestoreError(error, OperationType.GET, codePath);
+    return {
+      ok: false,
+      message: formatUserFirestoreError(error, 'Unable to verify that Pro code right now. Please try again.'),
+    };
   }
 
   if (!codeSnap.exists()) {
@@ -635,7 +682,14 @@ async function redeemProCode(rawCode) {
       message: `CyberAura Pro (${String(codeData.planCycle || 'pro').toUpperCase()}) unlocked! All 21 Hard & Extreme Boss labs are now open and ads are removed.`,
     };
   } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, `${codePath} + users/${user.uid}`);
+    logFirestoreError(error, OperationType.WRITE, `${codePath} + users/${user.uid}`);
+    return {
+      ok: false,
+      message: formatUserFirestoreError(
+        error,
+        'Could not activate that Pro code. It may have just been claimed or revoked.'
+      ),
+    };
   }
 }
 
@@ -683,7 +737,8 @@ function syncLocalProgressToCloud(payload) {
         blueRating: cleanBlue,
       };
     } catch (error) {
-      handleFirestoreError(error, OperationType.UPDATE, path);
+      // Log diagnostic info without causing an unhandled promise rejection in background sync
+      logFirestoreError(error, OperationType.UPDATE, path);
     }
   }, 1500);
 }
@@ -756,7 +811,8 @@ async function adminRefreshAll() {
       }
     }
   } catch (error) {
-    handleFirestoreError(error, OperationType.LIST, 'users');
+    logFirestoreError(error, OperationType.LIST, 'users');
+    setAdminStatus(formatUserFirestoreError(error, 'Could not load learner accounts right now.'));
   }
 
   try {
@@ -811,34 +867,41 @@ async function adminRefreshAll() {
       }
     }
   } catch (error) {
-    handleFirestoreError(error, OperationType.LIST, 'redeem_codes');
+    logFirestoreError(error, OperationType.LIST, 'redeem_codes');
+    setAdminStatus(formatUserFirestoreError(error, 'Could not load Pro activation codes right now.'));
   }
 }
 
 async function adminToggleUserPlan(targetUid, nextPlan, nextCycle = 'annual') {
-  if (!state.isAdmin) return;
+  if (!state.isAdmin) return false;
   const { db, fsMod } = await initFirebase();
   const userRef = fsMod.doc(db, 'users', targetUid);
   const path = `users/${targetUid}`;
+  const appliedCycle = nextPlan === 'pro' ? nextCycle : 'none';
+  const appliedCode = nextPlan === 'pro' ? 'ADMIN-GRANT' : '';
   try {
     await fsMod.updateDoc(userRef, {
       plan: nextPlan,
-      planCycle: nextPlan === 'pro' ? nextCycle : 'none',
-      redeemedCode: nextPlan === 'pro' ? 'ADMIN-GRANT' : '',
+      planCycle: appliedCycle,
+      redeemedCode: appliedCode,
       updatedAt: fsMod.serverTimestamp(),
     });
     if (state.user?.uid === targetUid && state.profile) {
       state.profile = {
         ...state.profile,
         plan: nextPlan,
-        planCycle: nextPlan === 'pro' ? nextCycle : 'none',
+        planCycle: appliedCycle,
+        redeemedCode: appliedCode,
       };
       notifyApp();
     }
-    setAdminStatus(`Updated learner plan to ${String(nextPlan).toUpperCase()} (${nextCycle}).`);
+    setAdminStatus(`Updated learner plan to ${String(nextPlan).toUpperCase()} (${appliedCycle}).`);
     await adminRefreshAll();
+    return true;
   } catch (error) {
-    handleFirestoreError(error, OperationType.UPDATE, path);
+    logFirestoreError(error, OperationType.UPDATE, path);
+    setAdminStatus(formatUserFirestoreError(error, 'Failed to update learner plan. Please try again.'));
+    return false;
   }
 }
 
@@ -870,12 +933,14 @@ async function adminGenerateCode(planCycle, note) {
     await adminRefreshAll();
     return code;
   } catch (error) {
-    handleFirestoreError(error, OperationType.CREATE, path);
+    logFirestoreError(error, OperationType.CREATE, path);
+    setAdminStatus(formatUserFirestoreError(error, 'Failed to generate Pro code. Please try again.'));
+    return null;
   }
 }
 
 async function adminSetCodeStatus(codeId, nextStatus) {
-  if (!state.isAdmin) return;
+  if (!state.isAdmin) return false;
   const { db, fsMod } = await initFirebase();
   const path = `redeem_codes/${codeId}`;
   try {
@@ -885,8 +950,11 @@ async function adminSetCodeStatus(codeId, nextStatus) {
     });
     setAdminStatus(`Updated code ${codeId} to ${String(nextStatus).toUpperCase()}.`);
     await adminRefreshAll();
+    return true;
   } catch (error) {
-    handleFirestoreError(error, OperationType.UPDATE, path);
+    logFirestoreError(error, OperationType.UPDATE, path);
+    setAdminStatus(formatUserFirestoreError(error, 'Failed to update code status. Please try again.'));
+    return false;
   }
 }
 
@@ -918,6 +986,9 @@ window.CyberAuraPro = {
 
 function bootUI() {
   initInteractiveFX();
+  initCyberAura3D().catch((err) => {
+    console.warn('CyberAura 3D scene fallback active:', err);
+  });
   syncAdSenseVisibility(state.isPro);
   renderHeaderAuthUI();
 }

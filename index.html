@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth overflow-x-hidden">
+<html lang="en" class="scroll-smooth overflow-x-clip">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -78,7 +78,7 @@
       background-color: #07070A;
       color: #F5F5F0;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
       max-width: 100vw;
       margin: 0;
@@ -321,14 +321,43 @@
     header.header-scroll-up {
       border-bottom-color: rgba(0, 229, 255, 0.42);
     }
-    .fx-reveal {
+    html.fx-motion-ready .fx-reveal,
+    html.fx-motion-ready [data-reveal="text"] {
       opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 14px, 0);
+      transition:
+        opacity 0.46s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-delay, 0ms),
+        transform 0.46s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-delay, 0ms);
+      will-change: transform, opacity;
     }
-    .fx-reveal.fx-visible {
+    html.fx-motion-ready [data-reveal="card"] {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.986);
+      transition:
+        opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-delay, 0ms),
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1) var(--fx-delay, 0ms),
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+      will-change: transform, opacity;
+    }
+    html.fx-motion-ready .fx-reveal.fx-visible,
+    html.fx-motion-ready [data-reveal="text"].fx-visible {
       opacity: 1;
       transform: translate3d(0, 0, 0);
+    }
+    html.fx-motion-ready [data-reveal="card"].fx-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    html.fx-motion-ready [data-reveal="text"].fx-settled {
+      will-change: auto;
+    }
+    html.fx-motion-ready [data-reveal="card"].fx-settled {
+      transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        opacity 0.22s ease;
     }
 
     /* Automatic Ad-Free Guarantee for CyberAura Pro & Founder Admin */
@@ -352,20 +381,95 @@
         animation: none !important;
       }
       #cursorAuraOrb,
-      #scrollMomentumBar {
+      #scrollMomentumBar,
+      #cyberaura3dStage,
+      #toggle3dSceneBtn {
         display: none !important;
       }
       .fx-card,
       .fx-card::after,
-      .fx-reveal {
+      .fx-reveal,
+      [data-reveal] {
         transition: none !important;
         transform: none !important;
+        filter: none !important;
         opacity: 1 !important;
       }
     }
+
+    /* Fixed 3D Scroll-Driven Defense Core Stage & High-Contrast Translucent Layering */
+    #cyberaura3dStage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      background-color: #07070A;
+    }
+    /* Avoid backdrop-filter compositing stalls over active WebGL canvas */
+    body.cyberaura-3d-active header,
+    body.cyberaura-3d-active #mobileMenu,
+    body.cyberaura-3d-active .glass-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    body.cyberaura-3d-active header {
+      background-color: rgba(7, 7, 10, 0.92);
+    }
+    body.cyberaura-3d-active .glass-card {
+      background: linear-gradient(145deg, rgba(20, 20, 32, 0.88) 0%, rgba(12, 12, 20, 0.94) 100%);
+    }
+    body.cyberaura-3d-active #homeView > section#hero,
+    body.cyberaura-3d-active #megaBundleView > section#featured-course {
+      background-color: transparent;
+      background-image: radial-gradient(
+        ellipse 75% 70% at 24% 46%,
+        rgba(7, 7, 10, 0.72) 0%,
+        rgba(7, 7, 10, 0.34) 56%,
+        rgba(7, 7, 10, 0.56) 100%
+      );
+    }
+    body.cyberaura-3d-active #homeView > section.bg-obsidian,
+    body.cyberaura-3d-active #megaBundleView > section.bg-obsidian {
+      background-color: rgba(7, 7, 10, 0.48);
+    }
+    body.cyberaura-3d-active #homeView > section.bg-obsidian-deep,
+    body.cyberaura-3d-active #megaBundleView > section.bg-obsidian-deep {
+      background-color: rgba(11, 11, 17, 0.56);
+    }
+    body.cyberaura-3d-active footer {
+      background-color: rgba(11, 11, 17, 0.84);
+    }
+    body.cyberaura-3d-active #homeView .bg-obsidian-card,
+    body.cyberaura-3d-active #megaBundleView .bg-obsidian-card {
+      background-color: rgba(17, 17, 27, 0.88);
+    }
+    body.cyberaura-3d-active #homeView .bg-obsidian-surface,
+    body.cyberaura-3d-active #megaBundleView .bg-obsidian-surface {
+      background-color: rgba(23, 23, 37, 0.9);
+    }
   </style>
 </head>
-<body class="bg-obsidian text-cream selection:bg-burgundy selection:text-gold-light antialiased overflow-x-hidden">
+<body class="bg-obsidian text-cream selection:bg-burgundy selection:text-gold-light antialiased overflow-x-clip">
+
+  <!-- Fixed 3D Scroll-Driven Defense-in-Depth Core Backdrop (z-0, pointer-events: none) -->
+  <div id="cyberaura3dStage" aria-hidden="true"></div>
+
+  <!-- Compact 3D Scene Toggle (Bottom-Right, Auto-Hidden Inside Practice Arena Labs) -->
+  <button
+    id="toggle3dSceneBtn"
+    type="button"
+    aria-pressed="true"
+    title="Toggle interactive 3D scroll backdrop"
+    class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-obsidian-card/95 hover:bg-obsidian-surface border border-obsidian-border hover:border-gold/60 text-[11px] font-mono font-semibold text-cream-muted hover:text-cream shadow-lg transition-colors cursor-pointer whitespace-nowrap"
+  >
+    <span id="toggle3dSceneDot" class="inline-block w-2 h-2 rounded-full bg-gold shrink-0" aria-hidden="true"></span>
+    <span id="toggle3dSceneLabel">3D On</span>
+  </button>
 
   <!-- Thin Top Scroll Progress Ribbon & Faint Compact Pointer Halo -->
   <div id="scrollMomentumBar" aria-hidden="true"></div>
@@ -412,6 +516,21 @@
           class="hidden px-3 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-gold/60 text-gold font-mono font-bold text-[11px] uppercase tracking-wider items-center gap-1.5 cursor-pointer whitespace-nowrap"
         >
           <span>Admin</span>
+        </button>
+
+        <!-- Quick Lab Launcher Trigger (Ctrl+K / Cmd+K) -->
+        <button
+          id="headerCmdPaletteBtn"
+          type="button"
+          onclick="openCommandPalette()"
+          aria-label="Quick Search Labs and Chapters (Ctrl+K)"
+          class="inline-flex px-2.5 sm:px-3 py-2 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-cream-muted hover:text-cream text-xs font-mono transition-colors items-center gap-2 cursor-pointer whitespace-nowrap"
+        >
+          <svg class="w-3.5 h-3.5 text-aura-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <span class="hidden xl:inline text-[11px] font-sans font-medium text-cream-muted">Search Labs</span>
+          <kbd id="headerCmdKHint" class="px-1.5 py-0.5 rounded-md bg-obsidian-deep border border-obsidian-border text-[10px] font-mono text-gold">⌘K</kbd>
         </button>
 
         <!-- Sign In Button (Shown when signed out) -->
@@ -488,6 +607,20 @@
         Open Founder Admin Panel →
       </button>
 
+      <button
+        type="button"
+        onclick="toggleMobileMenu(); openCommandPalette();"
+        class="w-full mb-3 py-2.5 px-4 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-cream font-mono text-xs flex items-center justify-between cursor-pointer transition-colors"
+      >
+        <span class="flex items-center gap-2">
+          <svg class="w-3.5 h-3.5 text-aura-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <span>Quick Search 35 Labs &amp; Chapters</span>
+        </span>
+        <kbd class="px-1.5 py-0.5 rounded-md bg-obsidian-deep border border-obsidian-border text-[10px] text-gold">Ctrl+K</kbd>
+      </button>
+
       <nav class="flex flex-col space-y-1 text-sm font-medium">
         <a href="/arena" onclick="navigateTo('arena'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl bg-aura-cyan/10 border border-aura-cyan/40 text-aura-cyan font-bold hover:bg-aura-cyan/20 transition-colors">
           <span>Practice Arena (35 Live Labs)</span>
@@ -536,7 +669,7 @@
        Contains: Arena-First Hero, Who We Help, 10-Chapter Curriculum, AdSense,
        CyberAura Pro Pricing, Mission & Vision, Companion Study Vault, Events, About
        ========================================================================= -->
-  <main id="homeView" class="block">
+  <main id="homeView" class="relative z-10 block">
 
     <!-- Home Hero Section — Arena-First Interactive Purple Loop Platform -->
     <section id="hero" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-24 cyber-grid-pattern border-b border-obsidian-border overflow-hidden">
@@ -547,7 +680,7 @@
           <!-- Left Column: Arena-First Purple Loop Proposition (7 Cols) -->
           <div class="lg:col-span-7 flex flex-col justify-center min-w-0">
 
-            <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-4">
+            <div data-reveal="text" data-reveal-immediate data-reveal-delay="0" class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-4">
               <span>CyberAura Practice Arena</span>
               <span class="text-obsidian-border" aria-hidden="true">·</span>
               <span class="text-purple-400 font-bold">35 Live Browser Labs</span>
@@ -555,35 +688,35 @@
               <span class="text-aura-cyan">14 Free · 21 Pro Hard &amp; Bosses</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-cream leading-[1.1] mb-6" style="text-wrap: balance;">
+            <h1 data-reveal="text" data-reveal-immediate data-reveal-delay="65" class="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-cream leading-[1.1] mb-6" style="text-wrap: balance;">
               Break It. Catch &amp; Fix It. <span class="bg-gradient-to-r from-rose-400 via-purple-400 to-aura-cyan bg-clip-text text-transparent">Survive the Replay.</span>
             </h1>
 
-            <p class="text-base sm:text-lg lg:text-xl text-cream-muted font-normal leading-relaxed mb-6 max-w-2xl">
+            <p data-reveal="text" data-reveal-immediate data-reveal-delay="130" class="text-base sm:text-lg lg:text-xl text-cream-muted font-normal leading-relaxed mb-6 max-w-2xl">
               Master real-world cybersecurity inside instant browser sandboxes. Practice <strong class="text-emerald-400">14 Easy &amp; Medium labs free</strong> across Chapters 1–7, then unlock <strong class="text-gold">CyberAura Pro</strong> for all <strong class="text-cream">21 Hard &amp; Extreme Boss Capstones</strong>, zero ads, and cloud progress sync with Google or Apple Sign-In.
             </p>
 
-            <!-- 3-Phase Purple Loop Strip -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 max-w-2xl">
-              <div class="fx-card p-3.5 rounded-xl bg-rose-950/35 border border-rose-500/40">
+            <!-- 3-Phase Purple Loop Strip (Synced with Interactive Mini-Sandbox) -->
+            <div data-reveal-group="cards" data-reveal-immediate data-reveal-base="180" data-reveal-step="65" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 max-w-2xl">
+              <button type="button" id="heroStepCard1" onclick="jumpHeroSandboxToStep(1)" class="fx-card text-left p-3.5 rounded-xl bg-rose-950/35 border border-rose-500/40 hover:border-rose-400 transition-all duration-200 cursor-pointer">
                 <div class="text-[11px] font-mono font-bold text-rose-400 uppercase tracking-wider">01 · Attack Mode</div>
                 <div class="text-xs font-bold text-cream mt-0.5">Break It (50%)</div>
                 <div class="text-[11px] text-cream-muted mt-1">Sniff packets, tamper proxies, or flood live endpoints.</div>
-              </div>
-              <div class="fx-card p-3.5 rounded-xl bg-cyan-950/35 border border-aura-cyan/40">
+              </button>
+              <button type="button" id="heroStepCard2" onclick="jumpHeroSandboxToStep(2)" class="fx-card text-left p-3.5 rounded-xl bg-cyan-950/35 border border-aura-cyan/40 hover:border-aura-cyan transition-all duration-200 cursor-pointer">
                 <div class="text-[11px] font-mono font-bold text-aura-cyan uppercase tracking-wider">02 · Defend Mode</div>
                 <div class="text-xs font-bold text-cream mt-0.5">Catch &amp; Fix It</div>
                 <div class="text-[11px] text-cream-muted mt-1">Patch TLS/chmod, HMAC-SHA256 handlers, or Nginx rules.</div>
-              </div>
-              <div class="fx-card p-3.5 rounded-xl bg-purple-950/40 border border-purple-500/50">
+              </button>
+              <button type="button" id="heroStepCard3" onclick="jumpHeroSandboxToStep(3)" class="fx-card text-left p-3.5 rounded-xl bg-purple-950/40 border border-purple-500/50 hover:border-purple-400 transition-all duration-200 cursor-pointer">
                 <div class="text-[11px] font-mono font-bold text-purple-300 uppercase tracking-wider">03 · Replay Bot</div>
                 <div class="text-xs font-bold text-cream mt-0.5">Verify Defense (100%)</div>
                 <div class="text-[11px] text-cream-muted mt-1">Bot replays the exploit &amp; proves legit traffic stays 200 OK.</div>
-              </div>
+              </button>
             </div>
 
             <!-- Primary & Secondary CTA Buttons (Arena & Pro Primary, Study Vault Secondary) -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
+            <div data-reveal="text" data-reveal-immediate data-reveal-delay="310" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
               <a href="/arena" onclick="navigateTo('arena'); return false;" class="px-7 py-4 rounded-xl bg-burgundy hover:bg-burgundy-hover text-cream font-bold text-sm tracking-wide transition-all duration-200 border border-gold shadow-lg hover:shadow-gold/25 flex items-center justify-center gap-3 group whitespace-nowrap">
                 <span>Enter Practice Arena (14 Free Labs)</span>
                 <svg class="w-5 h-5 text-gold group-hover:translate-x-1 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -601,7 +734,7 @@
             </div>
 
             <!-- Verified Academy & Engine Metrics Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-obsidian-border/80">
+            <div data-reveal-group="text" data-reveal-immediate data-reveal-base="340" data-reveal-step="50" class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-obsidian-border/80">
               <div>
                 <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-emerald-400">14</p>
                 <p class="text-xs text-cream-muted mt-0.5">Free Easy &amp; Medium Labs</p>
@@ -624,29 +757,63 @@
 
           <!-- Right Column: Live Automated Attack-Replay Grader Preview Card (5 Cols) -->
           <div class="lg:col-span-5 relative flex justify-center min-w-0">
-            <div id="heroReplayParallaxCard" class="fx-card relative w-full max-w-md rounded-3xl overflow-hidden border border-purple-500/50 glass-card shadow-2xl p-5 sm:p-6 group hover:border-gold transition-all duration-300 glow-aura">
+            <div id="heroReplayParallaxCard" data-reveal="card" data-reveal-immediate data-reveal-delay="210" class="fx-card relative w-full max-w-md rounded-3xl overflow-hidden border border-purple-500/50 glass-card shadow-2xl p-5 sm:p-6 group hover:border-gold transition-all duration-300 glow-aura">
 
-              <div class="pb-4 mb-4 border-b border-obsidian-border flex items-center justify-between gap-2">
+              <div class="pb-3.5 mb-3.5 border-b border-obsidian-border flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <span class="text-xs font-mono text-purple-300 uppercase tracking-wider block font-semibold">How Verification Works</span>
-                  <span class="text-sm font-bold text-cream truncate block">Automated Attack-Replay Grading</span>
+                  <span class="text-[11px] font-mono text-purple-300 uppercase tracking-wider block font-semibold">Interactive Mini-Sandbox</span>
+                  <span class="text-sm font-bold text-cream truncate block">Try the 3-Step Purple Loop Live</span>
                 </div>
-                <span class="text-xs font-mono text-emerald-400 shrink-0">Live Engine</span>
+                <span id="heroSandboxStepBadge" class="text-[11px] font-mono font-bold text-gold shrink-0 tabular-nums">STEP 0 / 3</span>
               </div>
 
-              <!-- Visual Terminal Preview of Replay Verification -->
-              <div class="rounded-2xl bg-black/95 border border-obsidian-border p-4 font-mono text-[11px] leading-relaxed space-y-2 mb-4">
-                <div class="flex items-center justify-between text-cream-muted border-b border-obsidian-border pb-2">
-                  <span>verifier-bot://cia-triad-exp-b</span>
-                  <span class="text-purple-400">2-STAGE ASSERT</span>
+              <!-- 3-Scenario Selector Tabs -->
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-obsidian-deep border border-obsidian-border mb-3 font-mono text-[10px]" role="tablist" aria-label="Mini-Sandbox Scenarios">
+                <button type="button" role="tab" aria-selected="true" id="heroTabWire" onclick="selectHeroSandboxScenario('wire')" class="py-1.5 px-2 rounded-lg bg-burgundy/80 border border-gold/70 text-cream font-bold transition-colors cursor-pointer truncate">Wire Tamper</button>
+                <button type="button" role="tab" aria-selected="false" id="heroTabSqli" onclick="selectHeroSandboxScenario('sqli')" class="py-1.5 px-2 rounded-lg text-cream-muted hover:text-cream border border-transparent transition-colors cursor-pointer truncate">SQLi Bypass</button>
+                <button type="button" role="tab" aria-selected="false" id="heroTabIam" onclick="selectHeroSandboxScenario('iam')" class="py-1.5 px-2 rounded-lg text-cream-muted hover:text-cream border border-transparent transition-colors cursor-pointer truncate">IAM Escalate</button>
+              </div>
+
+              <!-- Interactive Terminal + Live Patch Diff Preview -->
+              <div class="rounded-2xl bg-black/95 border border-obsidian-border p-3.5 font-mono text-[11px] leading-relaxed space-y-2.5 mb-3.5">
+                <div class="flex items-center justify-between gap-2 text-cream-muted border-b border-obsidian-border pb-2">
+                  <span id="heroSandboxTarget" class="truncate text-[10px] text-cream-muted">verifier-bot://cia-triad-exp-b</span>
+                  <span id="heroSandboxChapterTag" class="text-[10px] text-emerald-400 shrink-0 font-bold">CH.1 · FREE</span>
                 </div>
-                <div class="text-rose-400">[50%] Flag Captured: POST amount=5000&amp;to=attacker hijacked.</div>
-                <div class="text-aura-cyan">[DEFEND] Learner patched HMAC-SHA256 verification handler.</div>
-                <div class="text-gold">[REPLAY] Executing automated Red Team exploit replay...</div>
-                <div class="text-emerald-400">[PASS] Security Test: Tampered POST rejected (403 Invalid Signature).</div>
-                <div class="text-emerald-400">[PASS] Functionality Test: Signed customer transfer succeeded (200 OK).</div>
-                <div class="pt-1 border-t border-obsidian-border text-purple-300 font-bold">
-                  → LAB COMPLETE (100%) · +34 RED / +34 BLUE RATING
+
+                <!-- Live Vulnerable / Patched Code Diff Box -->
+                <div id="heroSandboxCodeBox" class="rounded-xl bg-obsidian-deep/95 border border-rose-500/40 px-3 py-2 text-[10px] leading-snug transition-colors">
+                  <div class="flex items-center justify-between mb-1">
+                    <span id="heroSandboxCodeFile" class="text-cream-muted">/api/transfer/verify.js</span>
+                    <span id="heroSandboxCodeState" class="text-rose-400 font-bold uppercase">Vulnerable</span>
+                  </div>
+                  <pre id="heroSandboxCodeSnippet" class="text-rose-300 whitespace-pre-wrap break-words font-mono">const valid = req.body.amount &gt; 0; // No HMAC check</pre>
+                </div>
+
+                <!-- Live Execution Output Log -->
+                <div id="heroSandboxLog" class="space-y-1.5 min-h-[82px]">
+                  <div class="text-cream-muted">[READY] Target live. Run Step 1 to hijack the unsigned transfer request.</div>
+                </div>
+
+                <!-- Step Progress Bar & Action Controls -->
+                <div class="pt-2 border-t border-obsidian-border flex items-center gap-2">
+                  <button
+                    type="button"
+                    id="heroSandboxActionBtn"
+                    onclick="advanceHeroSandboxStep()"
+                    class="flex-1 py-2 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900/90 border border-rose-400/70 text-rose-200 font-mono font-bold text-[11px] tracking-wide transition-colors cursor-pointer text-center"
+                  >
+                    01 · Run Exploit →
+                  </button>
+                  <button
+                    type="button"
+                    id="heroSandboxResetBtn"
+                    onclick="resetHeroSandbox()"
+                    title="Reset mini-sandbox"
+                    class="py-2 px-2.5 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/50 text-cream-muted hover:text-cream font-mono text-[11px] transition-colors cursor-pointer shrink-0"
+                  >
+                    Reset
+                  </button>
                 </div>
               </div>
 
@@ -709,7 +876,7 @@
     <section id="who-we-help" class="py-16 sm:py-24 bg-obsidian-deep border-b border-obsidian-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div class="max-w-3xl mb-12">
+        <div data-reveal-group="text" class="max-w-3xl mb-12">
           <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-3">
             <span>Who We Help</span>
             <span aria-hidden="true">·</span>
@@ -724,7 +891,7 @@
         </div>
 
         <!-- Part A: 4 Audience Tracks Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div data-reveal-group="cards" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
 
           <div class="fx-card p-6 sm:p-7 rounded-2xl bg-obsidian-card border border-obsidian-border hover:border-gold/50 transition-colors flex flex-col justify-between">
             <div>
@@ -805,7 +972,7 @@
         </div>
 
         <!-- Part B: How CyberAura Helps You Learn — The Purple Loop Method -->
-        <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-obsidian-card via-purple-950/20 to-obsidian-card border border-purple-500/35">
+        <div data-reveal="card" class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-obsidian-card via-purple-950/20 to-obsidian-card border border-purple-500/35">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-8 space-y-5">
               <div>
@@ -856,7 +1023,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div class="max-w-3xl">
+          <div data-reveal-group="text" class="max-w-3xl">
             <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-aura-cyan mb-3">
               <span>Master Curriculum Architecture</span>
               <span aria-hidden="true">·</span>
@@ -869,13 +1036,13 @@
               Chapters 1–7 deliver 35 live interactive labs and 7 Boss Capstones directly in your browser—with Chapters 8–10 (DevSecOps, Malware Reverse Engineering &amp; AI Security) on our active roadmap.
             </p>
           </div>
-          <button type="button" onclick="navigateTo('arena')" class="self-start lg:self-auto px-6 py-3 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-aura-cyan/50 text-aura-cyan hover:text-white font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shrink-0">
+          <button data-reveal="card" data-reveal-delay="140" type="button" onclick="navigateTo('arena')" class="self-start lg:self-auto px-6 py-3 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-aura-cyan/50 text-aura-cyan hover:text-white font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer shrink-0">
             Open Full Arena Hub →
           </button>
         </div>
 
         <!-- 10 Chapters Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+        <div data-reveal-group="cards" data-reveal-step="55" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
 
           <!-- Chapter 1 (Active & Clickable — All 5 Lessons Live) -->
           <div onclick="navigateTo('arena')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateTo('arena');}" class="p-6 rounded-2xl bg-gradient-to-br from-burgundy/30 via-obsidian-card to-obsidian-surface border-2 border-emerald-500/70 hover:border-gold transition-all cursor-pointer flex flex-col justify-between group md:col-span-2 lg:col-span-2">
@@ -1285,7 +1452,7 @@
         </div>
 
         <!-- Lab Execution & Verification Architecture Strip -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div data-reveal-group="cards" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="p-6 rounded-2xl bg-obsidian-surface border border-aura-cyan/35">
             <div class="flex items-center justify-between text-xs font-mono text-aura-cyan mb-2">
               <span>INSTANT BROWSER SANDBOXES · CHAPTERS 1–7</span>
@@ -1325,11 +1492,11 @@
     </section>
 
     <!-- CyberAura Pro Pricing Section (Arena-First Monetization) -->
-    <section id="pricing" class="fx-reveal py-16 sm:py-24 bg-obsidian border-b border-obsidian-border relative">
+    <section id="pricing" class="py-16 sm:py-24 bg-obsidian border-b border-obsidian-border relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div class="max-w-2xl">
+          <div data-reveal-group="text" class="max-w-2xl">
             <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-3">
               <span>Practice Arena Membership</span>
               <span aria-hidden="true">·</span>
@@ -1344,7 +1511,7 @@
           </div>
 
           <!-- Billing Cycle & Currency Controls -->
-          <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <div data-reveal="card" data-reveal-delay="120" class="flex flex-wrap items-center gap-3 shrink-0">
             <div class="inline-flex p-1 rounded-xl bg-obsidian-card border border-obsidian-border text-xs font-mono">
               <button type="button" id="pricingCycleMonthlyBtn" onclick="setProBillingCycle('monthly')" class="px-3.5 py-2 rounded-lg text-cream-muted hover:text-cream transition-colors cursor-pointer">
                 Monthly
@@ -1365,7 +1532,7 @@
         </div>
 
         <!-- 2-Column Tier Comparison -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-8">
+        <div data-reveal-group="cards" data-reveal-step="80" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-8">
 
           <!-- Tier 1: Free Explorer -->
           <div class="fx-card p-7 sm:p-9 rounded-3xl bg-obsidian-card border border-obsidian-border flex flex-col justify-between shadow-xl">
@@ -1471,10 +1638,10 @@
     </section>
 
     <!-- Mission & Vision Section (Core Home Section) -->
-    <section id="mission-vision" class="fx-reveal py-16 sm:py-24 lg:py-28 bg-obsidian-deep border-b border-obsidian-border relative">
+    <section id="mission-vision" class="py-16 sm:py-24 lg:py-28 bg-obsidian-deep border-b border-obsidian-border relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="max-w-3xl mb-12 sm:mb-16">
+        <div data-reveal-group="text" class="max-w-3xl mb-12 sm:mb-16">
           <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-3">
             <span>Academy Philosophy</span>
             <span aria-hidden="true">·</span>
@@ -1489,7 +1656,7 @@
         </div>
 
         <!-- Mission & Vision 2-Column Split -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div data-reveal-group="cards" data-reveal-step="80" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           
           <!-- Mission Card -->
           <div class="fx-card p-7 sm:p-9 rounded-3xl glass-card border border-gold/40 shadow-xl flex flex-col justify-between">
@@ -1540,7 +1707,7 @@
         </div>
 
         <!-- 3 Pedagogical Pillars -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div data-reveal-group="cards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border">
             <span class="text-xs font-mono text-gold font-bold block mb-2">PILLAR 01 · HANDS-ON FIRST</span>
             <h4 class="text-base font-bold text-cream mb-2">Interactive Practice Arena First</h4>
@@ -1568,10 +1735,10 @@
     </section>
 
     <!-- Secondary Companion Study Vault (Mega-Bundle Teaser) -->
-    <section id="megabundle-teaser" class="fx-reveal py-14 sm:py-20 bg-obsidian border-b border-obsidian-border relative">
+    <section id="megabundle-teaser" class="py-14 sm:py-20 bg-obsidian border-b border-obsidian-border relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="p-6 sm:p-8 lg:p-10 rounded-3xl bg-obsidian-card border border-obsidian-border hover:border-gold/50 transition-colors shadow-xl">
+        <div data-reveal="card" class="p-6 sm:p-8 lg:p-10 rounded-3xl bg-obsidian-card border border-obsidian-border hover:border-gold/50 transition-colors shadow-xl">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             <div class="lg:col-span-8 space-y-3.5">
@@ -1629,7 +1796,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-6">
-          <div class="max-w-2xl">
+          <div data-reveal-group="text" class="max-w-2xl">
             <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-2">
               <span>Upcoming Community Sessions</span>
               <span aria-hidden="true">·</span>
@@ -1642,14 +1809,14 @@
               Join live technical briefings, architecture breakdowns, and career Q&A sessions hosted by Touheed Ahmed.
             </p>
           </div>
-          <button onclick="openModal('webinarModal')" class="self-start md:self-auto shrink-0 px-6 py-3 rounded-xl bg-obsidian-card hover:bg-obsidian-surface border border-gold/60 text-gold hover:text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2">
+          <button data-reveal="card" data-reveal-delay="120" onclick="openModal('webinarModal')" class="self-start md:self-auto shrink-0 px-6 py-3 rounded-xl bg-obsidian-card hover:bg-obsidian-surface border border-gold/60 text-gold hover:text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-2">
             <span>Reserve Free Seat</span>
             <span>→</span>
           </button>
         </div>
 
         <!-- 3 Events Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div data-reveal-group="cards" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
           <div class="p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/40 transition-colors flex flex-col justify-between">
             <div>
@@ -1714,7 +1881,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           <!-- Left: Portrait Card (4 Cols) -->
-          <div class="lg:col-span-4 flex justify-center">
+          <div data-reveal="card" class="lg:col-span-4 flex justify-center">
             <div class="relative w-full max-w-sm rounded-3xl overflow-hidden border border-gold/40 glass-card shadow-2xl p-3 glow-gold-hover transition-all">
               <div class="aspect-square rounded-2xl overflow-hidden bg-obsidian-surface relative">
                 <img 
@@ -1740,7 +1907,7 @@
           </div>
 
           <!-- Right: Editorial Bio (8 Cols) -->
-          <div class="lg:col-span-8 space-y-6">
+          <div data-reveal-group="text" class="lg:col-span-8 space-y-6">
             
             <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold">
               <span>Founder & Lead Instructor</span>
@@ -1817,7 +1984,7 @@
        Contains: Mega-Bundle Sub-Nav, Pricing & Vault Architecture,
        Sample Lecture Video Showcase, All 15 Curriculum Modules Catalog
        ========================================================================= -->
-  <div id="megaBundleView" class="hidden">
+  <div id="megaBundleView" class="relative z-10 hidden">
 
     <!-- Sub-Navigation & Breadcrumb Bar for /megabundle -->
     <div class="bg-obsidian-deep border-b border-obsidian-border py-3 px-4 sm:px-6 lg:px-8">
@@ -1848,7 +2015,7 @@
     <section id="featured-course" class="py-12 sm:py-20 lg:py-24 cyber-grid-pattern border-b border-obsidian-border relative">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="max-w-3xl mb-10 sm:mb-14">
+        <div data-reveal-group="text" class="max-w-3xl mb-10 sm:mb-14">
           <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-3">
             <span>Official Course Portal</span>
             <span aria-hidden="true">·</span>
@@ -2183,7 +2350,7 @@
     <section id="modules" class="py-16 sm:py-24 lg:py-28 bg-obsidian border-b border-obsidian-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-3xl mx-auto mb-10">
+        <div data-reveal-group="text" class="text-center max-w-3xl mx-auto mb-10">
           <div class="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mb-2">
             <span>Complete Mega-Bundle Syllabus</span>
             <span aria-hidden="true">·</span>
@@ -2217,7 +2384,7 @@
         </div>
 
         <!-- 15 Real Modules Grid -->
-        <div id="modulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="modulesGrid" data-reveal-group="cards" data-reveal-step="45" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
           <!-- Module 01 -->
           <div data-track="foundations" onclick="openModuleInspector(1)" class="module-card group p-6 rounded-2xl glass-card border border-obsidian-border hover:border-gold/60 transition-all duration-200 flex flex-col justify-between cursor-pointer glow-gold-hover">
@@ -2593,7 +2760,7 @@
        - Subview A (#arenaHubSubView): Purple Readiness Portfolio, 7 Chapters & Chapter 1 Labs
        - Subview B (#arenaCiaLabSubView): Split-Screen CIA Triad Purple Loop Workspace
        ========================================================================= -->
-  <div id="arenaView" class="hidden">
+  <div id="arenaView" class="relative z-10 hidden">
 
     <!-- =======================================================================
          ARENA SUBVIEW A: THE PURPLE LOOP ARENA HUB (/arena)
@@ -2609,7 +2776,11 @@
             <span class="text-obsidian-border">/</span>
             <span class="text-gold" id="arenaHubBreadcrumbLesson">chapter-1-security-foundations</span>
           </div>
-          <div class="flex items-center gap-3 text-xs font-mono">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs font-mono">
+            <button type="button" onclick="openCommandPalette()" class="px-2.5 py-1 rounded-lg bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border hover:border-gold/60 text-aura-cyan hover:text-gold transition-colors cursor-pointer inline-flex items-center gap-1.5">
+              <span>Search 35 Labs</span>
+              <kbd id="arenaCmdKHint" class="px-1 py-0.5 rounded bg-obsidian-deep border border-obsidian-border text-[10px] text-gold">⌘K</kbd>
+            </button>
             <button type="button" onclick="navigateTo('arena-cia')" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors cursor-pointer">Launch CIA Triad Lab →</button>
             <span class="text-obsidian-border">·</span>
             <button type="button" onclick="navigateTo('home')" class="px-3 py-1 rounded-lg bg-obsidian-surface border border-obsidian-border text-cream hover:border-gold/50 transition-colors cursor-pointer">← Back to Academy Home</button>
@@ -2623,7 +2794,7 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
             <!-- Left: Arena Intro (7 cols) -->
-            <div class="lg:col-span-7">
+            <div data-reveal-group="text" class="lg:col-span-7">
               <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest text-purple-400 mb-3">
                 <span>Purple Loop Practice Arena</span>
                 <span aria-hidden="true">·</span>
@@ -2637,10 +2808,72 @@
               <p class="mt-3 text-sm sm:text-base text-cream-muted leading-relaxed max-w-2xl">
                 Every lab enforces the <strong class="text-cream">Purple Loop</strong>: capturing the flag is only 50% completion. Switch into Defender Mode, patch the real config or source code, and survive our automated Red Team Replay Bot without breaking legitimate users.
               </p>
+
+              <!-- Smart Next Recommended Lab Launcher (Driven by Live purpleState Progress) -->
+              <div id="arenaNextLabCard" class="mt-6 p-4 sm:p-5 rounded-2xl bg-obsidian-card/95 border border-gold/50 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider">
+                    <span class="text-gold font-bold">Next Recommended Lab</span>
+                    <span class="text-obsidian-border" aria-hidden="true">·</span>
+                    <span id="arenaNextLabMeta" class="text-emerald-400 font-semibold">CH.1 · LESSON 1.1 · EASY · FREE</span>
+                  </div>
+                  <div id="arenaNextLabTitle" class="text-base sm:text-lg font-bold text-cream truncate">The CIA Triad in Live Action</div>
+                  <div id="arenaNextLabDesc" class="text-xs text-cream-muted line-clamp-1">Capture plaintext traffic, fix HMAC-SHA256 integrity, and stop a flood without breaking legit users.</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    id="arenaNextLabBtn"
+                    onclick="launchRecommendedArenaLab()"
+                    class="px-4 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    Launch Lab →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Compact 3-Step Arena Warm-Up Sandbox (Synced with Homepage Hero Sandbox) -->
+              <div id="arenaWarmupSandbox" class="mt-4 p-4 rounded-2xl bg-obsidian-deep/95 border border-obsidian-border space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 font-mono text-[11px]">
+                    <span class="text-purple-300 font-bold uppercase tracking-wider">15-Sec Warm-Up Sandbox</span>
+                    <span class="text-obsidian-border" aria-hidden="true">·</span>
+                    <span id="arenaWarmupStepBadge" class="text-gold font-bold tabular-nums">STEP 0 / 3</span>
+                  </div>
+                  <div class="flex items-center gap-1 font-mono text-[10px]">
+                    <button type="button" id="arenaTabWire" onclick="selectHeroSandboxScenario('wire')" class="px-2 py-1 rounded-md bg-burgundy/80 border border-gold/70 text-cream font-bold cursor-pointer">Wire Tamper</button>
+                    <button type="button" id="arenaTabSqli" onclick="selectHeroSandboxScenario('sqli')" class="px-2 py-1 rounded-md text-cream-muted hover:text-cream border border-obsidian-border cursor-pointer">SQLi</button>
+                    <button type="button" id="arenaTabIam" onclick="selectHeroSandboxScenario('iam')" class="px-2 py-1 rounded-md text-cream-muted hover:text-cream border border-obsidian-border cursor-pointer">Cloud IAM</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                  <div class="sm:col-span-8 rounded-xl bg-black/95 border border-obsidian-border px-3 py-2.5 font-mono text-[11px] space-y-1">
+                    <div id="arenaWarmupCodeLine" class="text-rose-300 truncate">const valid = req.body.amount &gt; 0; // No HMAC check</div>
+                    <div id="arenaWarmupStatusLine" class="text-cream-muted text-[10px]">[READY] Run Step 1 to simulate the exploit before entering the full split-screen sandbox.</div>
+                  </div>
+                  <div class="sm:col-span-4 flex items-center gap-2">
+                    <button
+                      type="button"
+                      id="arenaWarmupActionBtn"
+                      onclick="advanceHeroSandboxStep()"
+                      class="flex-1 py-2.5 px-3 rounded-xl bg-rose-950/80 hover:bg-rose-900/90 border border-rose-400/70 text-rose-200 font-mono font-bold text-[11px] transition-colors cursor-pointer text-center whitespace-nowrap"
+                    >
+                      01 · Attack →
+                    </button>
+                    <button
+                      type="button"
+                      onclick="resetHeroSandbox()"
+                      class="py-2.5 px-2.5 rounded-xl bg-obsidian-surface hover:bg-obsidian-card border border-obsidian-border text-cream-muted hover:text-cream font-mono text-[11px] transition-colors cursor-pointer shrink-0"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <!-- Right: Local Purple Team Readiness Portfolio Card (5 cols) -->
-            <div class="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-obsidian-card border border-purple-500/45 shadow-xl space-y-4">
+            <div data-reveal="card" data-reveal-delay="140" class="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-obsidian-card border border-purple-500/45 shadow-xl space-y-4">
               <div class="flex items-center justify-between gap-2 border-b border-obsidian-border pb-3">
                 <div>
                   <div class="text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold">Purple Team Readiness Portfolio</div>
@@ -2688,7 +2921,7 @@
               <span class="text-xs font-mono text-cream-muted">Chapters 1–7 Live (35 Labs) · Chapters 8–10 Coming Soon</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div data-reveal-group="cards" data-reveal-step="40" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               <!-- Chapter 1: Active -->
               <button
                 type="button"
@@ -2996,12 +3229,12 @@
             </div>
 
             <!-- Dynamic 4-Lesson Chapter 1 Grid (Rendered by renderArenaChapter1Cards()) -->
-            <div id="chapter1LabsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div id="chapter1LabsGrid" data-reveal-group="cards" data-reveal-step="60" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
               <!-- Populated dynamically for Lessons 1, 2, 3, and 4 -->
             </div>
 
             <!-- LAB BOX 5: Extreme Boss Challenge — Dynamic Capstone Card (Rendered by renderArenaChapter1Cards()) -->
-            <div id="chapter1BossCardSlot">
+            <div id="chapter1BossCardSlot" data-reveal-group="cards">
               <!-- Populated dynamically with lock status, 3-stage chained progress, SLA target, and Boss Certified badge -->
             </div>
           </div>
@@ -3649,7 +3882,7 @@
   </div>
 
   <!-- Interactive 180-Asset Vault & Module Inspector Modal (Real Assets & Live Search) -->
-  <div id="previewModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div id="previewModal" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-obsidian-card border border-gold/50 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden modal-enter">
       
       <!-- Modal Header -->
@@ -3748,7 +3981,7 @@
   </div>
 
   <!-- Interactive Webinar Registration Modal -->
-  <div id="webinarModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="webinarTitle">
+  <div id="webinarModal" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="webinarTitle">
     <div class="bg-obsidian-card border border-gold/50 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden modal-enter">
       
       <div class="px-6 py-5 bg-obsidian-surface border-b border-obsidian-border flex items-center justify-between">
@@ -3801,7 +4034,7 @@
   </div>
 
   <!-- Interactive Contact Modal -->
-  <div id="contactModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div id="contactModal" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
     <div class="bg-obsidian-card border border-gold/50 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden modal-enter">
       
       <div class="px-6 py-5 bg-obsidian-surface border-b border-obsidian-border flex items-center justify-between">
@@ -3863,7 +4096,7 @@
   <!-- =========================================================================
        MODAL: PASSWORDLESS SIGN-IN (GOOGLE & APPLE ONLY — NO PASSWORDS)
        ========================================================================= -->
-  <div id="authModal" class="hidden fixed inset-0 z-[105] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+  <div id="authModal" class="hidden fixed inset-0 z-[108] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="w-full max-w-md rounded-3xl bg-obsidian-card border border-gold/50 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-obsidian-deep border-b border-obsidian-border flex items-center justify-between gap-3">
         <div>
@@ -4130,8 +4363,62 @@
     </div>
   </div>
 
+  <!-- Global Ctrl+K / Cmd+K Command Palette — Quick Lab & Academy Launcher -->
+  <div id="commandPaletteModal" role="dialog" aria-modal="true" aria-label="Quick Lab and Academy Launcher" class="fixed inset-0 z-[109] hidden flex items-start justify-center pt-[10vh] sm:pt-[12vh] px-4 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-2xl rounded-2xl bg-obsidian-card border border-gold/60 shadow-2xl overflow-hidden">
+      <!-- Search Input Bar -->
+      <div class="px-4 sm:px-5 py-3.5 border-b border-obsidian-border flex items-center gap-3 bg-obsidian-deep">
+        <svg class="w-5 h-5 text-aura-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+        </svg>
+        <input
+          type="text"
+          id="cmdPaletteInput"
+          autocomplete="off"
+          spellcheck="false"
+          oninput="renderCommandPaletteResults()"
+          placeholder="Jump to any of 35 labs, 7 chapters, or topics (sqli, kerberos, sigma, tls, boss)..."
+          class="w-full bg-transparent text-cream placeholder:text-cream-muted/70 text-sm sm:text-base font-sans focus:outline-none"
+        />
+        <button
+          type="button"
+          onclick="closeModal('commandPaletteModal')"
+          class="px-2 py-1 rounded-lg bg-obsidian-surface hover:bg-obsidian border border-obsidian-border text-[10px] font-mono text-cream-muted hover:text-cream transition-colors cursor-pointer shrink-0"
+        >
+          ESC
+        </button>
+      </div>
+
+      <!-- Filter Tabs & Match Counter -->
+      <div class="px-4 sm:px-5 py-2.5 border-b border-obsidian-border bg-obsidian-surface/60 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+          <button type="button" id="cmdFilterAll" onclick="setCmdPaletteFilter('all')" class="px-2.5 py-1 rounded-lg bg-burgundy border border-gold text-cream font-bold transition-colors cursor-pointer">All</button>
+          <button type="button" id="cmdFilterFree" onclick="setCmdPaletteFilter('free')" class="px-2.5 py-1 rounded-lg bg-obsidian-deep border border-obsidian-border text-cream-muted hover:text-cream transition-colors cursor-pointer">Free Labs (14)</button>
+          <button type="button" id="cmdFilterPro" onclick="setCmdPaletteFilter('pro')" class="px-2.5 py-1 rounded-lg bg-obsidian-deep border border-obsidian-border text-cream-muted hover:text-cream transition-colors cursor-pointer">Pro &amp; Bosses (21)</button>
+          <button type="button" id="cmdFilterChapters" onclick="setCmdPaletteFilter('chapters')" class="px-2.5 py-1 rounded-lg bg-obsidian-deep border border-obsidian-border text-cream-muted hover:text-cream transition-colors cursor-pointer">Chapters &amp; Pages</button>
+        </div>
+        <span id="cmdPaletteCount" class="text-[11px] font-mono text-cream-muted tabular-nums">0 matches</span>
+      </div>
+
+      <!-- Live Filtered Results List -->
+      <div id="cmdPaletteResults" class="max-h-[52vh] overflow-y-auto p-2.5 space-y-1.5 bg-obsidian-deep/80">
+        <!-- Populated dynamically by renderCommandPaletteResults() -->
+      </div>
+
+      <!-- Keyboard Navigation Hint Footer -->
+      <div class="px-4 sm:px-5 py-2.5 border-t border-obsidian-border bg-obsidian-deep flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-cream-muted">
+        <div class="flex items-center gap-3">
+          <span><kbd class="px-1.5 py-0.5 rounded bg-obsidian-surface border border-obsidian-border text-cream">↑↓</kbd> Navigate</span>
+          <span><kbd class="px-1.5 py-0.5 rounded bg-obsidian-surface border border-obsidian-border text-cream">↵</kbd> Launch</span>
+          <span><kbd class="px-1.5 py-0.5 rounded bg-obsidian-surface border border-obsidian-border text-cream">Esc</kbd> Close</span>
+        </div>
+        <span class="text-gold/90">CyberAura Quick Launcher</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Quiet Luxury Footer -->
-  <footer class="bg-obsidian-deep border-t border-obsidian-border py-14">
+  <footer class="relative z-10 bg-obsidian-deep border-t border-obsidian-border py-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-obsidian-border">
@@ -4250,6 +4537,7 @@
     // =========================================================================
     let currentView = 'home'; // 'home' | 'megabundle' | 'arena' | 'arena-cia' | 'arena-aaa' | 'arena-depth' | 'arena-killchain'
     let pendingLockedLessonId = null;
+    let pendingAuthRouteLessonId = null;
 
     const VIEW_TO_LESSON = {
       'arena-cia': 'L1',
@@ -4382,19 +4670,29 @@
       const navArena = document.getElementById('nav-arena');
       const headerCtaText = document.getElementById('headerPrimaryCtaText');
 
-      // Guard locked Chapter 1 lessons for free sequential learners
+      if (pushHistory) {
+        pendingAuthRouteLessonId = null;
+      }
+
+      // Guard locked lessons for free sequential learners & defer Pro deep-links until auth settles
       if (isLabView(view)) {
         const requestedLessonId = VIEW_TO_LESSON[view];
         if (typeof isLessonUnlocked === 'function' && !isLessonUnlocked(requestedLessonId)) {
           pendingLockedLessonId = requestedLessonId;
+          const isProLesson = typeof isProOnlyLesson === 'function' && isProOnlyLesson(requestedLessonId);
+          const authStillLoading = !pushHistory && isProLesson && (!window.CyberAuraPro || !window.CyberAuraPro.isAuthReady());
           view = 'arena';
-          setTimeout(() => {
-            if (typeof isProOnlyLesson === 'function' && isProOnlyLesson(requestedLessonId)) {
-              if (typeof openProUpgradeModal === 'function') openProUpgradeModal(requestedLessonId);
-            } else if (typeof showLockedLessonBanner === 'function') {
-              showLockedLessonBanner(requestedLessonId);
-            }
-          }, 30);
+          if (authStillLoading) {
+            pendingAuthRouteLessonId = requestedLessonId;
+          } else {
+            setTimeout(() => {
+              if (isProLesson) {
+                if (typeof openProUpgradeModal === 'function') openProUpgradeModal(requestedLessonId);
+              } else if (typeof showLockedLessonBanner === 'function') {
+                showLockedLessonBanner(requestedLessonId);
+              }
+            }, 30);
+          }
         }
       }
 
@@ -4489,9 +4787,11 @@
           } else {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
+          window.dispatchEvent(new CustomEvent('cyberaura:viewchange', { detail: { view } }));
         }, 40);
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.dispatchEvent(new CustomEvent('cyberaura:viewchange', { detail: { view } }));
       }
     }
 
@@ -4512,63 +4812,23 @@
       const hashLower = hash.toLowerCase();
       const megaHashes = ['megabundle', 'megabudle', 'featured-course', 'sample-lecture', 'modules', 'checkout-card'];
 
-      if (path.includes('/arena/cia-triad') || hashLower === 'arena/cia-triad' || hashLower === 'cia-triad') {
-        navigateTo('arena-cia', null, false);
-      } else if (path.includes('/arena/aaa-framework') || hashLower === 'arena/aaa-framework' || hashLower === 'aaa-framework') {
-        navigateTo('arena-aaa', null, false);
-      } else if (path.includes('/arena/defense-in-depth') || hashLower === 'arena/defense-in-depth' || hashLower === 'defense-in-depth') {
-        navigateTo('arena-depth', null, false);
-      } else if (path.includes('/arena/kill-chain') || hashLower === 'arena/kill-chain' || hashLower === 'kill-chain') {
-        navigateTo('arena-killchain', null, false);
-      } else if (path.includes('/arena/extreme-capstone') || hashLower === 'arena/extreme-capstone' || hashLower === 'extreme-capstone' || hashLower === 'arena-extreme') {
-        navigateTo('arena-extreme', null, false);
-      } else if (path.includes('/arena/arp-mitm') || hashLower === 'arena/arp-mitm' || hashLower === 'arp-mitm' || hashLower === 'arena-arp') {
-        navigateTo('arena-arp', null, false);
-      } else if (path.includes('/arena/firewall-warfare') || hashLower === 'arena/firewall-warfare' || hashLower === 'firewall-warfare' || hashLower === 'arena-firewall') {
-        navigateTo('arena-firewall', null, false);
-      } else if (path.includes('/arena/dns-dnssec') || hashLower === 'arena/dns-dnssec' || hashLower === 'dns-dnssec' || hashLower === 'arena-dns') {
-        navigateTo('arena-dns', null, false);
-      } else if (path.includes('/arena/tls-mitm') || hashLower === 'arena/tls-mitm' || hashLower === 'tls-mitm' || hashLower === 'arena-tls') {
-        navigateTo('arena-tls', null, false);
-      } else if (path.includes('/arena/network-boss') || hashLower === 'arena/network-boss' || hashLower === 'network-boss' || hashLower === 'arena-net-boss') {
-        navigateTo('arena-net-boss', null, false);
-      } else if (path.includes('/arena/hashing-argon2') || hashLower === 'arena/hashing-argon2' || hashLower === 'hashing-argon2' || hashLower === 'arena-hashing') {
-        navigateTo('arena-hashing', null, false);
-      } else if (path.includes('/arena/aes-gcm') || hashLower === 'arena/aes-gcm' || hashLower === 'aes-gcm' || hashLower === 'arena-aes') {
-        navigateTo('arena-aes', null, false);
-      } else if (path.includes('/arena/jwt-rotation') || hashLower === 'arena/jwt-rotation' || hashLower === 'jwt-rotation' || hashLower === 'arena-jwt') {
-        navigateTo('arena-jwt', null, false);
-      } else if (path.includes('/arena/oauth-pkce') || hashLower === 'arena/oauth-pkce' || hashLower === 'oauth-pkce' || hashLower === 'arena-oauth') {
-        navigateTo('arena-oauth', null, false);
-      } else if (path.includes('/arena/crypto-boss') || hashLower === 'arena/crypto-boss' || hashLower === 'crypto-boss' || hashLower === 'arena-crypto-boss') {
-        navigateTo('arena-crypto-boss', null, false);
-      } else if (path.includes('/arena/sqli') || hashLower === 'arena/sqli' || hashLower === 'sqli' || hashLower === 'arena-sqli') {
-        navigateTo('arena-sqli', null, false);
-      } else if (path.includes('/arena/xss-csrf') || hashLower === 'arena/xss-csrf' || hashLower === 'xss-csrf' || hashLower === 'arena-xss') {
-        navigateTo('arena-xss', null, false);
-      } else if (path.includes('/arena/idor-auth') || hashLower === 'arena/idor-auth' || hashLower === 'idor-auth' || hashLower === 'arena-idor') {
-        navigateTo('arena-idor', null, false);
-      } else if (path.includes('/arena/ssrf-rce') || hashLower === 'arena/ssrf-rce' || hashLower === 'ssrf-rce' || hashLower === 'arena-ssrf') {
-        navigateTo('arena-ssrf', null, false);
-      } else if (path.includes('/arena/ch4-boss') || hashLower === 'arena/ch4-boss' || hashLower === 'ch4-boss' || hashLower === 'arena-ch4-boss') {
-        navigateTo('arena-ch4-boss', null, false);
-      } else if (path.includes('/arena/suid-sudo') || hashLower === 'arena/suid-sudo' || hashLower === 'suid-sudo' || hashLower === 'arena-suid') {
-        navigateTo('arena-suid', null, false);
-      } else if (path.includes('/arena/cron-systemd') || hashLower === 'arena/cron-systemd' || hashLower === 'cron-systemd' || hashLower === 'arena-cron') {
-        navigateTo('arena-cron', null, false);
-      } else if (path.includes('/arena/apparmor-auditd') || hashLower === 'arena/apparmor-auditd' || hashLower === 'apparmor-auditd' || hashLower === 'arena-apparmor') {
-        navigateTo('arena-apparmor', null, false);
-      } else if (path.includes('/arena/kernel-containers') || hashLower === 'arena/kernel-containers' || hashLower === 'kernel-containers' || hashLower === 'arena-kernel') {
-        navigateTo('arena-kernel', null, false);
-      } else if (path.includes('/arena/ch5-boss') || hashLower === 'arena/ch5-boss' || hashLower === 'ch5-boss' || hashLower === 'arena-ch5-boss') {
-        navigateTo('arena-ch5-boss', null, false);
-      } else if (path.includes('/arena/siem-logs') || hashLower === 'arena/siem-logs' || hashLower === 'siem-logs' || hashLower === 'arena-siem') {
-        navigateTo('arena-siem', null, false);
-      } else if (path.includes('/arena/sigma-rules') || hashLower === 'arena/sigma-rules' || hashLower === 'sigma-rules' || hashLower === 'arena-sigma') {
-        navigateTo('arena-sigma', null, false);
-      } else if (path.includes('/arena/yara-malware') || hashLower === 'arena/yara-malware' || hashLower === 'yara-malware' || hashLower === 'arena-yara') {
-        navigateTo('arena-yara', null, false);
-      } else if (path.includes('/arena') || hashLower === 'arena') {
+      // Canonical route matching across all 35 live labs (Chapters 1–7)
+      for (const [lessonId, lessonPath] of Object.entries(LESSON_TO_PATH)) {
+        const viewName = LESSON_TO_VIEW[lessonId];
+        const slug = lessonPath.replace(/^\/arena\//, '');
+        if (
+          path === lessonPath ||
+          path.startsWith(lessonPath + '/') ||
+          hashLower === 'arena/' + slug ||
+          hashLower === slug ||
+          hashLower === viewName
+        ) {
+          navigateTo(viewName, null, false);
+          return;
+        }
+      }
+
+      if (path.includes('/arena') || hashLower === 'arena') {
         navigateTo('arena', null, false);
       } else if (path.includes('/megabundle') || path.includes('/megabudle') || megaHashes.includes(hashLower)) {
         const targetSection = (hash && hashLower !== 'megabundle' && hashLower !== 'megabudle') ? hash : null;
@@ -5743,7 +6003,10 @@
         selectArenaChapter(chapNum, false);
       }
       pendingLockedLessonId = lessonId;
-      msg.innerHTML = `<strong class="text-gold">Free Medium Lab · Lesson ${meta.num}: ${escapeHtml(meta.title)}</strong> unlocks automatically once you verify all 3 experiments in <strong class="text-cream">Lesson ${prereqMeta.num} (${escapeHtml(prereqMeta.shortTitle)})</strong> — or upgrade to <strong class="text-gold">CyberAura Pro</strong> to jump into any lab immediately.`;
+      const prereqLabel = prereqMeta
+        ? `Lesson ${prereqMeta.num} (${escapeHtml(prereqMeta.shortTitle)})`
+        : 'the preceding lesson';
+      msg.innerHTML = `<strong class="text-gold">Free Medium Lab · Lesson ${meta.num}: ${escapeHtml(meta.title)}</strong> unlocks automatically once you verify all 3 experiments in <strong class="text-cream">${prereqLabel}</strong> — or upgrade to <strong class="text-gold">CyberAura Pro</strong> to jump into any lab immediately.`;
       banner.classList.remove('hidden');
       banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -26064,6 +26327,14 @@
           `;
         }).join('');
       }
+
+      if (typeof renderArenaNextRecommendedLab === 'function') {
+        renderArenaNextRecommendedLab();
+      }
+      const cmdModal = document.getElementById('commandPaletteModal');
+      if (cmdModal && !cmdModal.classList.contains('hidden') && typeof renderCommandPaletteResults === 'function') {
+        renderCommandPaletteResults(true);
+      }
     }
 
     // --- GUIDED WIZARD HELPERS, POPOVER ENGINE (ABOVE-ANCHOR + CLICK-OUTSIDE DISMISS) ---
@@ -30220,9 +30491,39 @@
           card.style.display = 'none';
         }
       });
+      window.dispatchEvent(new CustomEvent('cyberaura:viewchange', { detail: { track } }));
     }
 
-    // Modal Visibility Helpers
+    // Modal Visibility Helpers (Unified Across All 8 Modals incl. Command Palette)
+    const ALL_MODAL_IDS = [
+      'previewModal',
+      'webinarModal',
+      'contactModal',
+      'proUpgradeModal',
+      'accountModal',
+      'authModal',
+      'commandPaletteModal',
+      'adminModal'
+    ];
+    const MODAL_CLOSE_PRIORITY = [
+      'adminModal',
+      'commandPaletteModal',
+      'authModal',
+      'accountModal',
+      'proUpgradeModal',
+      'contactModal',
+      'webinarModal',
+      'previewModal'
+    ];
+
+    function syncBodyModalScrollLock() {
+      const anyModalOpen = ALL_MODAL_IDS.some(id => {
+        const el = document.getElementById(id);
+        return Boolean(el && !el.classList.contains('hidden'));
+      });
+      document.body.style.overflow = anyModalOpen ? 'hidden' : '';
+    }
+
     function openModal(modalId) {
       if (modalId === 'previewModal') {
         renderModalAssets();
@@ -30230,7 +30531,7 @@
       const modal = document.getElementById(modalId);
       if (modal) {
         modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
+        syncBodyModalScrollLock();
       }
     }
 
@@ -30238,24 +30539,64 @@
       const modal = document.getElementById(modalId);
       if (modal) {
         modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
+        syncBodyModalScrollLock();
       }
     }
 
     window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
+        e.preventDefault();
+        if (typeof toggleCommandPalette === 'function') toggleCommandPalette();
+        return;
+      }
+
+      const cmdEl = document.getElementById('commandPaletteModal');
+      const cmdOpen = Boolean(cmdEl && !cmdEl.classList.contains('hidden'));
+      if (cmdOpen) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (typeof moveCmdPaletteSelection === 'function') moveCmdPaletteSelection(1);
+          return;
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (typeof moveCmdPaletteSelection === 'function') moveCmdPaletteSelection(-1);
+          return;
+        }
+        if (e.key === 'Enter') {
+          const activeEl = document.activeElement;
+          const isOtherPaletteBtn = Boolean(
+            activeEl &&
+            activeEl.tagName === 'BUTTON' &&
+            cmdEl.contains(activeEl) &&
+            !activeEl.hasAttribute('data-cmd-idx')
+          );
+          if (!isOtherPaletteBtn) {
+            e.preventDefault();
+            if (typeof activateSelectedCmdPaletteItem === 'function') activateSelectedCmdPaletteItem();
+            return;
+          }
+        }
+      }
+
       if (e.key === 'Escape') {
-        closeModal('previewModal');
-        closeModal('contactModal');
-        closeModal('webinarModal');
+        for (const id of MODAL_CLOSE_PRIORITY) {
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains('hidden')) {
+            closeModal(id);
+            return;
+          }
+        }
         if (typeof hideCoachPopover === 'function') hideCoachPopover();
       }
     });
 
-    document.querySelectorAll('#previewModal, #contactModal, #webinarModal').forEach(modalEl => {
+    ALL_MODAL_IDS.forEach(modalId => {
+      const modalEl = document.getElementById(modalId);
+      if (!modalEl) return;
       modalEl.addEventListener('click', (e) => {
         if (e.target === modalEl) {
-          modalEl.classList.add('hidden');
-          document.body.style.overflow = 'auto';
+          closeModal(modalId);
         }
       });
     });
@@ -30471,7 +30812,11 @@
         }
       } catch (err) {
         if (statusEl) {
-          statusEl.textContent = err instanceof Error ? err.message : 'Unable to redeem code right now.';
+          const rawMsg = err instanceof Error ? err.message : '';
+          const isInternalJson = rawMsg.trim().startsWith('{');
+          statusEl.textContent = (!rawMsg || isInternalJson)
+            ? 'Unable to verify your Pro code right now. Please check your connection and try again.'
+            : rawMsg;
           statusEl.className = 'p-3 rounded-xl border bg-rose-950/80 border-rose-500/60 text-rose-200 text-xs leading-relaxed';
         }
       } finally {
@@ -30489,8 +30834,12 @@
       const noteEl = document.getElementById('adminCodeNote');
       const cycle = cycleEl ? cycleEl.value : 'annual';
       const note = noteEl ? noteEl.value : '';
-      await window.CyberAuraPro.adminGenerateCode(cycle, note);
-      if (noteEl) noteEl.value = '';
+      try {
+        const created = await window.CyberAuraPro.adminGenerateCode(cycle, note);
+        if (created && noteEl) noteEl.value = '';
+      } catch (err) {
+        console.error('Admin code generation failed:', err);
+      }
     }
 
     function triggerCyberAuraSignIn(provider) {
@@ -30545,12 +30894,708 @@
       if (headerCtaText) {
         headerCtaText.textContent = payload.isPro ? 'Practice Arena (Pro)' : 'Go Pro · Arena';
       }
+
+      // Complete deferred deep-link navigation once Firebase Auth finishes hydrating
+      if (payload.authReady && pendingAuthRouteLessonId) {
+        const deferredLessonId = pendingAuthRouteLessonId;
+        pendingAuthRouteLessonId = null;
+        if (payload.isPro && LESSON_TO_VIEW[deferredLessonId]) {
+          closeModal('proUpgradeModal');
+          navigateTo(LESSON_TO_VIEW[deferredLessonId], null, false);
+        } else {
+          openProUpgradeModal(deferredLessonId);
+        }
+      }
     };
 
-    // Initialize Route & Assets on Load
+    // =========================================================================
+    // INTERACTIVE 3-STEP PURPLE LOOP MINI-SANDBOX (HOMEPAGE HERO + ARENA HUB)
+    // =========================================================================
+    const HERO_SANDBOX_SCENARIOS = {
+      wire: {
+        id: 'wire',
+        lessonId: 'L1',
+        tabIds: { hero: 'heroTabWire', arena: 'arenaTabWire' },
+        target: 'verifier-bot://cia-triad-exp-b',
+        chapterTag: 'CH.1 · FREE',
+        file: '/api/transfer/verify.js',
+        vulnerableCode: 'const valid = req.body.amount > 0; // No HMAC check',
+        patchedCode: "const valid = verifyHmacSha256(req.body, req.headers['x-sig']);",
+        readyLog: '[READY] Target live. Run Step 1 to hijack the unsigned transfer request.',
+        attackLog: '[50%] EXPLOIT SUCCEEDED: POST amount=5000&to=attacker accepted unsigned.',
+        patchLog: '[DEFEND] Deployed HMAC-SHA256 request signing & constant-time check.',
+        replayLines: [
+          { cls: 'text-gold', text: '[REPLAY] Executing automated Red Team exploit replay...' },
+          { cls: 'text-emerald-400', text: '[PASS] Security Test: Tampered POST rejected (403 Invalid Signature).' },
+          { cls: 'text-emerald-400', text: '[PASS] Functionality Test: Signed customer transfer succeeded (200 OK).' },
+          { cls: 'text-purple-300 font-bold', text: '→ VERIFIED (100%) · Launch full Chapter 1 CIA Triad lab.' }
+        ],
+        warmupVerifyText: '[PASS 100%] Tampered POST blocked (403) & signed transfer stayed 200 OK.',
+        launchLabel: 'Launch Full CIA Triad Lab →'
+      },
+      sqli: {
+        id: 'sqli',
+        lessonId: 'C4_L1',
+        tabIds: { hero: 'heroTabSqli', arena: 'arenaTabSqli' },
+        target: 'verifier-bot://ch4-sqli-auth',
+        chapterTag: 'CH.4 · FREE',
+        file: '/app/routes/login.js',
+        vulnerableCode: 'db.query("SELECT * FROM users WHERE email=\'" + email + "\'");',
+        patchedCode: 'db.query("SELECT * FROM users WHERE email = $1", [email]);',
+        readyLog: '[READY] Login endpoint live. Run Step 1 to fire an auth-bypass payload.',
+        attackLog: "[50%] EXPLOIT SUCCEEDED: admin'-- bypassed auth & dumped session token.",
+        patchLog: '[DEFEND] Replaced raw string concatenation with parameterized $1 binding.',
+        replayLines: [
+          { cls: 'text-gold', text: '[REPLAY] Replaying tautology & UNION SQLi payloads...' },
+          { cls: 'text-emerald-400', text: "[PASS] Security Test: admin'-- treated as literal value (401 Denied)." },
+          { cls: 'text-emerald-400', text: '[PASS] Functionality Test: Legitimate learner login succeeded (200 OK).' },
+          { cls: 'text-purple-300 font-bold', text: '→ VERIFIED (100%) · Launch full Chapter 4 SQLi lab.' }
+        ],
+        warmupVerifyText: '[PASS 100%] SQLi payload neutralized (401) & valid login stayed 200 OK.',
+        launchLabel: 'Launch Full SQLi Lab →'
+      },
+      iam: {
+        id: 'iam',
+        lessonId: 'C7_L2',
+        isPro: true,
+        tabIds: { hero: 'heroTabIam', arena: 'arenaTabIam' },
+        target: 'verifier-bot://ch7-cloud-iam',
+        chapterTag: 'CH.7 · PRO',
+        file: '/infra/iam/dev-role-policy.json',
+        vulnerableCode: '{"Effect":"Allow","Action":["iam:*","sts:AssumeRole"],"Resource":"*"}',
+        patchedCode: '{"Effect":"Allow","Action":["s3:GetObject"],"Resource":"arn:aws:s3:::assets/*"}',
+        readyLog: '[READY] Cloud dev role active. Run Step 1 to test wildcard escalation.',
+        attackLog: '[50%] EXPLOIT SUCCEEDED: Assumed ProdAdminRole via iam:PassRole wildcard.',
+        patchLog: '[DEFEND] Scoped IAM policy to least-privilege s3:GetObject on assets ARN.',
+        replayLines: [
+          { cls: 'text-gold', text: '[REPLAY] Replaying cross-account AssumeRole & PassRole chain...' },
+          { cls: 'text-emerald-400', text: '[PASS] Security Test: Privilege escalation blocked (403 AccessDenied).' },
+          { cls: 'text-emerald-400', text: '[PASS] Functionality Test: App asset read workflow succeeded (200 OK).' },
+          { cls: 'text-purple-300 font-bold', text: '→ VERIFIED (100%) · Launch full Chapter 7 Cloud IAM lab.' }
+        ],
+        warmupVerifyText: '[PASS 100%] Escalation blocked (403) & asset read stayed 200 OK.',
+        launchLabel: 'Launch Full Cloud IAM Lab →'
+      }
+    };
+
+    const heroSandboxState = {
+      scenarioId: 'wire',
+      step: 0 // 0=ready, 1=attacked, 2=patched, 3=verified
+    };
+
+    function pulseDefenseCoreFx() {
+      if (window.CyberAura3D && typeof window.CyberAura3D.triggerPulse === 'function') {
+        try {
+          window.CyberAura3D.triggerPulse();
+        } catch (e) {}
+      }
+    }
+
+    function selectHeroSandboxScenario(scenarioId) {
+      if (!HERO_SANDBOX_SCENARIOS[scenarioId]) return;
+      heroSandboxState.scenarioId = scenarioId;
+      heroSandboxState.step = 0;
+      renderHeroSandboxUI();
+    }
+
+    function jumpHeroSandboxToStep(targetStep) {
+      const clamped = Math.max(0, Math.min(3, Number(targetStep) || 0));
+      heroSandboxState.step = clamped;
+      renderHeroSandboxUI();
+      if (clamped > 0) pulseDefenseCoreFx();
+    }
+
+    function advanceHeroSandboxStep() {
+      const sc = HERO_SANDBOX_SCENARIOS[heroSandboxState.scenarioId] || HERO_SANDBOX_SCENARIOS.wire;
+      if (heroSandboxState.step >= 3) {
+        if (typeof openChapter1Lesson === 'function') {
+          openChapter1Lesson(sc.lessonId);
+        } else {
+          navigateTo('arena');
+        }
+        return;
+      }
+      heroSandboxState.step += 1;
+      renderHeroSandboxUI();
+      pulseDefenseCoreFx();
+    }
+
+    function resetHeroSandbox() {
+      heroSandboxState.step = 0;
+      renderHeroSandboxUI();
+    }
+
+    function renderHeroSandboxUI() {
+      const sc = HERO_SANDBOX_SCENARIOS[heroSandboxState.scenarioId] || HERO_SANDBOX_SCENARIOS.wire;
+      const step = heroSandboxState.step;
+      const isPatched = step >= 2;
+
+      // Sync Scenario Tab Styles (Hero + Arena Hub)
+      Object.values(HERO_SANDBOX_SCENARIOS).forEach(item => {
+        const active = item.id === sc.id;
+        const hTab = document.getElementById(item.tabIds.hero);
+        if (hTab) {
+          hTab.setAttribute('aria-selected', active ? 'true' : 'false');
+          hTab.className = active
+            ? 'py-1.5 px-2 rounded-lg bg-burgundy/80 border border-gold/70 text-cream font-bold transition-colors cursor-pointer truncate'
+            : 'py-1.5 px-2 rounded-lg text-cream-muted hover:text-cream border border-transparent transition-colors cursor-pointer truncate';
+        }
+        const aTab = document.getElementById(item.tabIds.arena);
+        if (aTab) {
+          aTab.className = active
+            ? 'px-2 py-1 rounded-md bg-burgundy/80 border border-gold/70 text-cream font-bold transition-colors cursor-pointer'
+            : 'px-2 py-1 rounded-md text-cream-muted hover:text-cream border border-obsidian-border transition-colors cursor-pointer';
+        }
+      });
+
+      // Sync Left-Column Hero 3-Phase Cards Highlight
+      const cardStyles = [
+        {
+          id: 'heroStepCard1',
+          active: step === 1,
+          done: step > 1,
+          base: 'fx-card text-left p-3.5 rounded-xl bg-rose-950/35 border transition-all duration-200 cursor-pointer',
+          activeCls: 'border-rose-400 ring-1 ring-rose-400/60 shadow-lg shadow-rose-950/40',
+          doneCls: 'border-rose-500/60',
+          idleCls: 'border-rose-500/40 hover:border-rose-400'
+        },
+        {
+          id: 'heroStepCard2',
+          active: step === 2,
+          done: step > 2,
+          base: 'fx-card text-left p-3.5 rounded-xl bg-cyan-950/35 border transition-all duration-200 cursor-pointer',
+          activeCls: 'border-aura-cyan ring-1 ring-aura-cyan/60 shadow-lg shadow-cyan-950/40',
+          doneCls: 'border-aura-cyan/60',
+          idleCls: 'border-aura-cyan/40 hover:border-aura-cyan'
+        },
+        {
+          id: 'heroStepCard3',
+          active: step === 3,
+          done: false,
+          base: 'fx-card text-left p-3.5 rounded-xl bg-purple-950/40 border transition-all duration-200 cursor-pointer',
+          activeCls: 'border-gold ring-1 ring-gold/60 shadow-lg shadow-purple-950/50',
+          doneCls: 'border-purple-500/50',
+          idleCls: 'border-purple-500/50 hover:border-purple-400'
+        }
+      ];
+      cardStyles.forEach(c => {
+        const el = document.getElementById(c.id);
+        if (!el) return;
+        el.className = `${c.base} ${c.active ? c.activeCls : (c.done ? c.doneCls : c.idleCls)}`;
+      });
+
+      const stepBadgeText = step === 3 ? '3 / 3 VERIFIED ✓' : `STEP ${step} / 3`;
+      const stepBadgeCls = step === 3
+        ? 'text-[11px] font-mono font-bold text-emerald-400 shrink-0 tabular-nums'
+        : 'text-[11px] font-mono font-bold text-gold shrink-0 tabular-nums';
+
+      const heroBadge = document.getElementById('heroSandboxStepBadge');
+      if (heroBadge) {
+        heroBadge.textContent = stepBadgeText;
+        heroBadge.className = stepBadgeCls;
+      }
+      const arenaBadge = document.getElementById('arenaWarmupStepBadge');
+      if (arenaBadge) {
+        arenaBadge.textContent = stepBadgeText;
+        arenaBadge.className = step === 3
+          ? 'text-emerald-400 font-bold tabular-nums'
+          : 'text-gold font-bold tabular-nums';
+      }
+
+      const targetEl = document.getElementById('heroSandboxTarget');
+      if (targetEl) targetEl.textContent = sc.target;
+      const chapEl = document.getElementById('heroSandboxChapterTag');
+      if (chapEl) {
+        chapEl.textContent = sc.chapterTag;
+        chapEl.className = sc.isPro
+          ? 'text-[10px] text-gold shrink-0 font-bold'
+          : 'text-[10px] text-emerald-400 shrink-0 font-bold';
+      }
+      const fileEl = document.getElementById('heroSandboxCodeFile');
+      if (fileEl) fileEl.textContent = sc.file;
+
+      const codeBox = document.getElementById('heroSandboxCodeBox');
+      const codeState = document.getElementById('heroSandboxCodeState');
+      const codeSnippet = document.getElementById('heroSandboxCodeSnippet');
+      if (codeBox && codeState && codeSnippet) {
+        if (isPatched) {
+          codeBox.className = 'rounded-xl bg-obsidian-deep/95 border border-emerald-500/50 px-3 py-2 text-[10px] leading-snug transition-colors';
+          codeState.textContent = step === 3 ? 'Verified ✓' : 'Patched';
+          codeState.className = 'text-emerald-400 font-bold uppercase';
+          codeSnippet.textContent = sc.patchedCode;
+          codeSnippet.className = 'text-emerald-300 whitespace-pre-wrap break-words font-mono';
+        } else {
+          codeBox.className = 'rounded-xl bg-obsidian-deep/95 border border-rose-500/40 px-3 py-2 text-[10px] leading-snug transition-colors';
+          codeState.textContent = step === 1 ? 'Breached' : 'Vulnerable';
+          codeState.className = 'text-rose-400 font-bold uppercase';
+          codeSnippet.textContent = sc.vulnerableCode;
+          codeSnippet.className = 'text-rose-300 whitespace-pre-wrap break-words font-mono';
+        }
+      }
+
+      // Render Hero Terminal Log Lines
+      const logEl = document.getElementById('heroSandboxLog');
+      if (logEl) {
+        const lines = [];
+        if (step === 0) {
+          lines.push({ cls: 'text-cream-muted', text: sc.readyLog });
+        } else {
+          lines.push({ cls: 'text-rose-400', text: sc.attackLog });
+          if (step >= 2) {
+            lines.push({ cls: 'text-aura-cyan', text: sc.patchLog });
+          }
+          if (step >= 3) {
+            sc.replayLines.forEach(rl => lines.push(rl));
+          }
+        }
+        logEl.innerHTML = lines.map(l => `<div class="${l.cls}">${escapeHtml(l.text)}</div>`).join('');
+      }
+
+      // Sync Action Button (Hero + Arena Hub)
+      const btnConfigs = {
+        0: {
+          heroLabel: '01 · Run Exploit →',
+          arenaLabel: '01 · Attack →',
+          cls: 'bg-rose-950/80 hover:bg-rose-900/90 border-rose-400/70 text-rose-200'
+        },
+        1: {
+          heroLabel: '02 · Apply Defender Patch →',
+          arenaLabel: '02 · Patch →',
+          cls: 'bg-cyan-950/80 hover:bg-cyan-900/90 border-aura-cyan/80 text-aura-cyan'
+        },
+        2: {
+          heroLabel: '03 · Run Replay Bot →',
+          arenaLabel: '03 · Replay →',
+          cls: 'bg-purple-950/80 hover:bg-purple-900/90 border-purple-400/80 text-purple-200'
+        },
+        3: {
+          heroLabel: sc.launchLabel,
+          arenaLabel: 'Full Lab →',
+          cls: 'bg-burgundy hover:bg-burgundy-hover border-gold text-cream'
+        }
+      };
+      const cfg = btnConfigs[step] || btnConfigs[0];
+
+      const heroBtn = document.getElementById('heroSandboxActionBtn');
+      if (heroBtn) {
+        heroBtn.textContent = cfg.heroLabel;
+        heroBtn.className = `flex-1 py-2 px-3 rounded-xl border font-mono font-bold text-[11px] tracking-wide transition-colors cursor-pointer text-center ${cfg.cls}`;
+      }
+
+      // Sync Arena Hub Compact Warm-Up Sandbox
+      const arenaCodeLine = document.getElementById('arenaWarmupCodeLine');
+      const arenaStatusLine = document.getElementById('arenaWarmupStatusLine');
+      const arenaBtn = document.getElementById('arenaWarmupActionBtn');
+      if (arenaCodeLine) {
+        arenaCodeLine.textContent = isPatched ? sc.patchedCode : sc.vulnerableCode;
+        arenaCodeLine.className = isPatched ? 'text-emerald-300 truncate' : 'text-rose-300 truncate';
+      }
+      if (arenaStatusLine) {
+        if (step === 0) {
+          arenaStatusLine.textContent = sc.readyLog;
+          arenaStatusLine.className = 'text-cream-muted text-[10px]';
+        } else if (step === 1) {
+          arenaStatusLine.textContent = sc.attackLog;
+          arenaStatusLine.className = 'text-rose-400 text-[10px]';
+        } else if (step === 2) {
+          arenaStatusLine.textContent = sc.patchLog;
+          arenaStatusLine.className = 'text-aura-cyan text-[10px]';
+        } else {
+          arenaStatusLine.textContent = sc.warmupVerifyText;
+          arenaStatusLine.className = 'text-emerald-400 text-[10px] font-semibold';
+        }
+      }
+      if (arenaBtn) {
+        arenaBtn.textContent = cfg.arenaLabel;
+        arenaBtn.className = `flex-1 py-2.5 px-3 rounded-xl border font-mono font-bold text-[11px] transition-colors cursor-pointer text-center whitespace-nowrap ${cfg.cls}`;
+      }
+    }
+
+    // =========================================================================
+    // SMART "NEXT RECOMMENDED LAB" LAUNCHER IN PRACTICE ARENA HUB
+    // =========================================================================
+    let recommendedArenaLessonId = 'L1';
+    let recommendedArenaAction = 'lesson'; // 'lesson' | 'upgrade' | 'palette'
+
+    function getLessonStepCount(lessonId) {
+      const lp = (typeof purpleState !== 'undefined' && purpleState.allProgress)
+        ? purpleState.allProgress[lessonId]
+        : null;
+      if (!lp) return 0;
+      return [
+        lp.expA && lp.expA.attack,
+        lp.expA && lp.expA.defend,
+        lp.expB && lp.expB.attack,
+        lp.expB && lp.expB.defend,
+        lp.expC && lp.expC.attack,
+        lp.expC && lp.expC.defend
+      ].filter(Boolean).length;
+    }
+
+    function renderArenaNextRecommendedLab() {
+      const metaEl = document.getElementById('arenaNextLabMeta');
+      const titleEl = document.getElementById('arenaNextLabTitle');
+      const descEl = document.getElementById('arenaNextLabDesc');
+      const btnEl = document.getElementById('arenaNextLabBtn');
+      if (!metaEl || !titleEl || !descEl || !btnEl || typeof ALL_LESSON_ORDER === 'undefined') return;
+
+      // 1. Prefer any unlocked lesson that is already in-progress (1..5 steps), then first unlocked incomplete lesson
+      let inProgressId = null;
+      let firstUnlockedIncompleteId = null;
+      let allCompletedCount = 0;
+
+      for (const lid of ALL_LESSON_ORDER) {
+        if (isLessonCompleted(lid)) {
+          allCompletedCount += 1;
+          continue;
+        }
+        if (isLessonUnlocked(lid)) {
+          const stepsDone = getLessonStepCount(lid);
+          if (stepsDone > 0 && !inProgressId) {
+            inProgressId = lid;
+          }
+          if (!firstUnlockedIncompleteId) {
+            firstUnlockedIncompleteId = lid;
+          }
+        }
+      }
+
+      const targetId = inProgressId || firstUnlockedIncompleteId;
+
+      if (targetId && CHAPTER1_META[targetId]) {
+        const meta = CHAPTER1_META[targetId];
+        const chap = getLessonChapter(targetId);
+        const stepsDone = getLessonStepCount(targetId);
+        const proOnly = isProOnlyLesson(targetId);
+        const tierLabel = isBossLesson(targetId) ? 'BOSS CAPSTONE' : (proOnly ? 'PRO' : 'FREE');
+        const numLabel = chap >= 2 ? meta.num : `1.${meta.num}`;
+
+        recommendedArenaLessonId = targetId;
+        recommendedArenaAction = 'lesson';
+        metaEl.textContent = stepsDone > 0
+          ? `CH.${chap} · LESSON ${numLabel} · ${stepsDone}/6 STEPS COMPLETE · ${tierLabel}`
+          : `CH.${chap} · LESSON ${numLabel} · ${meta.difficulty.toUpperCase()} · ${tierLabel}`;
+        metaEl.className = proOnly ? 'text-gold font-semibold' : 'text-emerald-400 font-semibold';
+        titleEl.textContent = meta.title;
+        descEl.textContent = meta.description;
+        btnEl.textContent = stepsDone > 0 ? 'Resume Lab →' : 'Launch Lab →';
+        return;
+      }
+
+      // 2. All 35 labs completed!
+      if (allCompletedCount >= ALL_LESSON_ORDER.length) {
+        recommendedArenaLessonId = 'C7_L5';
+        recommendedArenaAction = 'palette';
+        metaEl.textContent = '35 / 35 LABS MASTERED · ALL 7 CHAPTERS COMPLETE ✓';
+        metaEl.className = 'text-emerald-400 font-semibold';
+        titleEl.textContent = 'Full CyberAura Purple Team Mastery Achieved';
+        descEl.textContent = 'Every live attack-and-defend sandbox is 100% verified. Jump into any Boss Capstone or replay any lab.';
+        btnEl.textContent = 'Browse All Labs (⌘K)';
+        return;
+      }
+
+      // 3. All 14 Free labs are mastered; next labs require CyberAura Pro
+      const firstLockedProId = ALL_LESSON_ORDER.find(lid => isProOnlyLesson(lid) && !isLessonCompleted(lid)) || 'L4';
+      recommendedArenaLessonId = firstLockedProId;
+      recommendedArenaAction = 'upgrade';
+      metaEl.textContent = '14 / 14 FREE LABS MASTERED · UNLOCK 21 HARD & BOSS LABS';
+      metaEl.className = 'text-gold font-semibold';
+      titleEl.textContent = 'Ready for Hard Labs & Timed Extreme Boss Capstones';
+      descEl.textContent = 'You completed all 14 Free Easy & Medium labs across Chapters 1–7. Unlock CyberAura Pro to tackle all 21 Hard & Boss missions.';
+      btnEl.textContent = 'Unlock Pro →';
+    }
+
+    function launchRecommendedArenaLab() {
+      if (recommendedArenaAction === 'upgrade') {
+        openProUpgradeModal(recommendedArenaLessonId);
+        return;
+      }
+      if (recommendedArenaAction === 'palette') {
+        openCommandPalette();
+        return;
+      }
+      if (recommendedArenaLessonId && typeof openChapter1Lesson === 'function') {
+        openChapter1Lesson(recommendedArenaLessonId);
+      } else {
+        navigateTo('arena-cia');
+      }
+    }
+
+    // =========================================================================
+    // GLOBAL CTRL+K / CMD+K COMMAND PALETTE — QUICK LAB & ACADEMY LAUNCHER
+    // =========================================================================
+    const CMD_PALETTE_CHAPTERS = [
+      { chap: 1, title: 'Chapter 1: Security Foundations & Cryptography', subtitle: 'CIA Triad, IAM, Linux PrivEsc, Crypto & Enterprise Breach Boss', keywords: 'cia triad hmac iam linux chmod crypto rsa aes ch1' },
+      { chap: 2, title: 'Chapter 2: Networking & Protocol Defense', subtitle: 'TCP/IP Packet Analysis, DNS Hijacking, TLS 1.3, Firewall/VPN & Network Boss', keywords: 'tcp ip packet dns tls firewall vpn wireguard ch2' },
+      { chap: 3, title: 'Chapter 3: Identity, Auth & Access Governance', subtitle: 'OAuth/OIDC, JWT Forgery, RBAC/IDOR, MFA/SSO & Identity Boss', keywords: 'oauth oidc jwt rbac idor mfa sso auth ch3' },
+      { chap: 4, title: 'Chapter 4: Web & API Exploitation & Defense', subtitle: 'SQL Injection, XSS & CSP, SSRF, GraphQL/API Security & Web Boss', keywords: 'sqli sql injection xss csp ssrf graphql api owasp web ch4' },
+      { chap: 5, title: 'Chapter 5: Operating Systems & Endpoint Hardening', subtitle: 'Linux/Windows Internals, Kernel & Service PrivEsc, PowerShell, EDR & OS Boss', keywords: 'os linux windows endpoint powershell edr sysmon kernel privesc ch5' },
+      { chap: 6, title: 'Chapter 6: SOC Detection, SIEM & Incident Response', subtitle: 'SIEM Log Triage, Sigma Rules, YARA Malware Hunting, DFIR & SOC Boss', keywords: 'soc siem sigma yara malware dfir incident response triage ch6' },
+      { chap: 7, title: 'Chapter 7: Enterprise Cloud, AD & Hybrid Security', subtitle: 'Active Directory & Kerberos, Cloud IAM & STS, S3/Terraform IaC, K8s & Enterprise Boss', keywords: 'enterprise cloud active directory kerberos aws iam sts s3 terraform kubernetes k8s ch7' }
+    ];
+
+    const CMD_PALETTE_DESTINATIONS = [
+      { id: 'dest-arena', title: 'Practice Arena Hub (All 35 Labs)', subtitle: 'Switch chapters, view Purple Readiness, and launch any lab', path: '/arena', keywords: 'arena hub labs practice purple loop', run: () => navigateTo('arena') },
+      { id: 'dest-pricing', title: 'CyberAura Pro Pricing & Redeem Code', subtitle: 'Unlock all 21 Hard & Extreme Boss labs · USD & PKR rates', path: '/#pricing', keywords: 'pro pricing upgrade subscribe redeem code billing', run: () => openProUpgradeModal() },
+      { id: 'dest-home', title: 'Academy Home Overview', subtitle: 'Interactive mini-sandbox, 10-chapter curriculum & roadmap', path: '/', keywords: 'home overview curriculum roadmap', run: () => navigateTo('home') },
+      { id: 'dest-vault', title: 'Companion Study Vault (180-Asset Mega-Bundle)', subtitle: 'Architecture cheat sheets, playbooks & PDF study guides', path: '/megabundle', keywords: 'study vault megabundle pdf cheatsheet bundle', run: () => navigateTo('megabundle') },
+      { id: 'dest-about', title: 'About Touheed Ahmed & CyberAura Mission', subtitle: 'Founder story, methodology & community training mission', path: '/#about', keywords: 'about founder touheed mission story', run: () => navigateTo('home', 'about') },
+      { id: 'dest-contact', title: 'Contact & Team Licensing', subtitle: 'University cohorts, enterprise team seats & support inquiries', path: 'modal:contact', keywords: 'contact support licensing university team', run: () => openModal('contactModal') }
+    ];
+
+    const cmdPaletteState = {
+      filter: 'all', // 'all' | 'free' | 'pro' | 'chapters'
+      selectedIndex: 0,
+      visibleItems: []
+    };
+
+    function buildCommandPaletteIndex() {
+      const items = [];
+
+      // 1. All 35 Live Labs (Directly from ALL_LESSON_ORDER + CHAPTER1_META)
+      if (typeof ALL_LESSON_ORDER !== 'undefined' && typeof CHAPTER1_META !== 'undefined') {
+        ALL_LESSON_ORDER.forEach(lid => {
+          const meta = CHAPTER1_META[lid];
+          if (!meta) return;
+          const chap = getLessonChapter(lid);
+          const proOnly = isProOnlyLesson(lid);
+          const boss = isBossLesson(lid);
+          const completed = isLessonCompleted(lid);
+          const unlocked = isLessonUnlocked(lid);
+          const numLabel = chap >= 2 ? meta.num : `1.${meta.num}`;
+          const path = (typeof LESSON_TO_PATH !== 'undefined' && LESSON_TO_PATH[lid]) ? LESSON_TO_PATH[lid] : '/arena';
+          const pillarTerms = meta.pillars
+            ? ['A', 'B', 'C'].map(k => (meta.pillars[k] ? `${meta.pillars[k].title || ''} ${meta.pillars[k].hubName || ''}` : '')).join(' ')
+            : '';
+
+          let statusText = proOnly ? (boss ? '★ PRO BOSS' : '★ PRO HARD') : 'FREE';
+          let statusCls = proOnly ? 'text-gold border-gold/40 bg-burgundy/40' : 'text-emerald-400 border-emerald-500/40 bg-emerald-950/50';
+          if (completed) {
+            statusText = boss ? 'BOSS ✓' : '100% ✓';
+            statusCls = 'text-emerald-300 border-emerald-400/60 bg-emerald-950/80';
+          } else if (!unlocked && !proOnly) {
+            statusText = 'LOCKED';
+            statusCls = 'text-amber-300 border-amber-500/40 bg-amber-950/40';
+          }
+
+          items.push({
+            id: `lab-${lid}`,
+            kind: 'lab',
+            isFree: !proOnly,
+            isPro: proOnly,
+            code: `CH.${chap} · ${numLabel}`,
+            title: meta.title,
+            subtitle: `${meta.difficulty} · ${path}`,
+            statusText,
+            statusCls,
+            searchBlob: `${lid} ch${chap} chapter ${chap} ${numLabel} ${meta.title} ${meta.shortTitle || ''} ${meta.difficulty || ''} ${meta.description || ''} ${path} ${pillarTerms} ${proOnly ? 'pro paid hard' : 'free easy medium'} ${boss ? 'boss extreme capstone' : ''}`.toLowerCase(),
+            run: () => openChapter1Lesson(lid)
+          });
+        });
+      }
+
+      // 2. All 7 Active Chapters
+      CMD_PALETTE_CHAPTERS.forEach(ch => {
+        items.push({
+          id: `chap-${ch.chap}`,
+          kind: 'chapter',
+          isFree: false,
+          isPro: false,
+          code: `CHAPTER ${ch.chap}`,
+          title: ch.title,
+          subtitle: ch.subtitle,
+          statusText: '5 LABS →',
+          statusCls: 'text-aura-cyan border-aura-cyan/40 bg-cyan-950/40',
+          searchBlob: `chapter ${ch.chap} ch${ch.chap} ${ch.title} ${ch.subtitle} ${ch.keywords}`.toLowerCase(),
+          run: () => openArenaChapter(ch.chap)
+        });
+      });
+
+      // 3. Core Academy Pages & Actions
+      CMD_PALETTE_DESTINATIONS.forEach(dest => {
+        items.push({
+          id: dest.id,
+          kind: 'page',
+          isFree: false,
+          isPro: false,
+          code: 'ACADEMY',
+          title: dest.title,
+          subtitle: dest.subtitle,
+          statusText: 'OPEN →',
+          statusCls: 'text-cream-muted border-obsidian-border bg-obsidian-surface',
+          searchBlob: `${dest.title} ${dest.subtitle} ${dest.path} ${dest.keywords}`.toLowerCase(),
+          run: dest.run
+        });
+      });
+
+      return items;
+    }
+
+    function openCommandPalette(initialFilter = null) {
+      if (initialFilter) {
+        cmdPaletteState.filter = initialFilter;
+      }
+      cmdPaletteState.selectedIndex = 0;
+      const inp = document.getElementById('cmdPaletteInput');
+      if (inp) inp.value = '';
+      syncCmdPaletteFilterButtons();
+      renderCommandPaletteResults();
+      openModal('commandPaletteModal');
+      setTimeout(() => {
+        if (inp) inp.focus();
+      }, 40);
+    }
+
+    function toggleCommandPalette() {
+      const el = document.getElementById('commandPaletteModal');
+      if (el && !el.classList.contains('hidden')) {
+        closeModal('commandPaletteModal');
+      } else {
+        openCommandPalette();
+      }
+    }
+
+    function setCmdPaletteFilter(filterKey) {
+      cmdPaletteState.filter = filterKey;
+      cmdPaletteState.selectedIndex = 0;
+      syncCmdPaletteFilterButtons();
+      renderCommandPaletteResults();
+      const inp = document.getElementById('cmdPaletteInput');
+      if (inp) inp.focus();
+    }
+
+    function syncCmdPaletteFilterButtons() {
+      const map = {
+        all: 'cmdFilterAll',
+        free: 'cmdFilterFree',
+        pro: 'cmdFilterPro',
+        chapters: 'cmdFilterChapters'
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        const active = cmdPaletteState.filter === key;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-lg bg-burgundy border border-gold text-cream font-bold transition-colors cursor-pointer'
+          : 'px-2.5 py-1 rounded-lg bg-obsidian-deep border border-obsidian-border text-cream-muted hover:text-cream transition-colors cursor-pointer';
+      });
+    }
+
+    function renderCommandPaletteResults(preserveSelection = false) {
+      const listEl = document.getElementById('cmdPaletteResults');
+      const countEl = document.getElementById('cmdPaletteCount');
+      const inp = document.getElementById('cmdPaletteInput');
+      if (!listEl) return;
+
+      const query = (inp ? inp.value : '').trim().toLowerCase();
+      const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
+      const allItems = buildCommandPaletteIndex();
+
+      const filtered = allItems.filter(item => {
+        if (cmdPaletteState.filter === 'free' && !(item.kind === 'lab' && item.isFree)) return false;
+        if (cmdPaletteState.filter === 'pro' && !(item.kind === 'lab' && item.isPro)) return false;
+        if (cmdPaletteState.filter === 'chapters' && item.kind === 'lab') return false;
+        if (tokens.length > 0) {
+          return tokens.every(tok => item.searchBlob.includes(tok));
+        }
+        return true;
+      });
+
+      cmdPaletteState.visibleItems = filtered;
+      if (!preserveSelection || cmdPaletteState.selectedIndex >= filtered.length) {
+        cmdPaletteState.selectedIndex = 0;
+      }
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center space-y-2">
+            <div class="text-sm font-bold text-cream">No matching labs or chapters found</div>
+            <div class="text-xs font-mono text-cream-muted">Try searching <span class="text-aura-cyan">sqli</span>, <span class="text-aura-cyan">kerberos</span>, <span class="text-aura-cyan">sigma</span>, <span class="text-aura-cyan">tls</span>, <span class="text-gold">boss</span>, or <span class="text-emerald-400">free</span>.</div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item, idx) => {
+        const selected = idx === cmdPaletteState.selectedIndex;
+        const rowCls = selected
+          ? 'bg-obsidian-surface border-gold/80 shadow-md'
+          : 'bg-obsidian-card/60 border-obsidian-border/70 hover:bg-obsidian-surface hover:border-obsidian-border';
+        return `
+          <button
+            type="button"
+            data-cmd-idx="${idx}"
+            onmouseenter="cmdPaletteState.selectedIndex = ${idx}; highlightCmdPaletteRow();"
+            onclick="executeCommandPaletteItem(${idx})"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border transition-colors flex items-center justify-between gap-3 cursor-pointer ${rowCls}"
+          >
+            <div class="min-w-0 flex items-center gap-3">
+              <span class="px-2 py-1 rounded-md bg-obsidian-deep border border-obsidian-border font-mono text-[10px] font-bold text-aura-cyan shrink-0 w-24 text-center">${escapeHtml(item.code)}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-cream truncate">${escapeHtml(item.title)}</div>
+                <div class="text-[11px] font-mono text-cream-muted truncate">${escapeHtml(item.subtitle)}</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-md border font-mono text-[10px] font-bold shrink-0 ${item.statusCls}">${escapeHtml(item.statusText)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function highlightCmdPaletteRow() {
+      const listEl = document.getElementById('cmdPaletteResults');
+      if (!listEl) return;
+      const buttons = listEl.querySelectorAll('button[data-cmd-idx]');
+      buttons.forEach((btn, idx) => {
+        const selected = idx === cmdPaletteState.selectedIndex;
+        btn.className = selected
+          ? 'w-full text-left px-3.5 py-2.5 rounded-xl border transition-colors flex items-center justify-between gap-3 cursor-pointer bg-obsidian-surface border-gold/80 shadow-md'
+          : 'w-full text-left px-3.5 py-2.5 rounded-xl border transition-colors flex items-center justify-between gap-3 cursor-pointer bg-obsidian-card/60 border-obsidian-border/70 hover:bg-obsidian-surface hover:border-obsidian-border';
+      });
+    }
+
+    function moveCmdPaletteSelection(delta) {
+      const len = cmdPaletteState.visibleItems.length;
+      if (len === 0) return;
+      cmdPaletteState.selectedIndex = (cmdPaletteState.selectedIndex + delta + len) % len;
+      highlightCmdPaletteRow();
+      const listEl = document.getElementById('cmdPaletteResults');
+      const activeBtn = listEl ? listEl.querySelector(`button[data-cmd-idx="${cmdPaletteState.selectedIndex}"]`) : null;
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function activateSelectedCmdPaletteItem() {
+      executeCommandPaletteItem(cmdPaletteState.selectedIndex);
+    }
+
+    function executeCommandPaletteItem(idx) {
+      const item = cmdPaletteState.visibleItems[idx];
+      if (!item) return;
+      closeModal('commandPaletteModal');
+      if (typeof item.run === 'function') {
+        item.run();
+      }
+    }
+
+    // Initialize Route, Mini-Sandbox, Next Lab Launcher & Assets on Load
     document.addEventListener('DOMContentLoaded', () => {
       updateProPricingUI();
       renderModalAssets();
+      renderHeroSandboxUI();
+      renderArenaNextRecommendedLab();
+      const isApplePlatform = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+      if (!isApplePlatform) {
+        ['headerCmdKHint', 'arenaCmdKHint'].forEach(hintId => {
+          const el = document.getElementById(hintId);
+          if (el) el.textContent = 'Ctrl+K';
+        });
+      }
       syncRouteFromLocation();
     });
   </script>
