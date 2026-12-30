@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="caBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131320" />
+      <stop offset="100%" stop-color="#07070A" />
+    </linearGradient>
+    <linearGradient id="caGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3E5AB" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#A28424" />
+    </linearGradient>
+    <linearGradient id="caRedSide" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C026D3" />
+      <stop offset="55%" stop-color="#9B1138" />
+      <stop offset="100%" stop-color="#800020" />
+    </linearGradient>
+    <linearGradient id="caCyanSide" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#0E7490" />
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian Rounded Badge (High contrast on both light & dark browser tabs) -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#caBg)" stroke="url(#caGold)" stroke-width="2.5" />
+
+  <!-- Split Purple-Loop Shield: Left = Attack (Burgundy/Magenta), Right = Defense (Aura Cyan) -->
+  <path d="M32 10 L13 17.5 V31.5 C13 43.2 21.1 51.3 32 55 Z" fill="url(#caRedSide)" />
+  <path d="M32 10 L51 17.5 V31.5 C51 43.2 42.9 51.3 32 55 Z" fill="url(#caCyanSide)" />
+
+  <!-- Crisp Gold Shield Outline -->
+  <path d="M32 10 L51 17.5 V31.5 C51 43.2 42.9 51.3 32 55 C21.1 51.3 13 43.2 13 31.5 V17.5 Z" fill="none" stroke="url(#caGold)" stroke-width="2.6" stroke-linejoin="round" />
+
+  <!-- Inner Obsidian Core Facet -->
+  <polygon points="32,19 42,31 32,44 22,31" fill="#07070A" stroke="#F3E5AB" stroke-width="1.8" stroke-linejoin="round" />
+
+  <!-- Luminous 4-Point CyberAura Star Core -->
+  <path d="M32 23.5 Q32 31 39.5 31 Q32 31 32 38.5 Q32 31 24.5 31 Q32 31 32 23.5 Z" fill="#F5F5F0" />
+</svg>
