@@ -24,8 +24,9 @@
         },
         "photoURL": {
           "type": "string",
-          "description": "Avatar URL from OAuth provider (or empty string).",
-          "maxLength": 500
+          "description": "HTTPS avatar URL from OAuth provider (or empty string).",
+          "maxLength": 500,
+          "pattern": "^(https://.*)?$"
         },
         "provider": {
           "type": "string",

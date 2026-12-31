@@ -13,6 +13,8 @@
   <meta property="og:description" content="Hands-on Purple Team cybersecurity training: 35 live Attack-and-Defend browser labs across Chapters 1–7, Chapters 8–10 coming soon, and the 180-Asset Mega-Bundle." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://www.gstatic.com https://esm.sh https://apis.google.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://tpc.googlesyndication.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google https://www.google-analytics.com https://esm.sh; frame-src 'self' https://cyberaura-academy-app.firebaseapp.com https://auth.cyberaura.academy https://accounts.google.com https://appleid.apple.com https://www.youtube.com https://www.youtube-nocookie.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
 
   <!-- Google AdSense Site Verification & Responsive Ad Loader -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4506503552536122"
@@ -558,7 +560,7 @@
           <span id="headerAccountInitials" class="w-7 h-7 rounded-lg bg-burgundy border border-gold/50 text-gold font-mono font-bold text-xs flex items-center justify-center shrink-0">CA</span>
           <span class="hidden md:flex flex-col items-start min-w-0 leading-tight text-left">
             <span id="headerAccountName" class="text-[11px] font-bold text-cream truncate max-w-[78px]">Learner</span>
-            <span id="headerAccountPlanBadge" class="text-[9px] font-mono font-semibold text-aura-cyan uppercase tracking-wider truncate max-w-[78px]">FREE TIER</span>
+            <span id="headerAccountPlanBadge" class="text-[9px] font-mono font-semibold text-aura-cyan uppercase tracking-wider truncate max-w-[78px]">STARTER</span>
           </span>
         </button>
 
@@ -632,7 +634,7 @@
         </a>
         <a href="/#pricing" onclick="navigateTo('home', 'pricing'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl bg-burgundy/30 border border-gold/40 text-gold font-bold hover:bg-burgundy/50 transition-colors">
           <span>CyberAura Pro Pricing</span>
-          <span class="text-xs font-mono text-cream">Hard &amp; Extreme →</span>
+          <span class="text-xs font-mono text-cream">Hard &amp; Bosses →</span>
         </a>
         <a href="/" onclick="navigateTo('home'); toggleMobileMenu(); return false;" class="flex items-center justify-between px-3 py-3 rounded-xl text-cream hover:text-gold hover:bg-obsidian-surface transition-colors">
           <span>Home Overview</span>
@@ -689,7 +691,7 @@
               <span class="text-obsidian-border" aria-hidden="true">·</span>
               <span class="text-purple-400 font-bold">35 Live Browser Labs</span>
               <span class="text-obsidian-border" aria-hidden="true">·</span>
-              <span class="text-aura-cyan">14 Free · 21 Pro Hard &amp; Bosses</span>
+              <span class="text-emerald-400">14 Free Starter Labs</span>
             </div>
 
             <h1 data-reveal="text" data-reveal-immediate data-reveal-delay="65" class="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-cream leading-[1.1] mb-6" style="text-wrap: balance;">
@@ -697,7 +699,7 @@
             </h1>
 
             <p data-reveal="text" data-reveal-immediate data-reveal-delay="130" class="text-base sm:text-lg lg:text-xl text-cream-muted font-normal leading-relaxed mb-6 max-w-2xl">
-              Master real-world cybersecurity inside instant browser sandboxes. Practice <strong class="text-emerald-400">14 Easy &amp; Medium labs free</strong> across Chapters 1–7, then unlock <strong class="text-gold">CyberAura Pro</strong> for all <strong class="text-cream">21 Hard &amp; Extreme Boss Capstones</strong>, zero ads, and cloud progress sync with Google or Apple Sign-In.
+              Build real-world security engineering skills inside instant browser sandboxes. Practice <strong class="text-emerald-400">14 interactive Easy &amp; Medium labs free</strong> across Chapters 1–7 with cloud portfolio saving—and expand into <strong class="text-gold">21 Hard &amp; Boss Capstones</strong> whenever you are ready.
             </p>
 
             <!-- 3-Phase Purple Loop Strip (Synced with Interactive Mini-Sandbox) -->
@@ -719,7 +721,7 @@
               </button>
             </div>
 
-            <!-- Primary & Secondary CTA Buttons (Arena & Pro Primary, Study Vault Secondary) -->
+            <!-- Primary & Secondary Learning-First CTA Buttons (Zero Premature Upsell) -->
             <div data-reveal="text" data-reveal-immediate data-reveal-delay="310" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-8">
               <a href="/arena" onclick="navigateTo('arena'); return false;" class="px-7 py-4 rounded-xl bg-burgundy hover:bg-burgundy-hover text-cream font-bold text-sm tracking-wide transition-all duration-200 border border-gold shadow-lg hover:shadow-gold/25 flex items-center justify-center gap-3 group whitespace-nowrap">
                 <span>Enter Practice Arena (14 Free Labs)</span>
@@ -728,13 +730,9 @@
                 </svg>
               </a>
 
-              <button type="button" onclick="openProUpgradeModal()" class="px-6 py-4 rounded-xl bg-obsidian-surface hover:bg-obsidian-card text-gold font-semibold text-sm transition-all duration-200 border border-gold/50 hover:border-gold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
-                <span>Unlock Pro (Hard &amp; Bosses)</span>
+              <button type="button" onclick="launchHeroMiniSandboxDemo()" class="px-6 py-4 rounded-xl bg-obsidian-surface hover:bg-obsidian-card text-aura-cyan font-semibold text-sm transition-all duration-200 border border-aura-cyan/45 hover:border-aura-cyan flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+                <span>Try Live 3-Step Demo →</span>
               </button>
-
-              <a href="/arena/cia-triad" onclick="navigateTo('arena-cia'); return false;" class="px-5 py-4 rounded-xl bg-obsidian-surface/60 hover:bg-obsidian-card text-aura-cyan font-semibold text-sm transition-all duration-200 border border-obsidian-border hover:border-aura-cyan/60 flex items-center justify-center gap-2 whitespace-nowrap">
-                <span>Try Lab 1.1 Now</span>
-              </a>
             </div>
 
             <!-- Verified Academy & Engine Metrics Strip -->
@@ -748,12 +746,12 @@
                 <p class="text-xs text-cream-muted mt-0.5">Pro Hard &amp; Boss Labs</p>
               </div>
               <div>
-                <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-aura-cyan">0ms</p>
-                <p class="text-xs text-cream-muted mt-0.5">Browser Sandbox Spin-Up</p>
+                <p class="text-2xl sm:text-3xl font-extrabold font-mono text-aura-cyan">Instant</p>
+                <p class="text-xs text-cream-muted mt-0.5">Zero-Install Browser Labs</p>
               </div>
               <div>
                 <p class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-purple-400">7</p>
-                <p class="text-xs text-cream-muted mt-0.5">Extreme Boss Capstones</p>
+                <p class="text-xs text-cream-muted mt-0.5">Boss Capstones</p>
               </div>
             </div>
 
@@ -854,14 +852,14 @@
               <div class="space-y-2.5 text-xs">
                 <a href="/arena/cia-triad" onclick="navigateTo('arena-cia'); return false;" class="p-3 rounded-xl bg-burgundy/40 hover:bg-burgundy/60 border border-gold/60 flex items-center justify-between transition-colors">
                   <div>
-                    <span class="text-emerald-400 font-mono font-bold block">CHAPTER 1 · LESSON 1 (FREE &amp; LIVE)</span>
+                    <span class="text-emerald-400 font-mono font-bold block">CHAPTER 1 · LESSON 1 (FREE STARTER LAB)</span>
                     <span class="text-cream font-semibold">Split-Screen CIA Triad Purple Lab</span>
                   </div>
-                  <span class="font-mono text-gold">Play →</span>
+                  <span class="font-mono text-gold">Launch →</span>
                 </a>
                 <a href="/#pricing" onclick="navigateTo('home', 'pricing'); return false;" class="p-3 rounded-xl bg-obsidian-surface/90 hover:bg-obsidian border border-obsidian-border hover:border-gold/50 flex items-center justify-between transition-colors">
                   <div>
-                    <span class="text-gold font-mono font-bold block">CYBERAURA PRO · HARD &amp; EXTREME</span>
+                    <span class="text-gold font-mono font-bold block">CYBERAURA PRO · HARD &amp; BOSSES</span>
                     <span class="text-cream font-semibold">Unlock All 21 Hard &amp; Boss Labs · Ad-Free</span>
                   </div>
                   <span class="font-mono text-gold">Plans →</span>
@@ -930,7 +928,7 @@
               </p>
             </div>
             <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-              <span class="text-cream-muted">Red + Blue Readiness Tracking</span>
+              <span class="text-cream-muted">Personal Red + Blue Readiness Portfolio</span>
               <button type="button" onclick="navigateTo('arena')" class="text-aura-cyan font-semibold hover:underline cursor-pointer">Explore Arena Hub →</button>
             </div>
           </div>
@@ -949,7 +947,7 @@
               </p>
             </div>
             <div class="mt-5 pt-3.5 border-t border-obsidian-border flex items-center justify-between text-xs font-mono">
-              <span class="text-cream-muted">No-Guide Mode · Timed SLA Bosses</span>
+              <span class="text-cream-muted">Independent Mode · Timed SLA Bosses</span>
               <button type="button" onclick="navigateTo('arena'); selectArenaChapter(6);" class="text-purple-300 font-semibold hover:underline cursor-pointer">View SOC &amp; Cloud Labs →</button>
             </div>
           </div>
@@ -1014,7 +1012,7 @@
               <button type="button" onclick="navigateTo('megabundle')" class="w-full py-3 px-5 rounded-xl bg-obsidian-surface hover:bg-obsidian border border-obsidian-border hover:border-gold/50 text-gold font-mono font-semibold text-xs transition-all cursor-pointer">
                 Explore 180-Asset Mega-Bundle
               </button>
-              <span class="text-[11px] font-mono text-center text-cream-muted">Free Entry Labs · Zero Signup · Runs in Browser</span>
+              <span class="text-[11px] font-mono text-center text-cream-muted">14 Free Labs · One-Click Google/Apple Login · Runs in Browser</span>
             </div>
           </div>
         </div>
@@ -1076,7 +1074,7 @@
                   <span id="homeL4Badge" class="text-gold shrink-0 ml-2">Finish 1.3</span>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('L5');" class="sm:col-span-2 p-2.5 rounded-xl bg-burgundy/35 hover:bg-burgundy/55 border border-purple-400/50 text-cream flex items-center justify-between cursor-pointer transition-colors">
-                  <span class="truncate"><span class="text-purple-300 font-bold">1.5 EXTREME BOSS:</span> Multi-Vector Enterprise Breach &amp; Containment</span>
+                  <span class="truncate"><span class="text-purple-300 font-bold">1.5 BOSS CAPSTONE:</span> Multi-Vector Enterprise Breach &amp; Containment</span>
                   <span id="homeL5Badge" class="text-gold shrink-0 ml-2">Finish 1.1–1.4</span>
                 </button>
               </div>
@@ -1102,7 +1100,7 @@
               </div>
               <h3 class="text-lg font-bold text-cream mb-2">Networking &amp; Traffic Warfare</h3>
               <p class="text-xs text-cream-muted leading-relaxed mb-3.5">
-                ARP spoofing, <code class="text-gold">iptables/UFW</code>, DNSSEC, TLS/HSTS MITM, Suricata JA3 inspection, plus the 3-stage Extreme Network Boss capstone.
+                ARP spoofing, <code class="text-gold">iptables/UFW</code>, DNSSEC, TLS/HSTS MITM, Suricata JA3 inspection, plus the 3-stage Network Boss Capstone.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] font-mono">
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C2_L1');" class="p-2 rounded-xl bg-obsidian-deep/80 hover:bg-obsidian-surface border border-emerald-500/40 text-cream flex items-center justify-between cursor-pointer transition-colors">
@@ -1122,7 +1120,7 @@
                   <span id="homeC2_L4Badge" class="text-gold shrink-0 ml-1">Finish 2.3</span>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C2_L5');" class="sm:col-span-2 p-2.5 rounded-xl bg-cyan-950/45 hover:bg-cyan-950/70 border border-aura-cyan/50 text-cream flex items-center justify-between cursor-pointer transition-colors">
-                  <span class="truncate font-bold text-aura-cyan">2.5 Extreme Network Boss · Packet Storm</span>
+                  <span class="truncate font-bold text-aura-cyan">2.5 Network Boss Capstone · Packet Storm</span>
                   <span id="homeC2_L5Badge" class="text-gold shrink-0 ml-2">Finish 2.1–2.4</span>
                 </button>
               </div>
@@ -1142,7 +1140,7 @@
               </div>
               <h3 class="text-lg font-bold text-cream mb-2">Cryptography &amp; Identity</h3>
               <p class="text-xs text-cream-muted leading-relaxed mb-4">
-                Argon2id, AES-256-GCM, JWT/JWKS rotation, and OAuth 2.0 PKCE—culminating in the <strong class="text-gold">3.5 Extreme Identity Boss</strong>.
+                Argon2id, AES-256-GCM, JWT/JWKS rotation, and OAuth 2.0 PKCE—culminating in the <strong class="text-gold">3.5 Identity Boss Capstone</strong>.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-mono text-[11px]">
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C3_L1');" class="p-2 rounded-xl bg-obsidian-deep/85 hover:bg-purple-950/40 border border-emerald-500/40 text-cream flex items-center justify-between cursor-pointer transition-colors">
@@ -1162,7 +1160,7 @@
                   <span id="homeC3_L4Badge" class="text-gold shrink-0 ml-2">🔒 Finish 3.3</span>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C3_L5');" class="sm:col-span-2 p-2.5 rounded-xl bg-amber-950/40 hover:bg-amber-950/65 border border-gold/55 text-cream flex items-center justify-between cursor-pointer transition-colors">
-                  <span class="truncate font-bold">3.5 Extreme Identity Boss</span>
+                  <span class="truncate font-bold">3.5 Identity Boss Capstone</span>
                   <span id="homeC3_L5Badge" class="text-gold font-bold shrink-0 ml-2">🔒 0/4 Done</span>
                 </button>
               </div>
@@ -1182,7 +1180,7 @@
               </div>
               <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">Web Application Security</h3>
               <p class="text-xs text-cream-muted leading-relaxed mb-4">
-                SQLi, XSS/CSP, CSRF, IDOR, SSRF, Deserialization &amp; Upload RCE—capped by <strong class="text-gold">4.5 Extreme Web Boss</strong> with live Node/Python + WAF patching.
+                SQLi, XSS/CSP, CSRF, IDOR, SSRF, Deserialization &amp; Upload RCE—capped by <strong class="text-gold">4.5 Web Boss Capstone</strong> with live Node/Python + WAF patching.
               </p>
               <div class="grid grid-cols-1 gap-1.5 text-[11px] font-mono">
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C4_L1');" class="p-2 rounded-xl bg-obsidian-deep/85 hover:bg-fuchsia-950/40 border border-emerald-500/40 text-cream flex items-center justify-between cursor-pointer transition-colors">
@@ -1202,7 +1200,7 @@
                   <span id="homeC4_L4Badge" class="text-gold shrink-0 ml-2">🔒 Finish 4.3</span>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C4_L5');" class="p-2 rounded-xl bg-obsidian-deep/90 hover:bg-fuchsia-950/50 border border-gold/50 text-gold flex items-center justify-between cursor-pointer transition-colors">
-                  <span class="truncate font-bold">4.5 Extreme Web Boss</span>
+                  <span class="truncate font-bold">4.5 Web Boss Capstone</span>
                   <span id="homeC4_L5Badge" class="text-gold font-bold shrink-0 ml-2">🔒 0/4 Done</span>
                 </button>
               </div>
@@ -1222,7 +1220,7 @@
               </div>
               <h3 class="text-lg font-bold text-cream group-hover:text-gold transition-colors mb-2">OS &amp; Privilege Escalation</h3>
               <p class="text-xs text-cream-muted leading-relaxed mb-4">
-                SUID/sudo/caps, cron/systemd sandboxes, <code class="text-gold">AppArmor</code>/<code class="text-gold">auditd</code>/SSH, kernel sysctl &amp; containers—capped by <strong class="text-gold">5.5 Extreme OS Boss</strong>.
+                SUID/sudo/caps, cron/systemd sandboxes, <code class="text-gold">AppArmor</code>/<code class="text-gold">auditd</code>/SSH, kernel sysctl &amp; containers—capped by <strong class="text-gold">5.5 OS Boss Capstone</strong>.
               </p>
               <div class="grid grid-cols-1 gap-1.5 text-[11px] font-mono">
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C5_L1');" class="p-2 rounded-xl bg-obsidian-deep/85 hover:bg-amber-950/40 border border-emerald-500/40 text-cream flex items-center justify-between cursor-pointer transition-colors">
@@ -1242,7 +1240,7 @@
                   <span id="homeC5_L4Badge" class="text-gold shrink-0 ml-2">🔒 Finish 5.3</span>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C5_L5');" class="p-2 rounded-xl bg-obsidian-deep/90 hover:bg-amber-950/50 border border-gold/50 text-gold flex items-center justify-between cursor-pointer transition-colors">
-                  <span class="truncate font-bold">5.5 Extreme OS Boss</span>
+                  <span class="truncate font-bold">5.5 OS Boss Capstone</span>
                   <span id="homeC5_L5Badge" class="text-gold font-bold shrink-0 ml-2">🔒 0/4 Done</span>
                 </button>
               </div>
@@ -1262,7 +1260,7 @@
               </div>
               <h3 class="text-lg font-bold text-cream mb-2">Detection Engineering &amp; IR</h3>
               <p class="text-xs text-cream-muted leading-relaxed mb-3">
-                Harden rsyslog/Sysmon SIEM pipelines, author <strong class="text-cream">Sigma</strong> &amp; <strong class="text-cream">YARA</strong> rules, automate <strong class="text-cream">IR/SOAR</strong> containment, and survive the <strong class="text-emerald-300">6.5 Extreme SOC Boss</strong>.
+                Harden rsyslog/Sysmon SIEM pipelines, author <strong class="text-cream">Sigma</strong> &amp; <strong class="text-cream">YARA</strong> rules, automate <strong class="text-cream">IR/SOAR</strong> containment, and survive the <strong class="text-emerald-300">6.5 SOC Boss Capstone</strong>.
               </p>
               <div class="grid grid-cols-1 gap-1.5 text-[11px] font-mono">
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C6_L1');" class="p-2 rounded-xl bg-obsidian-deep/85 hover:bg-emerald-950/40 border border-emerald-500/40 text-cream flex items-center justify-between cursor-pointer transition-colors">
@@ -1282,7 +1280,7 @@
                   <span id="homeC6_L4Badge" class="text-gold shrink-0 ml-2">🔒 Finish 6.3</span>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C6_L5');" class="p-2 rounded-xl bg-obsidian-deep/90 hover:bg-emerald-950/50 border border-emerald-400/55 text-emerald-300 flex items-center justify-between cursor-pointer transition-colors">
-                  <span class="truncate font-bold">6.5 Extreme SOC Boss</span>
+                  <span class="truncate font-bold">6.5 SOC Boss Capstone</span>
                   <span id="homeC6_L5Badge" class="text-gold font-bold shrink-0 ml-2">🔒 0/4 Done</span>
                 </button>
               </div>
@@ -1322,7 +1320,7 @@
                   <span id="homeC7_L4Badge" class="text-gold shrink-0 ml-2">🔒 Finish 7.3</span>
                 </button>
                 <button type="button" onclick="event.stopPropagation(); openChapter1Lesson('C7_L5');" class="p-2 rounded-xl bg-obsidian-deep/90 hover:bg-sky-950/50 border border-sky-400/55 text-sky-300 flex items-center justify-between cursor-pointer transition-colors lg:col-span-2">
-                  <span class="truncate font-bold">7.5 Extreme Enterprise Boss (Hybrid Crown)</span>
+                  <span class="truncate font-bold">7.5 Enterprise Boss Capstone (Hybrid Crown)</span>
                   <span id="homeC7_L5Badge" class="text-gold font-bold shrink-0 ml-2">🔒 0/4 Done</span>
                 </button>
               </div>
@@ -1362,7 +1360,7 @@
                   <span class="text-gold/80 shrink-0 ml-2">Soon</span>
                 </div>
                 <div class="p-2 rounded-xl bg-obsidian-deep/75 border border-rose-400/30 text-rose-300/90 flex items-center justify-between">
-                  <span class="truncate font-bold">8.5 Extreme Supply-Chain Boss</span>
+                  <span class="truncate font-bold">8.5 Supply-Chain Boss Capstone</span>
                   <span class="text-gold/80 font-bold shrink-0 ml-2">Soon</span>
                 </div>
               </div>
@@ -1402,7 +1400,7 @@
                   <span class="text-gold/80 shrink-0 ml-2">Soon</span>
                 </div>
                 <div class="p-2 rounded-xl bg-obsidian-deep/75 border border-violet-400/30 text-violet-300/90 flex items-center justify-between">
-                  <span class="truncate font-bold">9.5 Extreme Malware RE Boss</span>
+                  <span class="truncate font-bold">9.5 Malware RE Boss Capstone</span>
                   <span class="text-gold/80 font-bold shrink-0 ml-2">Soon</span>
                 </div>
               </div>
@@ -1442,7 +1440,7 @@
                   <span class="text-gold/80 shrink-0 ml-2">Soon</span>
                 </div>
                 <div class="p-2 rounded-xl bg-obsidian-deep/75 border border-teal-400/30 text-teal-300/90 flex items-center justify-between">
-                  <span class="truncate font-bold">10.5 Extreme Grandmaster Boss</span>
+                  <span class="truncate font-bold">10.5 Grandmaster Boss Capstone</span>
                   <span class="text-gold/80 font-bold shrink-0 ml-2">Soon</span>
                 </div>
               </div>
@@ -1469,12 +1467,12 @@
           </div>
           <div class="p-6 rounded-2xl bg-obsidian-surface border border-purple-500/35">
             <div class="flex items-center justify-between text-xs font-mono text-purple-300 mb-2">
-              <span>GUIDED + NO-GUIDE ENGINE · 35 LIVE LABS</span>
+              <span>GUIDED + INDEPENDENT ENGINE · 35 LIVE LABS</span>
               <span>2-Pass Automated Verification</span>
             </div>
             <h4 class="text-base font-bold text-cream mb-2">From Guided Walkthroughs to Timed Boss Capstones</h4>
             <p class="text-xs text-cream-muted leading-relaxed">
-              Every chapter pairs interactive Guided Mode for learners building foundations with No-Guide Challenge Mode and 3-stage Extreme Boss Capstones that verify both exploit containment and legitimate service availability.
+              Every chapter pairs interactive Guided Mode for learners building foundations with Independent Challenge Mode and 3-stage Boss Capstones that verify both exploit containment and legitimate service availability.
             </p>
           </div>
         </div>
@@ -1507,10 +1505,10 @@
               <span class="text-aura-cyan">Free vs. CyberAura Pro</span>
             </div>
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-cream mb-3" style="text-wrap: balance;">
-              Start Free on Foundations. Go Pro for Hard &amp; Extreme Bosses.
+              Start Free on Foundations. Go Pro for Hard &amp; Boss Capstones.
             </h2>
             <p class="text-cream-muted text-base leading-relaxed">
-              Every learner can train on all <strong class="text-emerald-400">14 Easy &amp; Medium labs</strong> free. Upgrade to <strong class="text-gold">CyberAura Pro</strong> to unlock all <strong class="text-cream">21 Hard &amp; Extreme Boss Capstones</strong>, timed SLA crests, and an ad-free workspace synced across devices.
+              Every learner can train on all <strong class="text-emerald-400">14 Easy &amp; Medium labs</strong> free. Upgrade to <strong class="text-gold">CyberAura Pro</strong> to unlock all <strong class="text-cream">21 Hard &amp; Boss Capstone challenges</strong>, timed SLA crests, and an ad-free workspace synced across devices.
             </p>
           </div>
 
@@ -1538,11 +1536,11 @@
         <!-- 2-Column Tier Comparison -->
         <div data-reveal-group="cards" data-reveal-step="80" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-8">
 
-          <!-- Tier 1: Free Explorer -->
+          <!-- Tier 1: Starter Account -->
           <div class="fx-card p-7 sm:p-9 rounded-3xl bg-obsidian-card border border-obsidian-border flex flex-col justify-between shadow-xl">
             <div>
               <div class="flex items-center justify-between text-xs font-mono mb-4">
-                <span class="text-aura-cyan font-bold uppercase tracking-wider">FREE EXPLORER</span>
+                <span class="text-aura-cyan font-bold uppercase tracking-wider">STARTER ACCOUNT</span>
                 <span class="text-emerald-400 font-semibold">Easy &amp; Medium Access</span>
               </div>
               <div class="flex items-baseline gap-2 mb-3">
@@ -1564,15 +1562,15 @@
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-emerald-400 font-bold mt-0.5">✓</span>
-                  <span>Passwordless <strong class="text-cream">Google or Apple Sign-In</strong> for cloud lab progress sync</span>
+                  <span>One-click <strong class="text-cream">Google or Apple Sign-In</strong> to keep your lab progress synced across devices</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+                  <span>Instant browser sandboxes with zero VM downloads or setup</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-cream-muted font-bold mt-0.5">·</span>
-                  <span>Supported by subtle non-intrusive ads on Home &amp; Arena Hub</span>
-                </li>
-                <li class="flex items-start gap-2.5 opacity-60">
-                  <span class="text-rose-400 font-bold mt-0.5">✕</span>
-                  <span>21 Hard Labs &amp; 7 Extreme Boss Capstones (Pro Exclusive)</span>
+                  <span>Ad-supported free access on Home &amp; Arena Hub</span>
                 </li>
               </ul>
             </div>
@@ -1599,21 +1597,21 @@
                 <span id="pricingProPeriodLabel" class="text-xs font-mono text-gold uppercase font-bold">/ Year ($8.25/mo equiv.)</span>
               </div>
               <p id="pricingProSubNote" class="text-xs font-mono text-cream-muted mb-5">
-                Billed annually · Or $12/month · Subsidized PKR rate available above
+                Billed annually · Or $12/month · Local PKR Community Rate available above
               </p>
 
               <ul class="space-y-3 text-sm text-cream mb-8">
                 <li class="flex items-start gap-2.5">
                   <span class="text-gold font-bold mt-0.5">★</span>
-                  <span><strong class="text-gold">All 21 Hard &amp; Extreme Boss Labs Unlocked Immediately</strong> — zero sequential wait across Chapters 1–7</span>
+                  <span><strong class="text-gold">All 21 Hard &amp; Boss Capstone Labs Unlocked Immediately</strong> — zero sequential wait across Chapters 1–7</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-gold font-bold mt-0.5">★</span>
-                  <span><strong class="text-cream">All 7 Timed Extreme Boss Capstones</strong> (Network, Identity, AppSec, OS Root, SOC, Enterprise Cloud) with permanent Boss Crests &amp; live SLA telemetry</span>
+                  <span><strong class="text-cream">All 7 Timed Boss Capstones</strong> (Network, Identity, AppSec, OS Root, SOC, Enterprise Cloud) with permanent Boss Crests &amp; live SLA telemetry</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-gold font-bold mt-0.5">★</span>
-                  <span><strong class="text-cream">100% Ad-Free Experience</strong> across the entire CyberAura platform</span>
+                  <span><strong class="text-cream">100% Ad-Free Workspace</strong> across the entire CyberAura platform</span>
                 </li>
                 <li class="flex items-start gap-2.5">
                   <span class="text-gold font-bold mt-0.5">★</span>
@@ -1676,7 +1674,7 @@
                 Our mission is to equip aspiring analysts, SOC operators, and security engineers with deep architectural clarity across networking, Linux internals, cryptography, SIEM operations, digital forensics, and cloud defense.
               </p>
               <p class="text-sm sm:text-base text-cream-muted leading-relaxed">
-                By keeping foundational Easy &amp; Medium labs free while offering affordable CyberAura Pro memberships globally and in subsidized local tiers, we make hands-on security mastery accessible to defenders everywhere.
+                By keeping foundational Easy &amp; Medium labs free while offering affordable CyberAura Pro memberships globally alongside regional community rates, we make hands-on security mastery accessible to defenders everywhere.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono text-gold">
@@ -1699,7 +1697,7 @@
                 Our vision is to maintain a unified, end-to-end learning ecosystem where students master underlying packet structures, cryptographic boundaries, and detection logic—and immediately apply them inside interactive Attack-and-Defend sandboxes.
               </p>
               <p class="text-sm sm:text-base text-cream-muted leading-relaxed">
-                Every learner can start free in our Practice Arena and grow with CyberAura Pro through Hard labs, Extreme Boss Capstones, and upcoming Chapters 8–10.
+                Every learner can start free in our Practice Arena and grow with CyberAura Pro through Hard labs, Boss Capstones, and upcoming Chapters 8–10.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-obsidian-border flex items-center justify-between text-xs font-mono text-aura-sky">
@@ -1723,7 +1721,7 @@
             <span class="text-xs font-mono text-aura-sky font-bold block mb-2">PILLAR 02 · VERIFIED PROGRESSION</span>
             <h4 class="text-base font-bold text-cream mb-2">From Foundations to Timed Boss Sieges</h4>
             <p class="text-xs text-cream-muted leading-relaxed">
-              Train on 14 Free Easy &amp; Medium labs, then test production readiness on 21 CyberAura Pro Hard labs and 3-stage Extreme Boss Capstones.
+              Train on 14 Free Easy &amp; Medium labs, then test production readiness on 21 CyberAura Pro Hard labs and 3-stage Boss Capstones.
             </p>
           </div>
           <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border">
@@ -2151,7 +2149,7 @@
                 <div class="flex flex-wrap items-baseline gap-3 mb-1">
                   <span id="priceDisplay" class="text-4xl sm:text-5xl font-black font-mono text-gold tabular-nums">$15</span>
                   <span id="discountBadge" class="hidden text-xs font-mono text-emerald-400">
-                    · Subsidized Pakistan Community Rate
+                    · Pakistan Community Rate
                   </span>
                 </div>
                 
@@ -2810,7 +2808,7 @@
                 Break It. Fix It. <span class="bg-gradient-to-r from-rose-400 via-purple-400 to-aura-cyan bg-clip-text text-transparent">Verify It.</span>
               </h1>
               <p class="mt-3 text-sm sm:text-base text-cream-muted leading-relaxed max-w-2xl">
-                Every lab enforces the <strong class="text-cream">Purple Loop</strong>: capturing the flag is only 50% completion. Switch into Defender Mode, patch the real config or source code, and survive our automated Red Team Replay Bot without breaking legitimate users.
+                Every lab builds real <strong class="text-cream">Purple Team</strong> fluency: capturing the flag is your opening move—switch into Defender Mode, patch the real config or source code, and prove your fix holds under our automated Red Team Replay Bot without disrupting legitimate users.
               </p>
 
               <!-- Smart Next Recommended Lab Launcher (Driven by Live purpleState Progress) -->
@@ -2881,7 +2879,7 @@
               <div class="flex items-center justify-between gap-2 border-b border-obsidian-border pb-3">
                 <div>
                   <div class="text-[11px] font-mono uppercase tracking-wider text-purple-300 font-bold">Purple Team Readiness Portfolio</div>
-                  <div class="text-sm font-bold text-cream mt-0.5">Saved Locally in Browser</div>
+                  <div id="arenaPortfolioSyncLabel" class="text-sm font-bold text-cream mt-0.5">Synced to Your CyberAura Account</div>
                 </div>
                 <span id="arenaReadinessBadge" class="text-xs font-mono font-bold text-gold tabular-nums">0% Ready</span>
               </div>
@@ -2960,7 +2958,7 @@
                     <span class="text-emerald-400 font-bold">Active · Tier 1</span>
                   </div>
                   <h3 class="text-sm font-bold text-cream group-hover:text-gold transition-colors">Networking &amp; Traffic Warfare</h3>
-                  <p class="text-[11px] text-cream-muted mt-1 leading-relaxed">ARP, UFW/iptables, DNSSEC, TLS/JA3 &amp; Extreme Network Boss.</p>
+                  <p class="text-[11px] text-cream-muted mt-1 leading-relaxed">ARP, UFW/iptables, DNSSEC, TLS/JA3 &amp; Network Boss Capstone.</p>
                 </div>
                 <div class="mt-3 pt-2.5 border-t border-obsidian-border flex items-center justify-between text-[11px] font-mono">
                   <span class="text-emerald-400 font-bold">5 Lessons Live (incl. Boss)</span>
@@ -2981,7 +2979,7 @@
                     <span class="text-emerald-400 font-bold">Active · Tier 1</span>
                   </div>
                   <h3 class="text-sm font-bold text-cream group-hover:text-gold transition-colors">Cryptography &amp; Identity</h3>
-                  <p class="text-[11px] text-cream-muted mt-1 leading-relaxed">Argon2id, AES-GCM, JWT/JWKS, OAuth PKCE + 3.5 Extreme Identity Boss.</p>
+                  <p class="text-[11px] text-cream-muted mt-1 leading-relaxed">Argon2id, AES-GCM, JWT/JWKS, OAuth PKCE + 3.5 Identity Boss Capstone.</p>
                 </div>
                 <div class="mt-3 pt-2.5 border-t border-obsidian-border flex items-center justify-between text-[11px] font-mono">
                   <span class="text-emerald-400 font-bold">5 Lessons + Boss Live</span>
@@ -2989,7 +2987,7 @@
                 </div>
               </button>
 
-              <!-- Chapter 4 (LIVE · 5 Web AppSec Labs + Extreme Web Boss) -->
+              <!-- Chapter 4 (LIVE · 5 Web AppSec Labs + Web Boss Capstone) -->
               <button
                 type="button"
                 id="chapterTab4"
@@ -3002,7 +3000,7 @@
                     <span class="text-emerald-400 font-bold">Active · Tier 2</span>
                   </div>
                   <h3 class="text-sm font-bold text-cream group-hover:text-gold transition-colors">Web Application Security</h3>
-                  <p class="text-[11px] text-cream-muted mt-1 leading-relaxed">SQLi, XSS/CSRF, IDOR, SSRF/RCE + 4.5 Extreme Web Boss.</p>
+                  <p class="text-[11px] text-cream-muted mt-1 leading-relaxed">SQLi, XSS/CSRF, IDOR, SSRF/RCE + 4.5 Web Boss Capstone.</p>
                 </div>
                 <div class="mt-3 pt-2.5 border-t border-obsidian-border flex items-center justify-between text-[11px] font-mono">
                   <span class="text-emerald-400 font-bold">5 Lessons + Boss Live</span>
@@ -3171,20 +3169,20 @@
                 <span class="text-obsidian-border">·</span>
                 <span class="text-rose-400 font-bold">Hard (Pro)</span>
                 <span class="text-obsidian-border">·</span>
-                <span class="text-purple-300 font-bold">Extreme Boss (Pro)</span>
+                <span class="text-purple-300 font-bold">Boss Capstone (Pro)</span>
               </div>
             </div>
 
-            <!-- Authentic CyberAura Free vs. Pro Account & Access Control Bar -->
+            <!-- Authentic CyberAura Starter vs. Pro Account & Access Control Bar -->
             <div class="mb-6 p-4 rounded-2xl bg-obsidian-card border border-obsidian-border flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-                  <span id="arenaAccessModeLabel" class="text-aura-cyan font-bold uppercase tracking-wider">Free Tier (Easy &amp; Medium)</span>
+                  <span id="arenaAccessModeLabel" class="text-aura-cyan font-bold uppercase tracking-wider">Starter Account (14 Free Labs)</span>
                   <span class="text-obsidian-border">·</span>
                   <span id="arenaAccessProgressSummary" class="text-cream-muted tabular-nums">1 of 5 Chapter 1 Lessons Unlocked</span>
                 </div>
                 <p id="arenaAccessModeDesc" class="text-xs text-cream-muted leading-relaxed">
-                  Train free on Easy &amp; Medium labs across Chapters 1–7. Upgrade to <strong class="text-gold">CyberAura Pro</strong> (and sign in with Google or Apple) to unlock all 21 Hard &amp; Extreme Boss labs immediately with zero ads.
+                  Train free on Easy &amp; Medium labs across Chapters 1–7. Upgrade to <strong class="text-gold">CyberAura Pro</strong> (and sign in with Google or Apple) to unlock all 21 Hard &amp; Boss Capstone labs immediately in an ad-free workspace.
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -3210,7 +3208,7 @@
             <!-- Inline Unlock Prompt Banner when a Free Learner Clicks a Sequential Free Lesson -->
             <div id="arenaLockedLessonBanner" class="hidden mb-6 p-4 rounded-2xl bg-burgundy/25 border border-gold/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="space-y-1">
-                <div class="text-xs font-mono font-bold text-gold uppercase tracking-wider">Lesson Locked</div>
+                <div class="text-xs font-mono font-bold text-gold uppercase tracking-wider">Next Milestone Ahead</div>
                 <p id="arenaLockedLessonMsg" class="text-xs sm:text-sm text-cream leading-relaxed"></p>
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -3288,11 +3286,11 @@
                 onclick="setLabGuidedMode(false)"
                 class="px-2.5 py-1 rounded-md text-cream-muted hover:text-cream transition-colors cursor-pointer whitespace-nowrap"
               >
-                No Guide
+                Independent
               </button>
             </div>
             <span id="ciaLabHardcoreBadge" class="hidden text-xs font-mono font-bold text-purple-300 uppercase tracking-wider whitespace-nowrap">
-              Extreme · Hardcore CLI Mode
+              Capstone · Independent CLI Mode
             </span>
 
             <span id="topBannerC" class="px-2.5 py-1 rounded-lg bg-obsidian-surface border border-obsidian-border text-cream-muted whitespace-nowrap">C: Vulnerable</span>
@@ -3313,7 +3311,7 @@
       </div>
 
       <!-- ===================================================================
-           EARLY CHOICE GATE (LESSONS 1–4) OR HARDCORE INCIDENT BRIEFING (L5)
+           EARLY CHOICE GATE (LESSONS 1–4) OR CAPSTONE INCIDENT BRIEFING (L5)
            =================================================================== -->
       <section id="ciaLabModeGate" class="py-12 sm:py-16 bg-obsidian border-b border-obsidian-border">
         <div id="standardModeGateContent" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -3323,7 +3321,7 @@
               Do you want the Step-by-Step Guide for this lab?
             </h2>
             <p id="labGateDesc" class="text-sm sm:text-base text-cream-muted leading-relaxed">
-              Pick how you want to practice Confidentiality, Integrity, and Availability. You can switch between <strong class="text-cream">Guided Mode</strong> and <strong class="text-cream">No Guide</strong> anytime in the toolbar above.
+              Pick how you want to practice Confidentiality, Integrity, and Availability. You can switch between <strong class="text-cream">Guided Mode</strong> and <strong class="text-cream">Independent Mode</strong> anytime in the toolbar above.
             </p>
           </div>
 
@@ -3361,18 +3359,18 @@
               </button>
             </div>
 
-            <!-- OPTION 2: NO GUIDE (SELF-GUIDED CHALLENGE) -->
+            <!-- OPTION 2: INDEPENDENT MODE (SELF-GUIDED CHALLENGE) -->
             <div class="p-6 sm:p-7 rounded-2xl bg-obsidian-card border border-obsidian-border hover:border-aura-cyan/60 transition-colors shadow-2xl flex flex-col justify-between space-y-6">
               <div class="space-y-4">
                 <div class="text-xs font-mono text-aura-cyan font-bold uppercase tracking-wider">For Self-Guided Learners</div>
-                <h3 class="text-xl sm:text-2xl font-extrabold text-cream">No Guide — Give Me the Objective</h3>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-cream">Independent Mode — Give Me the Objective</h3>
                 <p class="text-sm text-cream-muted leading-relaxed">
                   Skip the click-by-click walkthrough and solve the attack, patch, and replay verification on your own.
                 </p>
                 <ul class="space-y-2.5 text-xs sm:text-sm text-cream/90">
                   <li class="flex items-start gap-2.5">
                     <span class="text-aura-cyan font-bold shrink-0">1.</span>
-                    <span>Gives you a <strong class="text-cream">basic explanation of the lab</strong> and the <strong class="text-cream">exact results required to pass</strong>.</span>
+                    <span>Gives you a <strong class="text-cream">clear mission brief</strong> and the <strong class="text-cream">exact verification goals to complete the lab</strong>.</span>
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="text-aura-cyan font-bold shrink-0">2.</span>
@@ -3390,17 +3388,17 @@
                 onclick="chooseLabMode(false)"
                 class="w-full py-3.5 px-5 rounded-xl bg-obsidian-surface hover:bg-cyan-950/60 border border-aura-cyan/60 text-aura-cyan font-bold text-sm tracking-wide transition-all cursor-pointer"
               >
-                No Guide — Start Self-Guided Lab →
+                Start Independent Challenge →
               </button>
             </div>
           </div>
         </div>
 
-        <!-- HARDCORE INCIDENT BRIEFING GATE (LESSON 5 & LESSON 2.5 EXTREME BOSSES) -->
+        <!-- CAPSTONE INCIDENT BRIEFING GATE (BOSS CAPSTONES) -->
         <div id="bossHardcoreGateContent" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
           <div class="text-center max-w-2xl mx-auto space-y-2.5">
             <div id="bossGateKicker" class="text-xs font-mono text-purple-300 font-bold uppercase tracking-wider">
-              Chapter 1 · Lesson 5 · Extreme Capstone · Hardcore No-Guide Mode
+              Chapter 1 · Lesson 5 · Boss Capstone · Independent CLI Mode
             </div>
             <h2 id="bossGateTitle" class="text-2xl sm:text-4xl font-extrabold text-cream tracking-tight" style="text-wrap: balance;">
               Multi-Vector Enterprise Breach &amp; Containment Boss Replay
@@ -3445,7 +3443,7 @@
                 <div class="space-y-1 text-xs">
                   <div class="font-mono font-bold text-aura-cyan uppercase tracking-wider">Rules of Engagement &amp; Certification Reward</div>
                   <p id="bossGateRulesText" class="text-cream-muted leading-relaxed">
-                    Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), write multi-vector config patches in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-gold">Chapter 1 Extreme Boss Certified</strong> badge.
+                    Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), write multi-vector config patches in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-gold">Chapter 1 Capstone Boss Certified</strong> badge.
                   </p>
                 </div>
                 <button
@@ -3524,12 +3522,12 @@
           <!-- BOSS VICTORY BANNER & PERSISTENT CERTIFICATION CREST (SHOWN WHEN ALL 3 STAGES VERIFIED) -->
           <div id="bossVictoryBanner" class="hidden mb-4"></div>
 
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
 
             <!-- ===============================================================
                  LEFT PANE: THE GUIDE (80% Text, 20% Micro-Media — 5 Cols)
                  =============================================================== -->
-            <aside class="xl:col-span-5 rounded-2xl bg-obsidian-card border border-obsidian-border overflow-hidden flex flex-col xl:max-h-[calc(100vh-8.5rem)] shadow-2xl">
+            <aside class="xl:col-span-5 rounded-2xl bg-obsidian-card border border-obsidian-border overflow-hidden flex flex-col h-full shadow-2xl">
 
               <!-- Experiment Switcher Header -->
               <div class="p-3 bg-obsidian-surface border-b border-obsidian-border">
@@ -3567,8 +3565,8 @@
                 </div>
               </div>
 
-              <!-- Scrollable Guide Prose + Micro-Media + Checklist -->
-              <div class="p-5 overflow-y-auto space-y-5 text-sm leading-relaxed flex-1">
+              <!-- Guide Prose + Micro-Media + Checklist -->
+              <div class="p-5 space-y-5 text-sm leading-relaxed flex-1 flex flex-col">
 
                 <!-- Optional 2-Minute Micro-Media Explainer Drawer -->
                 <div class="rounded-xl bg-obsidian-deep border border-obsidian-border overflow-hidden">
@@ -3601,7 +3599,7 @@
                 </div>
 
                 <!-- Live 6-Step Purple Loop Progress Checklist & Red/Blue Ratings -->
-                <div class="pt-4 border-t border-obsidian-border space-y-3">
+                <div class="mt-auto pt-4 border-t border-obsidian-border space-y-3">
                   <div class="flex items-center justify-between text-xs font-mono">
                     <span class="text-purple-300 font-bold uppercase tracking-wider">Purple Loop Checklist</span>
                     <span id="guideRatingsSummary" class="text-cream-muted tabular-nums">Red 0 · Blue 0</span>
@@ -3646,7 +3644,7 @@
               </div>
 
               <!-- Sandbox Main Interactive Workbench Card -->
-              <div class="rounded-2xl bg-obsidian-card border border-obsidian-border shadow-2xl overflow-hidden flex flex-col">
+              <div class="flex-1 rounded-2xl bg-obsidian-card border border-obsidian-border shadow-2xl overflow-hidden flex flex-col">
 
                 <!-- Sandbox Tool Tabs Bar -->
                 <div class="px-3 sm:px-4 pt-3 bg-obsidian-surface border-b border-obsidian-border flex flex-wrap items-center justify-between gap-2">
@@ -3885,6 +3883,128 @@
 
   </div>
 
+  <!-- =========================================================================
+       VIEW 4: PRIVACY POLICY (cyberaura.academy/privacy)
+       ========================================================================= -->
+  <section id="privacyView" class="hidden relative z-10 min-h-screen bg-obsidian-deep py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-obsidian-border">
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-mono text-aura-cyan hover:text-white transition-colors cursor-pointer">
+          <span>← Back to CyberAura Academy</span>
+        </button>
+        <div class="flex items-center gap-3 text-xs font-mono">
+          <span class="text-gold font-bold">Privacy Policy</span>
+          <span class="text-obsidian-border">·</span>
+          <a href="/terms" onclick="navigateTo('terms'); return false;" class="text-cream-muted hover:text-gold transition-colors">Terms of Service</a>
+        </div>
+      </div>
+
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-gold font-bold">Transparency &amp; Data Privacy</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-cream mt-2">Privacy Policy</h1>
+        <p class="text-xs font-mono text-cream-muted mt-2">Effective Date: December 2026 · Official Domain: cyberaura.academy</p>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-obsidian-card border border-emerald-500/40 space-y-2">
+        <div class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">Plain-English Security Summary</div>
+        <p class="text-sm text-cream-muted leading-relaxed">
+          CyberAura Academy is built by security engineers, for security learners. We store only the minimum account details needed to sign you in and sync your lab portfolio. <strong class="text-cream">We never sell your data, we never store passwords, and you can request full account deletion anytime.</strong>
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2.5">
+          <h2 class="text-lg font-bold text-cream">1. Information We Collect</h2>
+          <p class="text-sm text-cream-muted leading-relaxed">When you sign in with Google or Apple, we store only:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-cream-muted">
+            <li><strong class="text-cream">Basic account identity:</strong> Email address, display name, optional profile photo URL, and sign-in provider (Google or Apple).</li>
+            <li><strong class="text-cream">Personal learning portfolio:</strong> Completed labs, verified defense patches, Red/Blue readiness scores, and earned Capstone Boss badges.</li>
+            <li><strong class="text-cream">Membership status:</strong> Starter Account or CyberAura Pro status, including redeemed Pro activation codes.</li>
+          </ul>
+          <p class="text-sm text-cream-muted leading-relaxed pt-1">All browser sandbox simulations run locally inside your browser. We do not scan your device or inspect local files.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2.5">
+          <h2 class="text-lg font-bold text-cream">2. Advertising &amp; Browser Storage</h2>
+          <p class="text-sm text-cream-muted leading-relaxed">
+            Starter accounts may display Google AdSense placements on the Home and Arena Hub pages to keep 14 interactive labs free worldwide. <strong class="text-cream">CyberAura Pro accounts receive a 100% ad-free workspace.</strong> Local browser storage is used solely for saving active sandbox state and UI preferences.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2.5">
+          <h2 class="text-lg font-bold text-cream">3. Third-Party Services</h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-cream-muted">
+            <li><strong class="text-cream">Google Firebase (Authentication &amp; Firestore):</strong> Handles OAuth sign-in and encrypted cloud storage for your portfolio and membership state.</li>
+            <li><strong class="text-cream">Official Checkout Portal:</strong> Pro enrollments and local PKR payments (EasyPaisa, JazzCash, Bank Transfer) are handled through our verified checkout portal. We never store payment card details on cyberaura.academy.</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2.5">
+          <h2 class="text-lg font-bold text-cream">4. Your Rights &amp; Data Deletion</h2>
+          <p class="text-sm text-cream-muted leading-relaxed">
+            You may request an export or permanent deletion of your CyberAura Academy account and cloud portfolio anytime via <button type="button" onclick="openModal('contactModal')" class="text-aura-cyan underline cursor-pointer">Academy Support</button> or <a href="mailto:support@cyberaura.academy" class="text-aura-cyan hover:underline">support@cyberaura.academy</a>. Requests are completed within 7 business days.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 5: TERMS OF SERVICE (cyberaura.academy/terms)
+       ========================================================================= -->
+  <section id="termsView" class="hidden relative z-10 min-h-screen bg-obsidian-deep py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-obsidian-border">
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-xs font-mono text-aura-cyan hover:text-white transition-colors cursor-pointer">
+          <span>← Back to CyberAura Academy</span>
+        </button>
+        <div class="flex items-center gap-3 text-xs font-mono">
+          <a href="/privacy" onclick="navigateTo('privacy'); return false;" class="text-cream-muted hover:text-gold transition-colors">Privacy Policy</a>
+          <span class="text-obsidian-border">·</span>
+          <span class="text-gold font-bold">Terms of Service</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-gold font-bold">Learner Agreement</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-cream mt-2">Terms of Service</h1>
+        <p class="text-xs font-mono text-cream-muted mt-2">Effective Date: December 2026 · Official Domain: cyberaura.academy</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2.5">
+          <h2 class="text-lg font-bold text-cream">1. Educational &amp; Ethical Use</h2>
+          <p class="text-sm text-cream-muted leading-relaxed">
+            CyberAura Academy labs, simulated exploits, and defensive remediation blueprints are built strictly for <strong class="text-cream">educational, defensive, and authorized security engineering training</strong>. Techniques practiced inside our browser sandboxes must never be run against external systems or networks without explicit written authorization.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2.5">
+          <h2 class="text-lg font-bold text-cream">2. Accounts &amp; Memberships</h2>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-cream-muted">
+            <li><strong class="text-cream">Starter Account (Free):</strong> Includes 14 interactive Easy &amp; Medium labs across Chapters 1–7 with cloud portfolio saving.</li>
+            <li><strong class="text-cream">CyberAura Pro:</strong> Unlocks all 21 Hard &amp; Boss Capstone labs, an ad-free workspace, and upcoming Chapters 8–10 as they launch.</li>
+            <li><strong class="text-cream">Individual License:</strong> Accounts and single-use Pro activation codes are licensed for personal learning and may not be resold or shared publicly.</li>
+          </ul>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2.5">
+          <h2 class="text-lg font-bold text-cream">3. Intellectual Property &amp; Badges</h2>
+          <p class="text-sm text-cream-muted leading-relaxed">
+            All interactive labs, Replay Verifier engines, visual flow diagrams, and 180-Asset Study Vault materials belong to CyberAura Academy and Touheed Ahmed. You are welcome to showcase your earned completion badges and Boss Crests on resumes, LinkedIn, and portfolios.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-obsidian-card border border-obsidian-border space-y-2.5">
+          <h2 class="text-lg font-bold text-cream">4. Support &amp; Inquiries</h2>
+          <p class="text-sm text-cream-muted leading-relaxed">
+            Need help with billing, activation codes, or academic access? Reach out via <button type="button" onclick="openModal('contactModal')" class="text-aura-cyan underline cursor-pointer">Academy Support</button> or email <a href="mailto:support@cyberaura.academy" class="text-aura-cyan hover:underline">support@cyberaura.academy</a>. See our <a href="/privacy" onclick="navigateTo('privacy'); return false;" class="text-gold hover:underline">Privacy Policy</a> for data protection details.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Interactive 180-Asset Vault & Module Inspector Modal (Real Assets & Live Search) -->
   <div id="previewModal" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="bg-obsidian-card border border-gold/50 rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden modal-enter">
@@ -4104,15 +4224,18 @@
     <div class="w-full max-w-md rounded-3xl bg-obsidian-card border border-gold/50 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-obsidian-deep border-b border-obsidian-border flex items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-mono text-aura-cyan uppercase tracking-widest block font-bold">Passwordless Authentication</span>
+          <span class="text-[11px] font-mono text-aura-cyan uppercase tracking-widest block font-bold">One-Click Sign-In</span>
           <h3 id="authModalTitle" class="text-lg font-extrabold text-cream">Sign In to CyberAura</h3>
         </div>
         <button type="button" onclick="closeModal('authModal')" class="p-2 rounded-xl bg-obsidian-surface hover:bg-obsidian border border-obsidian-border text-cream-muted hover:text-cream cursor-pointer" aria-label="Close Sign In Modal">✕</button>
       </div>
 
       <div class="p-6 space-y-4">
+        <!-- Contextual Lab Sign-In Notice (Shown when launching an Arena lab while signed out) -->
+        <div id="authModalLabContext" class="hidden p-3.5 rounded-xl bg-burgundy/35 border border-gold/55 text-xs text-cream leading-relaxed"></div>
+
         <p class="text-xs sm:text-sm text-cream-muted leading-relaxed">
-          We never store passwords. Sign in safely with your <strong class="text-cream">Google (Gmail)</strong> or <strong class="text-cream">Apple</strong> account to recognize your <strong class="text-gold">CyberAura Pro</strong> membership and sync your lab progress across devices.
+          Sign in in one click with your <strong class="text-cream">Google (Gmail)</strong> or <strong class="text-cream">Apple</strong> account—no extra password to create or remember. Your lab progress, verified fixes, and <strong class="text-gold">CyberAura Pro</strong> access stay synced across devices.
         </p>
 
         <!-- Google Sign-In -->
@@ -4147,8 +4270,16 @@
         <!-- Auth Status Message -->
         <div id="authModalStatus" class="hidden p-3.5 rounded-xl border text-xs leading-relaxed"></div>
 
-        <div class="pt-2 border-t border-obsidian-border text-[11px] font-mono text-cream-muted leading-relaxed">
-          Free accounts include 14 Easy &amp; Medium Purple Loop labs. Upgrade anytime to unlock all 21 Hard &amp; Extreme Boss labs and remove ads.
+        <div class="pt-3 border-t border-obsidian-border space-y-2 text-[11px] text-cream-muted leading-relaxed">
+          <p class="font-mono">
+            Starter accounts include all 14 Easy &amp; Medium Purple Loop labs free. We store only your email, display name, and lab portfolio—never passwords, never sold.
+          </p>
+          <p>
+            By signing in, you agree to our
+            <a href="/privacy" onclick="closeModal('authModal'); navigateTo('privacy'); return false;" class="text-aura-cyan hover:underline font-semibold">Privacy Policy</a>
+            and
+            <a href="/terms" onclick="closeModal('authModal'); navigateTo('terms'); return false;" class="text-aura-cyan hover:underline font-semibold">Terms of Service</a>.
+          </p>
         </div>
       </div>
     </div>
@@ -4162,13 +4293,13 @@
       <div class="px-6 py-4 bg-gradient-to-r from-burgundy-deep via-obsidian-deep to-obsidian-deep border-b border-obsidian-border flex items-center justify-between gap-3">
         <div>
           <span class="text-[11px] font-mono text-gold uppercase tracking-widest block font-bold">★ CyberAura Pro Membership</span>
-          <h3 id="proUpgradeModalTitle" class="text-lg sm:text-xl font-extrabold text-cream">Unlock All 21 Hard &amp; Extreme Boss Labs</h3>
+          <h3 id="proUpgradeModalTitle" class="text-lg sm:text-xl font-extrabold text-cream">Unlock All 21 Hard &amp; Boss Capstone Labs</h3>
         </div>
         <button type="button" onclick="closeModal('proUpgradeModal')" class="p-2 rounded-xl bg-obsidian-surface hover:bg-obsidian border border-obsidian-border text-cream-muted hover:text-cream cursor-pointer" aria-label="Close Pro Upgrade Modal">✕</button>
       </div>
 
       <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
-        <!-- Context Banner when triggered from a locked Hard/Extreme Lab -->
+        <!-- Context Banner when triggered from a locked Hard/Boss Lab -->
         <div id="proModalLockedContext" class="hidden p-3.5 rounded-xl bg-burgundy/30 border border-gold/50 text-xs text-cream leading-relaxed"></div>
 
         <!-- Cycle + Currency Switcher -->
@@ -4190,8 +4321,8 @@
 
         <!-- Key Pro Benefits -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-cream-muted">
-          <div class="p-3 rounded-xl bg-obsidian-deep/80 border border-obsidian-border"><strong class="text-gold">★ 21 Pro Exclusive Labs:</strong> All Hard labs &amp; 7 Timed Extreme Bosses unlocked immediately.</div>
-          <div class="p-3 rounded-xl bg-obsidian-deep/80 border border-obsidian-border"><strong class="text-emerald-400">✓ 100% Ad-Free:</strong> All Home &amp; Arena AdSense banners removed automatically.</div>
+          <div class="p-3 rounded-xl bg-obsidian-deep/80 border border-obsidian-border"><strong class="text-gold">★ 21 Pro Exclusive Labs:</strong> All Hard labs &amp; 7 Timed Boss Capstones unlocked immediately.</div>
+          <div class="p-3 rounded-xl bg-obsidian-deep/80 border border-obsidian-border"><strong class="text-emerald-400">✓ 100% Ad-Free Workspace:</strong> Distraction-free training across Home &amp; Arena Hub.</div>
           <div class="p-3 rounded-xl bg-obsidian-deep/80 border border-obsidian-border"><strong class="text-aura-cyan">✓ Cross-Device Sync:</strong> Recognized automatically via Google or Apple Sign-In.</div>
           <div class="p-3 rounded-xl bg-obsidian-deep/80 border border-obsidian-border"><strong class="text-purple-300">✓ Future Chapters:</strong> Chapters 8, 9 &amp; 10 included as they launch.</div>
         </div>
@@ -4207,8 +4338,8 @@
             <span>Proceed to Official CyberAura Checkout</span>
             <span>↗</span>
           </a>
-          <p class="text-[11px] text-cream-muted text-center">
-            After checkout, you receive a single-use <span class="text-gold font-mono">CYBERAURA-PRO-XXXX-XXXX</span> code (or direct activation on your signed-in Gmail/Apple email).
+          <p class="text-[11px] text-cream-muted text-center leading-relaxed">
+            Opens our verified CyberAura Checkout portal (EasyPaisa, JazzCash, local bank transfer &amp; international options). After enrollment, you receive a single-use <span class="text-gold font-mono">CYBERAURA-PRO-XXXX-XXXX</span> code or direct activation on your signed-in account.
           </p>
         </div>
 
@@ -4218,7 +4349,7 @@
 
           <!-- Shown when signed out -->
           <div id="proRedeemSignedOutNotice" class="p-3.5 rounded-xl bg-obsidian-surface border border-aura-cyan/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <span class="text-xs text-cream-muted">Sign in with Google or Apple first so CyberAura Pro binds permanently to your account.</span>
+            <span class="text-xs text-cream-muted">Sign in with Google or Apple first so CyberAura Pro links directly to your account.</span>
             <button type="button" onclick="closeModal('proUpgradeModal'); openModal('authModal');" class="px-4 py-2 rounded-xl bg-obsidian-card hover:bg-obsidian border border-aura-cyan text-aura-cyan font-mono font-bold text-xs cursor-pointer whitespace-nowrap">
               Sign In Now →
             </button>
@@ -4271,21 +4402,35 @@
           </div>
           <div class="flex items-center justify-between gap-2">
             <span class="text-cream-muted">Membership Tier</span>
-            <span id="accountModalPlan" class="text-gold font-bold text-right">Free Tier</span>
+            <span id="accountModalPlan" class="text-gold font-bold text-right">Starter Account</span>
           </div>
           <div class="flex items-center justify-between gap-2">
             <span class="text-cream-muted">Auth Method</span>
-            <span id="accountModalProvider" class="text-aura-cyan">Google Account (Passwordless)</span>
+            <span id="accountModalProvider" class="text-aura-cyan">Google Account (One-Click Sign-In)</span>
           </div>
+        </div>
+
+        <!-- Shown when Pro or Founder Admin is active -->
+        <div id="accountModalProBanner" class="hidden p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/45 text-xs text-emerald-200 leading-relaxed">
+          <strong class="text-gold">★ Active Full Access:</strong> All 35 live labs, 7 Boss Capstones, and your ad-free workspace are unlocked on this account.
         </div>
 
         <div class="flex flex-col gap-2.5">
           <button
+            id="accountModalUpgradeBtn"
             type="button"
             onclick="closeModal('accountModal'); openProUpgradeModal();"
             class="w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider cursor-pointer"
           >
             Upgrade to Pro / Redeem Code →
+          </button>
+          <button
+            id="accountModalArenaBtn"
+            type="button"
+            onclick="closeModal('accountModal'); navigateTo('arena');"
+            class="hidden w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy-hover border border-gold text-cream font-bold text-xs uppercase tracking-wider cursor-pointer"
+          >
+            Open Practice Arena →
           </button>
           <button
             type="button"
@@ -4439,7 +4584,7 @@
           </div>
 
           <p class="text-sm text-cream-muted max-w-sm leading-relaxed">
-            Interactive Purple Team cybersecurity training built around 35 live browser labs (14 Free Easy &amp; Medium + 21 CyberAura Pro Hard &amp; Extreme Bosses), Chapters 8–10 on our roadmap, and an optional 180-asset companion study vault.
+            Interactive Purple Team cybersecurity training built around 35 live browser labs (14 Free Easy &amp; Medium + 21 CyberAura Pro Hard &amp; Boss Capstones), Chapters 8–10 on our roadmap, and an optional 180-asset companion study vault.
           </p>
 
           <div class="space-y-1 text-xs font-mono">
@@ -4484,6 +4629,14 @@
               <span class="text-gold">↗</span>
               <span>Contact Academy Support</span>
             </button>
+            <a href="/privacy" onclick="navigateTo('privacy'); return false;" class="hover:text-gold transition-colors flex items-center gap-2">
+              <span class="text-aura-cyan">·</span>
+              <span>Privacy Policy</span>
+            </a>
+            <a href="/terms" onclick="navigateTo('terms'); return false;" class="hover:text-gold transition-colors flex items-center gap-2">
+              <span class="text-aura-cyan">·</span>
+              <span>Terms of Service</span>
+            </a>
           </div>
 
           <div class="pt-2">
@@ -4496,8 +4649,12 @@
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-muted gap-4">
-        <div>
-          &copy; 2026 <strong class="text-cream">CyberAura</strong> (<a href="/" onclick="navigateTo('home'); return false;" class="text-gold hover:underline">cyberaura.academy</a>). All rights reserved.
+        <div class="flex flex-wrap items-center gap-2">
+          <span>&copy; 2026 <strong class="text-cream">CyberAura</strong> (<a href="/" onclick="navigateTo('home'); return false;" class="text-gold hover:underline">cyberaura.academy</a>). All rights reserved.</span>
+          <span aria-hidden="true">·</span>
+          <a href="/privacy" onclick="navigateTo('privacy'); return false;" class="hover:text-gold transition-colors">Privacy</a>
+          <span aria-hidden="true">·</span>
+          <a href="/terms" onclick="navigateTo('terms'); return false;" class="hover:text-gold transition-colors">Terms</a>
         </div>
         <div class="flex flex-wrap items-center gap-3 font-mono text-[11px]">
           <span>Authored by Touheed Ahmed</span>
@@ -4657,6 +4814,29 @@
       C7_L5: '/arena/ch7-boss'
     };
 
+    function isLearnerSignedIn() {
+      return Boolean(window.CyberAuraPro && typeof window.CyberAuraPro.isSignedIn === 'function' && window.CyberAuraPro.isSignedIn());
+    }
+
+    function openAuthModalForLab(lessonId) {
+      openModal('authModal');
+      pendingAuthRouteLessonId = lessonId || null;
+      const ctxEl = document.getElementById('authModalLabContext');
+      const statusEl = document.getElementById('authModalStatus');
+      if (statusEl) statusEl.classList.add('hidden');
+      if (ctxEl) {
+        const meta = lessonId && typeof CHAPTER1_META !== 'undefined' ? CHAPTER1_META[lessonId] : null;
+        if (meta) {
+          const chap = typeof getLessonChapter === 'function' ? getLessonChapter(lessonId) : 1;
+          const numLabel = chap >= 2 ? meta.num : `1.${meta.num}`;
+          ctxEl.innerHTML = `<strong class="text-gold">Continue to Chapter ${chap} · Lesson ${escapeHtml(String(numLabel))} — Free Account:</strong> Sign in with Google or Apple to launch <strong class="text-cream">${escapeHtml(meta.title)}</strong> so your Red/Blue ratings and verified fixes stay saved to your personal portfolio.`;
+        } else {
+          ctxEl.innerHTML = `<strong class="text-gold">Continue to the Practice Arena — Free Account:</strong> Sign in with Google or Apple to launch labs and keep your Red/Blue ratings and verified fixes saved to your personal portfolio.`;
+        }
+        ctxEl.classList.remove('hidden');
+      }
+    }
+
     function isLabView(viewName) {
       return Boolean(VIEW_TO_LESSON[viewName]);
     }
@@ -4665,6 +4845,8 @@
       const homeEl = document.getElementById('homeView');
       const megaEl = document.getElementById('megaBundleView');
       const arenaEl = document.getElementById('arenaView');
+      const privacyEl = document.getElementById('privacyView');
+      const termsEl = document.getElementById('termsView');
       const arenaHubSubEl = document.getElementById('arenaHubSubView');
       const arenaCiaSubEl = document.getElementById('arenaCiaLabSubView');
 
@@ -4678,10 +4860,25 @@
         pendingAuthRouteLessonId = null;
       }
 
-      // Guard locked lessons for free sequential learners & defer Pro deep-links until auth settles
+      // Require Sign-In before launching any Arena chapter lab so progress is tracked per learner
       if (isLabView(view)) {
         const requestedLessonId = VIEW_TO_LESSON[view];
-        if (typeof isLessonUnlocked === 'function' && !isLessonUnlocked(requestedLessonId)) {
+        if (!isLearnerSignedIn()) {
+          const authStillLoading = !pushHistory && (!window.CyberAuraPro || !window.CyberAuraPro.isAuthReady());
+          pendingAuthRouteLessonId = requestedLessonId;
+          if (authStillLoading) {
+            // Defer direct lab URL while Firebase Auth restores an existing session
+            view = 'arena';
+          } else if (!pushHistory) {
+            // Direct lab URL visited while signed out: show Arena Hub behind Sign-In modal
+            view = 'arena';
+            setTimeout(() => openAuthModalForLab(requestedLessonId), 30);
+          } else {
+            // Interactive click while signed out: prompt Sign-In and auto-launch lab after login
+            openAuthModalForLab(requestedLessonId);
+            return;
+          }
+        } else if (typeof isLessonUnlocked === 'function' && !isLessonUnlocked(requestedLessonId)) {
           pendingLockedLessonId = requestedLessonId;
           const isProLesson = typeof isProOnlyLesson === 'function' && isProOnlyLesson(requestedLessonId);
           const authStillLoading = !pushHistory && isProLesson && (!window.CyberAuraPro || !window.CyberAuraPro.isAuthReady());
@@ -4715,10 +4912,35 @@
 
       const isProActive = typeof isPaidMember === 'function' && isPaidMember();
       if (headerCtaText) {
-        headerCtaText.textContent = isProActive ? 'Practice Arena (Pro)' : 'Go Pro · Arena';
+        headerCtaText.textContent = isProActive ? 'Arena Pro' : 'Go Pro';
       }
 
-      if (view === 'megabundle') {
+      if (privacyEl) privacyEl.classList.add('hidden');
+      if (termsEl) termsEl.classList.add('hidden');
+
+      if (view === 'privacy') {
+        homeEl.classList.add('hidden');
+        megaEl.classList.add('hidden');
+        if (arenaEl) arenaEl.classList.add('hidden');
+        if (privacyEl) privacyEl.classList.remove('hidden');
+        if (urlIndicator) urlIndicator.textContent = 'cyberaura.academy/privacy';
+        if (pushHistory) {
+          try {
+            window.history.pushState({ view: 'privacy', sectionId }, '', '/privacy');
+          } catch (e) {}
+        }
+      } else if (view === 'terms') {
+        homeEl.classList.add('hidden');
+        megaEl.classList.add('hidden');
+        if (arenaEl) arenaEl.classList.add('hidden');
+        if (termsEl) termsEl.classList.remove('hidden');
+        if (urlIndicator) urlIndicator.textContent = 'cyberaura.academy/terms';
+        if (pushHistory) {
+          try {
+            window.history.pushState({ view: 'terms', sectionId }, '', '/terms');
+          } catch (e) {}
+        }
+      } else if (view === 'megabundle') {
         homeEl.classList.add('hidden');
         if (arenaEl) arenaEl.classList.add('hidden');
         megaEl.classList.remove('hidden');
@@ -4832,7 +5054,11 @@
         }
       }
 
-      if (path.includes('/arena') || hashLower === 'arena') {
+      if (path === '/privacy' || path === '/privacy.html' || hashLower === 'privacy') {
+        navigateTo('privacy', null, false);
+      } else if (path === '/terms' || path === '/terms.html' || hashLower === 'terms') {
+        navigateTo('terms', null, false);
+      } else if (path.includes('/arena') || hashLower === 'arena') {
         navigateTo('arena', null, false);
       } else if (path.includes('/megabundle') || path.includes('/megabudle') || megaHashes.includes(hashLower)) {
         const targetSection = (hash && hashLower !== 'megabundle' && hashLower !== 'megabudle') ? hash : null;
@@ -4873,7 +5099,7 @@
         title: 'The CIA Triad Lab',
         shortTitle: 'The CIA Triad',
         gateKicker: 'Chapter 1 · Lesson 1 · CIA Triad Lab',
-        gateDesc: 'Pick how you want to practice Confidentiality, Integrity, and Availability. You can switch between Guided Mode and No Guide anytime in the toolbar above.',
+        gateDesc: 'Pick how you want to practice Confidentiality, Integrity, and Availability. You can switch between Guided Mode and Independent Mode anytime in the toolbar above.',
         videoTitle: '▶ Optional 2-Min Visual Explainer (CIA Triad Architecture)',
         description: 'Sniff plaintext login credentials & enforce HTTPS/chmod, proxy-tamper a wire transfer & patch HMAC-SHA256 code, and flood /search before writing Nginx rate-limit rules.',
         pillars: {
@@ -4952,16 +5178,16 @@
         prereq: 'L4',
         isBossCapstone: true,
         hardcoreOnly: true,
-        difficulty: 'Extreme',
+        difficulty: 'Capstone Boss',
         diffClass: 'bg-purple-950/90 border-purple-400/70 text-purple-200',
-        kicker: 'Lesson 5 · Extreme Capstone · Hardcore No-Guide',
-        breadcrumb: 'Chapter 1 · Lesson 5 (Extreme)',
+        kicker: 'Lesson 5 · Boss Capstone · Independent CLI',
+        breadcrumb: 'Chapter 1 · Lesson 5 (Boss Capstone)',
         title: 'Multi-Vector Enterprise Breach & Containment Boss Replay',
-        shortTitle: 'Extreme Boss',
-        gateKicker: 'Chapter 1 · Lesson 5 · Extreme Capstone Boss Replay',
-        gateDesc: 'Hardcore No-Guide 3-stage chained intrusion against prod-enclave-01. Contain every attack vector while preserving ≥99.9% Production Uptime SLA.',
+        shortTitle: 'Boss Capstone',
+        gateKicker: 'Chapter 1 · Lesson 5 · Boss Capstone Replay',
+        gateDesc: 'Independent 3-stage chained intrusion against prod-enclave-01. Contain every attack vector while preserving ≥99.9% Production Uptime SLA.',
         videoTitle: '▶ Optional Enclave Architecture Overview (Chapter 1 Capstone)',
-        description: 'Defend a simulated production enclave across 3 chained intrusion stages — perimeter wire/RBAC takeover, flat-network DB pivot & ledger tampering, and DDoS smokescreen + C2/PII exfiltration — while keeping ≥99.9% SLA uptime in Hardcore No-Guide CLI Mode.',
+        description: 'Defend a simulated production enclave across 3 chained intrusion stages — perimeter wire/RBAC takeover, flat-network DB pivot & ledger tampering, and DDoS smokescreen + C2/PII exfiltration — while keeping ≥99.9% SLA uptime in Independent CLI Mode.',
         pillars: {
           A: { short: 'Stage A', tabLabel: 'STAGE A · PERIM', title: 'Perimeter Breach', hubName: 'Stage A: Wire + Spray + Role Spoof' },
           B: { short: 'Stage B', tabLabel: 'STAGE B · PIVOT', title: 'Lateral Pivot', hubName: 'Stage B: DMZ→DB Pivot & Wire Tamper' },
@@ -5069,15 +5295,15 @@
         isBoss: true,
         hasNetTable: true,
         hardcoreOnly: true,
-        difficulty: 'Extreme · Boss',
+        difficulty: 'Capstone · Boss',
         diffClass: 'bg-cyan-950/90 border-aura-cyan/70 text-aura-cyan',
-        kicker: 'Chapter 2 · Lesson 2.5 · Extreme Network Boss',
+        kicker: 'Chapter 2 · Lesson 2.5 · Network Boss Capstone',
         breadcrumb: 'Chapter 2 · Lesson 2.5 (Boss)',
-        title: 'Operation Packet Storm — Extreme Network Boss',
-        shortTitle: 'Extreme Network Boss',
-        gateKicker: 'HARDCORE NETWORK INCIDENT · NO GUIDE MODE ONLY',
+        title: 'Operation Packet Storm — Network Boss Capstone',
+        shortTitle: 'Network Boss Capstone',
+        gateKicker: 'CAPSTONE NETWORK INCIDENT · INDEPENDENT CLI MODE',
         gateDesc: 'Chained 3-stage multi-layer network siege combining ARP/L2 MITM, stateful firewall bypass + DNS cache poisoning, and encrypted JA3 C2 exfiltration under a live TCP SYN flood. Seal every stage manually while protecting live Network Uptime SLA.',
-        videoTitle: '▶ Hardcore Network Boss — Incident Brief Only (No Guided Walkthrough)',
+        videoTitle: '▶ Network Boss Capstone — Incident Brief Only (Independent Challenge)',
         description: 'Contain a live 3-stage chained network intrusion across Layer 2, iptables/DNSSEC, and TLS/Suricata JA3 without Guided Mode hints. Complete all 3 chained stages at high Network Uptime SLA to earn the Chapter 2 Network Boss Certified badge.',
         pillars: {
           A: { short: 'Stage A', tabLabel: 'STAGE A · L2', title: 'L2 ARP Breach', hubName: 'Stage A: ARP MITM & Cleartext Capture' },
@@ -5183,15 +5409,15 @@
         isBoss: true,
         hasNetTable: true,
         hardcoreOnly: true,
-        difficulty: 'Extreme · Boss',
+        difficulty: 'Capstone · Boss',
         diffClass: 'bg-amber-950/90 border-gold/75 text-gold',
-        kicker: 'Chapter 3 · Lesson 3.5 · Extreme Identity Boss',
+        kicker: 'Chapter 3 · Lesson 3.5 · Identity Boss Capstone',
         breadcrumb: 'Chapter 3 · Lesson 3.5 (Boss)',
-        title: 'Operation Zero-Trust Breach — Extreme Identity Boss',
-        shortTitle: 'Extreme Identity Boss',
-        gateKicker: 'HARDCORE IDENTITY INCIDENT · NO GUIDE MODE ONLY',
+        title: 'Operation Zero-Trust Breach — Identity Boss Capstone',
+        shortTitle: 'Identity Boss Capstone',
+        gateKicker: 'CAPSTONE IDENTITY INCIDENT · INDEPENDENT CLI MODE',
         gateDesc: 'Chained 3-stage full-stack cryptographic & identity takeover spanning Argon2id/AES-GCM, JWT RS256/OAuth PKCE, and an active OAuth /token flood smokescreen with eternal refresh-token exfiltration. Defend every stage manually while protecting ≥99.90% Identity SLA.',
-        videoTitle: '▶ Hardcore Identity Boss — Incident Brief Only (No Guided Walkthrough)',
+        videoTitle: '▶ Identity Boss Capstone — Incident Brief Only (Independent Challenge)',
         description: 'Contain a live 3-stage chained enterprise identity takeover across password/AES vaults, JWT/JWKS + OAuth PKCE, and an active /token flood + eternal refresh replay without Guided Mode hints. Finish at ≥99.90% Identity SLA to earn the permanent Chapter 3 Gold Identity Boss Crest.',
         pillars: {
           A: { short: 'Stage A', tabLabel: 'STAGE A · VAULT', title: 'Hash & ECB Breach', hubName: 'Stage A: MD5/ECB Vault -> Argon2id & GCM' },
@@ -5299,16 +5525,16 @@
         prereq: 'C4_L4',
         isBoss: true,
         hasNetTable: true,
-        difficulty: 'Extreme · Web Boss',
+        difficulty: 'Capstone · Web Boss',
         diffClass: 'bg-fuchsia-950/95 border-gold text-gold',
-        kicker: 'Chapter 4 · Lesson 4.5 · Extreme Web AppSec Boss',
+        kicker: 'Chapter 4 · Lesson 4.5 · Web AppSec Boss Capstone',
         breadcrumb: 'Chapter 4 · Lesson 4.5 (Boss)',
-        title: 'Operation AppSec Meltdown (Extreme Web Boss)',
-        shortTitle: 'Extreme Web Boss',
-        gateKicker: 'CHAPTER 4 · LESSON 4.5 · HARDCORE NO-GUIDE BOSS ENCLAVE',
+        title: 'Operation AppSec Meltdown (Web Boss Capstone)',
+        shortTitle: 'Web Boss Capstone',
+        gateKicker: 'CHAPTER 4 · LESSON 4.5 · INDEPENDENT BOSS CAPSTONE ENCLAVE',
         gateDesc: '3-stage chained full-stack web siege: survive SQLi + Stored XSS, BOLA + IMDSv1 SSRF, and a live L7 flood smokescreen masking Pickle/Webshell RCE while keeping Web Gateway SLA ≥ 99.90% to earn the Ch.4 Web Boss Crest.',
         videoTitle: '▶ Boss Briefing: Operation AppSec Meltdown — 3-Stage Full-Stack Siege',
-        description: 'Hardcore No-Guide 3-stage Web AppSec siege chaining SQLi/XSS, BOLA/SSRF, and an L7 upload flood masking Pickle/Webshell RCE—defend live Node/Python + WAF configs at ≥ 99.90% SLA to earn the permanent Ch.4 Fuchsia Web Boss Crest.',
+        description: 'Independent 3-stage Web AppSec siege chaining SQLi/XSS, BOLA/SSRF, and an L7 upload flood masking Pickle/Webshell RCE—defend live Node/Python + WAF configs at ≥ 99.90% SLA to earn the permanent Ch.4 Fuchsia Web Boss Crest.',
         pillars: {
           A: { short: 'Stage A', tabLabel: 'STAGE A · INJECTION', title: 'SQLi + Stored XSS', hubName: 'Stage A: Login SQLi & Stored XSS -> $1/$2 + CSP' },
           B: { short: 'Stage B', tabLabel: 'STAGE B · CLOUD PIVOT', title: 'BOLA + IMDSv1 SSRF', hubName: 'Stage B: Webhook BOLA & SSRF -> ownerId + CIDR' },
@@ -5415,16 +5641,16 @@
         prereq: 'C5_L4',
         isBoss: true,
         hasNetTable: true,
-        difficulty: 'Extreme · OS Boss',
+        difficulty: 'Capstone · OS Boss',
         diffClass: 'bg-amber-950/95 border-gold text-gold',
-        kicker: 'Chapter 5 · Lesson 5.5 · Extreme OS Hardening Boss',
+        kicker: 'Chapter 5 · Lesson 5.5 · OS Hardening Boss Capstone',
         breadcrumb: 'Chapter 5 · Lesson 5.5 (Boss)',
-        title: 'Operation Root Citadel (Extreme OS Boss)',
-        shortTitle: 'Extreme OS Boss',
-        gateKicker: 'CHAPTER 5 · LESSON 5.5 · HARDCORE NO-GUIDE BOSS ENCLAVE',
+        title: 'Operation Root Citadel (OS Boss Capstone)',
+        shortTitle: 'OS Boss Capstone',
+        gateKicker: 'CHAPTER 5 · LESSON 5.5 · INDEPENDENT BOSS CAPSTONE ENCLAVE',
         gateDesc: '3-stage chained Linux host siege: lock down SUID/sudoers/cron drift, enforce systemd/AppArmor/immutable auditd confinement, and survive a live host CPU/process load surge while hardening sysctl, containers, and SSH at ≥ 99.90% Host SLA.',
         videoTitle: '▶ Boss Briefing: Operation Root Citadel — 3-Stage Linux Host Siege',
-        description: 'Hardcore No-Guide 3-stage OS Hardening Boss chaining privilege surface lockdown, MAC/auditd confinement, and a live cgroup load surge masking kernel/container/SSH exposure—defend at ≥ 99.90% Host SLA to earn the permanent Ch.5 Amber OS Boss Crest.',
+        description: 'Independent 3-stage OS Hardening Boss chaining privilege surface lockdown, MAC/auditd confinement, and a live cgroup load surge masking kernel/container/SSH exposure—defend at ≥ 99.90% Host SLA to earn the permanent Ch.5 Amber OS Boss Crest.',
         pillars: {
           A: { short: 'Stage A', tabLabel: 'STAGE A · PRIV SURFACE', title: 'SUID, Sudoers & Cron', hubName: 'Stage A: SUID/Sudo/Cron -> chmod u-s + Exact Sudo + 0700' },
           B: { short: 'Stage B', tabLabel: 'STAGE B · MAC + AUDITD', title: 'Systemd, AppArmor & -e 2', hubName: 'Stage B: Systemd/AppArmor/auditd -> Non-Root + Enforce + -e 2' },
@@ -5531,16 +5757,16 @@
         prereq: 'C6_L4',
         isBoss: true,
         hasNetTable: true,
-        difficulty: 'Extreme · SOC Boss',
+        difficulty: 'Capstone · SOC Boss',
         diffClass: 'bg-emerald-950/95 border-emerald-400 text-emerald-300',
-        kicker: 'Chapter 6 · Lesson 6.5 · Extreme SOC Detection & IR Boss',
+        kicker: 'Chapter 6 · Lesson 6.5 · SOC Detection & IR Boss Capstone',
         breadcrumb: 'Chapter 6 · Lesson 6.5 (Boss)',
-        title: 'Operation Silent Beacon (Extreme SOC Boss)',
-        shortTitle: 'Extreme SOC Boss',
-        gateKicker: 'CHAPTER 6 · LESSON 6.5 · HARDCORE NO-GUIDE BOSS ENCLAVE',
+        title: 'Operation Silent Beacon (SOC Boss Capstone)',
+        shortTitle: 'SOC Boss Capstone',
+        gateKicker: 'CHAPTER 6 · LESSON 6.5 · INDEPENDENT BOSS CAPSTONE ENCLAVE',
         gateDesc: '3-stage chained Tier 2 Mini-SIEM siege: harden TLS rsyslog + Sysmon + WORM storage, deploy filtered Sigma + bounded YARA + forensic EDR quarantine, and survive a live 50k EPS alert storm while enforcing VLAN isolation and approval-gated SOAR at ≥ 99.90% SOC SLA.',
         videoTitle: '▶ Boss Briefing: Operation Silent Beacon — 3-Stage Tier 2 SOC Siege',
-        description: 'Hardcore No-Guide 3-stage SOC Boss chaining SIEM pipeline telemetry, Sigma/YARA detection coverage, and a live simulated alert-storm surge masking host isolation and SOAR gaps—defend at ≥ 99.90% SOC SLA to earn the permanent Ch.6 Emerald SOC Boss Crest.',
+        description: 'Independent 3-stage SOC Boss chaining SIEM pipeline telemetry, Sigma/YARA detection coverage, and a live simulated alert-storm surge masking host isolation and SOAR gaps—defend at ≥ 99.90% SOC SLA to earn the permanent Ch.6 Emerald SOC Boss Crest.',
         pillars: {
           A: { short: 'Stage A', tabLabel: 'STAGE A · SIEM PIPELINE', title: 'TLS, Sysmon & WORM', hubName: 'Stage A: Pipeline -> TLS 6514 + LinkedList + Sysmon + 365d WORM' },
           B: { short: 'Stage B', tabLabel: 'STAGE B · SIGMA + YARA', title: 'Detection & Quarantine', hubName: 'Stage B: Detections -> T1059/T1053 Sigma + Bounded YARA + EDR Copy' },
@@ -5647,16 +5873,16 @@
         prereq: 'C7_L4',
         isBoss: true,
         hasNetTable: true,
-        difficulty: 'Extreme · Enterprise Boss',
+        difficulty: 'Capstone · Enterprise Boss',
         diffClass: 'bg-sky-950/95 border-sky-400 text-sky-200',
-        kicker: 'Chapter 7 · Lesson 7.5 · Extreme Enterprise AD & Cloud Boss',
+        kicker: 'Chapter 7 · Lesson 7.5 · Enterprise AD & Cloud Boss Capstone',
         breadcrumb: 'Chapter 7 · Lesson 7.5 (Boss)',
-        title: 'Operation Hybrid Crown (Extreme Enterprise Boss)',
-        shortTitle: 'Extreme Enterprise Boss',
-        gateKicker: 'CHAPTER 7 · LESSON 7.5 · HARDCORE NO-GUIDE ENTERPRISE BOSS ENCLAVE',
+        title: 'Operation Hybrid Crown (Enterprise Boss Capstone)',
+        shortTitle: 'Enterprise Boss Capstone',
+        gateKicker: 'CHAPTER 7 · LESSON 7.5 · INDEPENDENT ENTERPRISE BOSS ENCLAVE',
         gateDesc: '3-stage chained hybrid AD + AWS + Kubernetes siege: seal AD Kerberos/delegation/GPOs, shut down AWS IAM PassRole + STS + IMDSv1 + KMS gaps, and survive a live hybrid STS/K8s API flood while hardening privileged Pods, OIDC sub pinning, and Terraform RDS at ≥ 99.90% Enterprise SLA.',
         videoTitle: '▶ Boss Briefing: Operation Hybrid Crown — 3-Stage Enterprise AD & Cloud Siege',
-        description: 'Hardcore No-Guide 3-stage Enterprise Purple Boss chaining Active Directory Kerberos/GPOs, AWS IAM/STS/KMS, and a live hybrid API surge masking Kubernetes & Terraform drift—defend at ≥ 99.90% SLA to earn the permanent Ch.7 Sky/Indigo Enterprise Boss Crest.',
+        description: 'Independent 3-stage Enterprise Purple Boss chaining Active Directory Kerberos/GPOs, AWS IAM/STS/KMS, and a live hybrid API surge masking Kubernetes & Terraform drift—defend at ≥ 99.90% SLA to earn the permanent Ch.7 Sky/Indigo Enterprise Boss Crest.',
         pillars: {
           A: { short: 'Stage A', tabLabel: 'STAGE A · AD KERBEROS', title: 'AD Kerberos & GPO Seal', hubName: 'Stage A: AD -> AES256 gMSA + RBCD + SMBv3 + LDAPS CBT' },
           B: { short: 'Stage B', tabLabel: 'STAGE B · IAM + KMS', title: 'Cloud IAM, STS & KMS', hubName: 'Stage B: Cloud -> Scoped PassRole + STS ExtID/MFA + IMDSv2 + KMS' },
@@ -6030,6 +6256,10 @@
     function openChapter1Lesson(lessonId) {
       const chapNum = getLessonChapter(lessonId);
       purpleState.activeArenaChapter = chapNum;
+      if (!isLearnerSignedIn()) {
+        openAuthModalForLab(lessonId);
+        return;
+      }
       if (!isLessonUnlocked(lessonId)) {
         pendingLockedLessonId = lessonId;
         if (isProOnlyLesson(lessonId)) {
@@ -6902,7 +7132,7 @@
         A: {
           code: {
             filePath: '/etc/enclave/perimeter-auth.conf',
-            lang: 'ENCLAVE PERIMETER & AAA POLICY · HARDCORE BUFFER',
+            lang: 'ENCLAVE PERIMETER & AAA POLICY · CAPSTONE BUFFER',
             desc: 'Seal TLS, HttpOnly+Secure cookies, brute-force lockout (<= 5), mandatory MFA, and server-side RBAC without locking out valid MFA users.',
             vulnerable: `# prod-enclave-01 — Perimeter Gateway & Identity Policy\nforce_https = false\ncookie_flags = Path=/\nmax_failed_attempts = 9999\nrequire_mfa = false\nrbac_source = client_header\nallow_valid_mfa_users = true`,
             patched: `# prod-enclave-01 — Perimeter Gateway & Identity Policy\nforce_https = true\ncookie_flags = Path=/; HttpOnly; Secure\nmax_failed_attempts = 5\nrequire_mfa = true\nrbac_source = server_session\nallow_valid_mfa_users = true`,
@@ -7011,7 +7241,7 @@
         B: {
           code: {
             filePath: '/etc/enclave/internal-zero-trust.conf',
-            lang: 'INTERNAL ZERO-TRUST & LEDGER POLICY · HARDCORE BUFFER',
+            lang: 'INTERNAL ZERO-TRUST & LEDGER POLICY · CAPSTONE BUFFER',
             desc: 'Isolate DB onto VLAN_DB with default DENY, allow only APP_TIER port 5432, drop worker to non-root SELECT_ONLY, and enforce HMAC-SHA256 signing.',
             vulnerable: `# prod-enclave-01 — Internal Segmentation, Privilege & Ledger Integrity\ndb_vlan = VLAN_FLAT\ndefault_zone_policy = ALLOW\ndeny_from = NONE\nallow_from = ANY port 5432\nworker_user = root\ndb_permissions = SUPERUSER_ALL\nverify_hmac_sha256 = false\nallow_signed_transfers = true`,
             patched: `# prod-enclave-01 — Internal Segmentation, Privilege & Ledger Integrity\ndb_vlan = VLAN_DB\ndefault_zone_policy = DENY\ndeny_from = WEB_DMZ\nallow_from = APP_TIER port 5432\nworker_user = report_svc\ndb_permissions = SELECT_ONLY\nverify_hmac_sha256 = true\nallow_signed_transfers = true`,
@@ -7192,7 +7422,7 @@
             hint: 'Uncomment limit_req_zone & limit_req, set proxy_read_timeout 5s;, default_egress = DENY, deny_port = 4444, dns_sinkhole_c2 = true, max_upload_mb = 10, block_pii_patterns = true, auto_isolate_host = true, tamper_evident_siem = true, and keep allow_legit_checkout = true & allow_https_approved = true.'
           },
           brief: {
-            basicOverview: 'Final Boss Stage: Under cover of an active Layer-7 DDoS smokescreen hammering /api/checkout (crashing Uptime SLA below 99%), the adversary opens an outbound TCP :4444 C2 channel and uploads a 250MB PII dump to paste-drop.io with zero SIEM audit trail. Execute the attack sequence via CLI, then deploy the full containment shield in /etc/enclave/containment-shield.conf to restore >= 99.9% SLA and earn the Extreme Boss Certified Badge!',
+            basicOverview: 'Final Boss Stage: Under cover of an active Layer-7 DDoS smokescreen hammering /api/checkout (crashing Uptime SLA below 99%), the adversary opens an outbound TCP :4444 C2 channel and uploads a 250MB PII dump to paste-drop.io with zero SIEM audit trail. Execute the attack sequence via CLI, then deploy the full containment shield in /etc/enclave/containment-shield.conf to restore >= 99.9% SLA and earn the Capstone Boss Certified Badge!',
             attackGoal: 'Launch a hey/wrk checkout flood (dragging SLA into CRITICAL) + C2 beacon probe, then exfiltrate 250MB PII via tar/curl to paste-drop.io (50% Red).',
             defendGoal: 'Harden /etc/enclave/containment-shield.conf (Nginx limit_req + <=15s timeout, default_egress = DENY, deny_port = 4444, dns_sinkhole_c2 = true, max_upload_mb 2..15, block_pii_patterns = true, auto_isolate_host = true, tamper_evident_siem = true) while keeping checkout & approved HTTPS online (100% Boss Victory + Badge!).'
           },
@@ -7232,7 +7462,7 @@
             step3ExplainVuln: 'Deploy the full containment shield in /etc/enclave/containment-shield.conf (Tab 3) and pass Replay Verification (Tab 4) to restore >= 99.9% SLA and claim the Boss Badge!',
             step3NextVuln: 'Edit /etc/enclave/containment-shield.conf in Tab 3.',
             step3HeadlinePatched: 'Final Containment Shield held! Flood shed (429), C2 dropped, and PII exfil isolated.',
-            step3ExplainPatched: 'Run Verify Defense Bot in Tab 4 to certify 99.99% SLA and earn your Extreme Boss Badge!'
+            step3ExplainPatched: 'Run Verify Defense Bot in Tab 4 to certify 99.99% SLA and earn your Capstone Boss Badge!'
           },
           diagram: {
             leftTitle: 'DDoS + Bot Host', leftSub: 'hey / nc :4444 / curl',
@@ -7244,7 +7474,7 @@
               step2: { text: '503 SLA CRITICAL (94.10%) + C2 :4444 LIVE!', tone: 'attack' },
               step3: { text: '200 OK · 250MB PII Stolen · Zero SIEM Log!', tone: 'attack' },
               patched: { text: '429 Throttle + Egress DENY + DLP + SIEM', tone: 'defend' },
-              verified_pass: { text: '99.99% SLA · EXTREME BOSS CERTIFIED ✓', tone: 'success' },
+              verified_pass: { text: '99.99% SLA · CAPSTONE BOSS CERTIFIED ✓', tone: 'success' },
               verified_fail: { text: 'Stage C Replay Failed — Check Containment', tone: 'attack' }
             }
           }
@@ -8890,7 +9120,7 @@
         A: {
           code: {
             filePath: '/etc/net-boss/stage-a-l2.conf',
-            lang: 'STAGE A · LAYER-2 SWITCH HARDENING · HARDCORE BUFFER',
+            lang: 'STAGE A · LAYER-2 SWITCH HARDENING · CAPSTONE BUFFER',
             desc: 'Enable DAI, DHCP snooping with trusted uplink Gi0/1, Port Security max 2 MACs, isolate admin onto VLAN 99, disable cleartext FTP/Telnet, and preserve allow_legit_lan = true.',
             vulnerable: `# Operation Packet Storm — Core Access Switch (SW-CORE-01 / VLAN 30)\nip_arp_inspection = false\ndhcp_snooping = false\ntrusted_uplink = none\nport_security_max_mac = unlimited\nmgmt_vlan = 30\ndisable_cleartext_admin = false\nallow_legit_lan = true`,
             patched: `# Operation Packet Storm — Core Access Switch (SW-CORE-01 / VLAN 30)\nip_arp_inspection = true\ndhcp_snooping = true\ntrusted_uplink = Gi0/1\nport_security_max_mac = 2\nmgmt_vlan = 99\ndisable_cleartext_admin = true\nallow_legit_lan = true`,
@@ -9046,7 +9276,7 @@
         B: {
           code: {
             filePath: '/etc/net-boss/stage-b-fw-dns.conf',
-            lang: 'STAGE B · STATEFUL FW & DNSSEC · HARDCORE BUFFER',
+            lang: 'STAGE B · STATEFUL FW & DNSSEC · CAPSTONE BUFFER',
             desc: 'Set forward_policy = DROP, conntrack ESTABLISHED,RELATED ACCEPT + INVALID DROP, allow only App-Tier 10.30.2.0/24:5432, deny DMZ 10.30.1.0/24:5432, restrict AXFR to tsig_only, enable dnssec_validation = auto, and keep allow_signed_dns_queries = true.',
             vulnerable: `# Operation Packet Storm — Internal Firewall & BIND9 DNS (10.30.53.10)\nforward_policy = ACCEPT\nconntrack_established_related = OFF\nconntrack_invalid = PASS\nallow_app_to_db = ANY:5432\ndeny_dmz_to_db = NONE\nallow_transfer = any\ndnssec_validation = no\nallow_signed_dns_queries = true`,
             patched: `# Operation Packet Storm — Internal Firewall & BIND9 DNS (10.30.53.10)\nforward_policy = DROP\nconntrack_established_related = ACCEPT\nconntrack_invalid = DROP\nallow_app_to_db = 10.30.2.0/24:5432\ndeny_dmz_to_db = 10.30.1.0/24:5432\nallow_transfer = tsig_only\ndnssec_validation = auto\nallow_signed_dns_queries = true`,
@@ -9208,7 +9438,7 @@
         C: {
           code: {
             filePath: '/etc/net-boss/stage-c-tls-c2.conf',
-            lang: 'STAGE C · SYN FLOOD, TLS 1.3 & JA3 EGRESS · HARDCORE BUFFER',
+            lang: 'STAGE C · SYN FLOOD, TLS 1.3 & JA3 EGRESS · CAPSTONE BUFFER',
             desc: 'Enable tcp_syncookies = 1, syn_rate_limit = 100/s, tls_min_version = TLSv1.3, hsts_preload = true, suricata_ja3_drop = true, egress_default = DENY, and keep allow_verified_https_dns = true.',
             vulnerable: `# Operation Packet Storm — Edge Gateway, Suricata IPS & Egress Control\ntcp_syncookies = 0\nsyn_rate_limit = none\ntls_min_version = TLSv1.0\nhsts_preload = false\nsuricata_ja3_drop = false\negress_default = ALLOW\nallow_verified_https_dns = true`,
             patched: `# Operation Packet Storm — Edge Gateway, Suricata IPS & Egress Control\ntcp_syncookies = 1\nsyn_rate_limit = 100/s\ntls_min_version = TLSv1.3\nhsts_preload = true\nsuricata_ja3_drop = true\negress_default = DENY\nallow_verified_https_dns = true`,
@@ -11106,7 +11336,7 @@
         A: {
           code: {
             filePath: '/etc/cyberaura/boss-vault.conf',
-            lang: 'STAGE A · CREDENTIAL KDF & AES-GCM VAULT · HARDCORE BUFFER',
+            lang: 'STAGE A · CREDENTIAL KDF & AES-GCM VAULT · CAPSTONE BUFFER',
             desc: 'Set password_hash_algo = argon2id, per_user_salt_bits >= 128, argon2_memory_kib >= 65536, cipher_mode = aes-256-gcm, iv_strategy = csprng_96bit, auth_tag_bits >= 128, timing_safe_compare = true, and keep allow_vault_auth = true.',
             vulnerable: `# Operation Zero-Trust Breach — Credential KDF & AES Vault Policy\npassword_hash_algo = md5\nper_user_salt_bits = 0\nargon2_memory_kib = 0\ncipher_mode = aes-256-ecb\niv_strategy = static_zero\nauth_tag_bits = 0\ntiming_safe_compare = false\nallow_vault_auth = true`,
             patched: `# Operation Zero-Trust Breach — Credential KDF & AES Vault Policy\npassword_hash_algo = argon2id\nper_user_salt_bits = 128\nargon2_memory_kib = 65536\ncipher_mode = aes-256-gcm\niv_strategy = csprng_96bit\nauth_tag_bits = 128\ntiming_safe_compare = true\nallow_vault_auth = true`,
@@ -11160,7 +11390,7 @@
             hint: 'Edit /etc/cyberaura/boss-vault.conf: password_hash_algo = argon2id, per_user_salt_bits = 128, argon2_memory_kib = 65536, cipher_mode = aes-256-gcm, iv_strategy = csprng_96bit, auth_tag_bits = 128, timing_safe_compare = true, allow_vault_auth = true.'
           },
           brief: {
-            basicOverview: 'STAGE A (Hardcore Boss — No Guide): APT operatives are attacking vault.zero-trust.internal with hashcat against unsalted MD5 password hashes and AES-256-ECB cut-and-paste block forging. Confirm both exploits in Tab 2 CLI, hand-harden /etc/cyberaura/boss-vault.conf in Tab 3 (no Load Patch shortcut!), and pass Replay Verification to unlock Stage B.',
+            basicOverview: 'STAGE A (Boss Capstone — Independent CLI): APT operatives are attacking vault.zero-trust.internal with hashcat against unsalted MD5 password hashes and AES-256-ECB cut-and-paste block forging. Confirm both exploits in Tab 2 CLI, hand-harden /etc/cyberaura/boss-vault.conf in Tab 3 (no Load Patch shortcut!), and pass Replay Verification to unlock Stage B.',
             attackGoal: 'Run hashcat -m 0 and python3 ecb_cutpaste.py in Tab 2 CLI to prove full Stage A vault compromise (50% Red).',
             defendGoal: 'Harden /etc/cyberaura/boss-vault.conf with salted 64MiB Argon2id, AES-256-GCM + 96-bit CSPRNG nonce, 128-bit auth tag, timing_safe_compare = true, and allow_vault_auth = true, then pass Replay Verification to unlock Stage B.'
           },
@@ -11268,7 +11498,7 @@
         B: {
           code: {
             filePath: '/etc/cyberaura/boss-sso-oauth.conf',
-            lang: 'STAGE B · SSO JWT & OAUTH PKCE GATEWAY · HARDCORE BUFFER',
+            lang: 'STAGE B · SSO JWT & OAUTH PKCE GATEWAY · CAPSTONE BUFFER',
             desc: 'Lock allowed_jwt_alg = RS256 (remove HS256/none), enable jwks_kid_allowlist = true, add key-2023-leaked to retired_kids, set redirect_uri_match_mode = exact, require_pkce_s256 = true, require_csrf_state = true, and keep allow_sso_oauth_login = true.',
             vulnerable: `# Operation Zero-Trust Breach — SSO JWT & OAuth 2.0 / OIDC Gateway\nallowed_jwt_alg = RS256,HS256,none\njwks_kid_allowlist = false\nretired_kids = none\nredirect_uri_match_mode = prefix\nrequire_pkce_s256 = false\nrequire_csrf_state = false\nallow_sso_oauth_login = true`,
             patched: `# Operation Zero-Trust Breach — SSO JWT & OAuth 2.0 / OIDC Gateway\nallowed_jwt_alg = RS256\njwks_kid_allowlist = true\nretired_kids = key-2023-leaked\nredirect_uri_match_mode = exact\nrequire_pkce_s256 = true\nrequire_csrf_state = true\nallow_sso_oauth_login = true`,
@@ -11317,7 +11547,7 @@
             hint: 'Edit /etc/cyberaura/boss-sso-oauth.conf: allowed_jwt_alg = RS256, jwks_kid_allowlist = true, retired_kids = key-2023-leaked, redirect_uri_match_mode = exact, require_pkce_s256 = true, require_csrf_state = true, allow_sso_oauth_login = true.'
           },
           brief: {
-            basicOverview: 'STAGE B (Federation Takeover — No Guide): The APT targets sso.zero-trust.internal using jwt_tool RS256->HS256 key confusion and an OAuth redirect_uri + missing-PKCE code hijack. Prove both in Tab 2 CLI, harden /etc/cyberaura/boss-sso-oauth.conf in Tab 3, and pass Replay Verification to unlock the final Stage C.',
+            basicOverview: 'STAGE B (Federation Takeover — Independent CLI): The APT targets sso.zero-trust.internal using jwt_tool RS256->HS256 key confusion and an OAuth redirect_uri + missing-PKCE code hijack. Prove both in Tab 2 CLI, harden /etc/cyberaura/boss-sso-oauth.conf in Tab 3, and pass Replay Verification to unlock the final Stage C.',
             attackGoal: 'Run jwt_tool -X k and python3 oauth_hijack.py in Tab 2 CLI to compromise federated SSO (50% Red).',
             defendGoal: 'Pin allowed_jwt_alg = RS256, enable jwks_kid_allowlist, retire key-2023-leaked, enforce exact redirect_uri + PKCE S256 + CSRF state, and keep allow_sso_oauth_login = true to unlock Stage C.'
           },
@@ -11425,7 +11655,7 @@
         C: {
           code: {
             filePath: '/etc/cyberaura/boss-token-shield.conf',
-            lang: 'STAGE C · IDP FLOOD, TOKEN REVOCATION & SESSION SHIELD · HARDCORE BUFFER',
+            lang: 'STAGE C · IDP FLOOD, TOKEN REVOCATION & SESSION SHIELD · CAPSTONE BUFFER',
             desc: 'Set token_rate_limit_rps <= 20 (and >= 1), max_jwt_ttl_sec <= 900 (>= 60), enforce_jti_revocation = true, rotate_refresh_tokens = true, revoke_family_on_reuse = true, session_cookie_flags with HttpOnly + Secure + SameSite=Lax/Strict, and keep allow_valid_token_refresh = true.',
             vulnerable: `# Operation Zero-Trust Breach — Identity IdP Token Shield & Session Policy\ntoken_rate_limit_rps = 0\nmax_jwt_ttl_sec = 86400\nenforce_jti_revocation = false\nrotate_refresh_tokens = false\nrevoke_family_on_reuse = false\nsession_cookie_flags = Path=/\nallow_valid_token_refresh = true`,
             patched: `# Operation Zero-Trust Breach — Identity IdP Token Shield & Session Policy\ntoken_rate_limit_rps = 20\nmax_jwt_ttl_sec = 900\nenforce_jti_revocation = true\nrotate_refresh_tokens = true\nrevoke_family_on_reuse = true\nsession_cookie_flags = Path=/; HttpOnly; Secure; SameSite=Lax\nallow_valid_token_refresh = true`,
@@ -13333,7 +13563,7 @@
         A: {
           code: {
             filePath: '/srv/boss/portalEdge.js + /etc/waf/boss-edge.conf',
-            lang: 'STAGE A · EDGE QUERY & OUTPUT HARDENING · HARDCORE BUFFER',
+            lang: 'STAGE A · EDGE QUERY & OUTPUT HARDENING · CAPSTONE BUFFER',
             desc: 'Convert portal login lookup to parameterized PostgreSQL ($1, $2), sanitize ops notes with escapeHtml() and enforce nonce CSP (no unsafe-inline), set waf_crs_942100_941100 = DENY, and keep allowBossPortalOps = true.',
             vulnerable: `// /srv/boss/portalEdge.js — Boss Portal Edge Handler (Vulnerable)\nconst allowBossPortalOps = true;\nconst cspPolicy = "default-src 'self'; script-src 'self' 'unsafe-inline'";\n\nasync function loginPortal(db, email, password) {\n  // TODO (DEFEND): Use parameterized query ($1, $2) instead of string concatenation\n  return db.query("SELECT id, role FROM users WHERE email='" + email + "' AND pass='" + password + "'");\n}\n\nfunction renderOpsBanner(noteText) {\n  // TODO (DEFEND): Escape untrusted HTML before rendering\n  return '<div class="ops-banner">' + noteText + '</div>';\n}\n\n# /etc/waf/boss-edge.conf\nwaf_crs_942100_941100 = OFF`,
             patched: `// /srv/boss/portalEdge.js — Boss Portal Edge Handler (Hardened)\nconst allowBossPortalOps = true;\nconst cspPolicy = "default-src 'self'; script-src 'self' 'nonce-boss2026'; object-src 'none'";\n\nasync function loginPortal(db, email, password) {\n  return db.query('SELECT id, role FROM users WHERE email = $1 AND pass = $2', [email, password]);\n}\n\nfunction renderOpsBanner(noteText) {\n  return '<div class="ops-banner">' + escapeHtml(noteText) + '</div>';\n}\n\n# /etc/waf/boss-edge.conf\nwaf_crs_942100_941100 = DENY`,
@@ -13375,7 +13605,7 @@
             hint: 'Use parameterized db.query with $1/$2 and [email, password], wrap noteText in escapeHtml(noteText), use a nonce CSP without unsafe-inline, set waf_crs_942100_941100 = DENY, and keep allowBossPortalOps = true.'
           },
           brief: {
-            basicOverview: 'STAGE A (Hardcore No-Guide · Edge Defense): Audit /api/boss/login and the ops status banner in Tab 2 CLI using the sandbox verification script, then harden /srv/boss/portalEdge.js and /etc/waf/boss-edge.conf before advancing to Stage B.',
+            basicOverview: 'STAGE A (Boss Capstone · Edge Defense): Audit /api/boss/login and the ops status banner in Tab 2 CLI using the sandbox verification script, then harden /srv/boss/portalEdge.js and /etc/waf/boss-edge.conf before advancing to Stage B.',
             attackGoal: 'Run boss_edge_audit.py for both the login query check and the banner output check in Tab 2 CLI (50% Red).',
             defendGoal: 'Harden /srv/boss/portalEdge.js ($1/$2 query, escapeHtml, nonce CSP, allowBossPortalOps = true) and set waf_crs_942100_941100 = DENY, then pass Replay Verification.'
           },
@@ -13483,7 +13713,7 @@
         B: {
           code: {
             filePath: '/srv/boss/webhookPivot.js + /etc/waf/boss-cloud.conf',
-            lang: 'STAGE B · TENANT ACCESS & CLOUD EGRESS ISOLATION · HARDCORE BUFFER',
+            lang: 'STAGE B · TENANT ACCESS & CLOUD EGRESS ISOLATION · CAPSTONE BUFFER',
             desc: 'Verify tenant ownership (hook.ownerId !== req.user.id -> 403), enforce imdsv2HopLimit = 1, set blockLinkLocalCidr = true, enable waf_boss_bola_ssrf_block = true, and keep allowBossWebhookSync = true.',
             vulnerable: `// /srv/boss/webhookPivot.js — Boss Webhook Sync Service (Vulnerable)\nconst imdsv2HopLimit = 2;\nconst blockLinkLocalCidr = false;\nconst allowBossWebhookSync = true;\n\nasync function syncWebhook(req, res, hook) {\n  // TODO (DEFEND): Enforce tenant ownership check (hook.ownerId !== req.user.id -> 403)\n  // TODO (DEFEND): Block link-local/private addresses and enforce IMDSv2 hop limit = 1\n  return fetch(hook.callbackUrl, { redirect: 'error' });\n}\n\n# /etc/waf/boss-cloud.conf\nwaf_boss_bola_ssrf_block = false`,
             patched: `// /srv/boss/webhookPivot.js — Boss Webhook Sync Service (Hardened)\nconst imdsv2HopLimit = 1;\nconst blockLinkLocalCidr = true;\nconst allowBossWebhookSync = true;\n\nasync function syncWebhook(req, res, hook) {\n  if (hook.ownerId !== req.user.id) {\n    return res.status(403).json({ error: 'Forbidden tenant scope' });\n  }\n  if (blockLinkLocalCidr && isPrivateOrLinkLocal(hook.callbackUrl)) {\n    return res.status(403).json({ error: 'Private egress blocked' });\n  }\n  return fetch(hook.callbackUrl, { redirect: 'error' });\n}\n\n# /etc/waf/boss-cloud.conf\nwaf_boss_bola_ssrf_block = true`,
@@ -13525,7 +13755,7 @@
             hint: 'Add if (hook.ownerId !== req.user.id) returning 403, set imdsv2HopLimit = 1, blockLinkLocalCidr = true, waf_boss_bola_ssrf_block = true, and keep allowBossWebhookSync = true.'
           },
           brief: {
-            basicOverview: 'STAGE B (Hardcore No-Guide · Cloud Access & Egress): Run the sandbox tenant-scope and egress-boundary checks against /api/boss/webhooks in Tab 2 CLI, then harden /srv/boss/webhookPivot.js and /etc/waf/boss-cloud.conf to unlock Stage C.',
+            basicOverview: 'STAGE B (Boss Capstone · Cloud Access & Egress): Run the sandbox tenant-scope and egress-boundary checks against /api/boss/webhooks in Tab 2 CLI, then harden /srv/boss/webhookPivot.js and /etc/waf/boss-cloud.conf to unlock Stage C.',
             attackGoal: 'Run boss_cloud_audit.py for both owner-scope and egress-boundary checks in Tab 2 CLI (50% Red).',
             defendGoal: 'Enforce hook.ownerId !== req.user.id -> 403, imdsv2HopLimit = 1, blockLinkLocalCidr = true, waf_boss_bola_ssrf_block = true, and allowBossWebhookSync = true, then pass Replay Verification.'
           },
@@ -13633,7 +13863,7 @@
         C: {
           code: {
             filePath: '/srv/boss/uploadGateway.py + /etc/nginx/boss-upload.conf',
-            lang: 'STAGE C · TRAFFIC RATE SHIELD, SIGNED JSON & UPLOAD ISOLATION · HARDCORE BUFFER',
+            lang: 'STAGE C · TRAFFIC RATE SHIELD, SIGNED JSON & UPLOAD ISOLATION · CAPSTONE BUFFER',
             desc: 'Replace pickle.loads with json.loads + hmac.compare_digest, set store_outside_webroot = True, configure Nginx limit_req_zone (rate <= 25r/s) + limit_req + nginx_uploads_exec = off, set waf_boss_upload_shield = true, and keep allowBossUploadService = True.',
             vulnerable: `# /srv/boss/uploadGateway.py — Boss Upload & Session Gateway (Vulnerable)\nimport base64, pickle\n\nstore_outside_webroot = False\nallowBossUploadService = True\n\ndef parse_upload_token(token_b64, sig_hex):\n    raw = base64.b64decode(token_b64)\n    # TODO (DEFEND): Verify HMAC with hmac.compare_digest and parse with json.loads\n    return pickle.loads(raw)\n\n# /etc/nginx/boss-upload.conf\n# TODO (DEFEND): Add limit_req_zone ($binary_remote_addr, rate=25r/s) and limit_req\nnginx_uploads_exec = on\nwaf_boss_upload_shield = false`,
             patched: `# /srv/boss/uploadGateway.py — Boss Upload & Session Gateway (Hardened)\nimport base64, hashlib, hmac, json\n\nSECRET_KEY = b'boss-gateway-signing-key'\nstore_outside_webroot = True\nallowBossUploadService = True\n\ndef parse_upload_token(token_b64, sig_hex):\n    raw = base64.b64decode(token_b64)\n    expected = hmac.new(SECRET_KEY, raw, hashlib.sha256).hexdigest()\n    if not hmac.compare_digest(expected, sig_hex):\n        raise ValueError('Invalid upload token signature')\n    return json.loads(raw.decode('utf-8'))\n\n# /etc/nginx/boss-upload.conf\nlimit_req_zone $binary_remote_addr zone=boss_upload:10m rate=25r/s;\nlimit_req zone=boss_upload burst=20 nodelay;\nnginx_uploads_exec = off\nwaf_boss_upload_shield = true`,
@@ -15560,7 +15790,7 @@
         A: {
           code: {
             filePath: '/etc/sudoers.d/ops-deploy + /etc/cron.d/backup-sync',
-            lang: 'STAGE A · PRIVILEGE SURFACE & CRON LOCKDOWN · HARDCORE BUFFER',
+            lang: 'STAGE A · PRIVILEGE SURFACE & CRON LOCKDOWN · CAPSTONE BUFFER',
             desc: 'Clear the SUID bit (0755), add nosuid mount option, remove NOPASSWD: ALL and scope sudoers to exact /usr/bin/systemctl restart app-worker.service with Defaults use_pty, lock cron script ownership to root:root with chmod 700 and absolute /opt/backup/backup-sync.sh, and keep allowHostOpsServices = true.',
             vulnerable: `# /etc/sudoers.d/ops-deploy + /etc/cron.d/backup-sync (Vulnerable)\nsuid_binary_mode = 4755\nmount_options = rw,suid,exec\n# Defaults use_pty\nops-deploy ALL=(root) NOPASSWD: ALL\ncron_script_owner = ops-deploy:ops-deploy\ncron_script_chmod = 777\ncron_command = backup-sync.sh\nallowHostOpsServices = true`,
             patched: `# /etc/sudoers.d/ops-deploy + /etc/cron.d/backup-sync (Hardened)\nsuid_binary_mode = 0755\nmount_options = rw,nosuid,nodev,noexec\nDefaults use_pty\nops-deploy ALL=(root) /usr/bin/systemctl restart app-worker.service\ncron_script_owner = root:root\ncron_script_chmod = 700\ncron_command = /opt/backup/backup-sync.sh\nallowHostOpsServices = true`,
@@ -15612,7 +15842,7 @@
             hint: 'Set suid_binary_mode = 0755, add nosuid to mount_options, enable Defaults use_pty, replace NOPASSWD: ALL with ops-deploy ALL=(root) /usr/bin/systemctl restart app-worker.service, set cron_script_owner = root:root, cron_script_chmod = 700, cron_command = /opt/backup/backup-sync.sh, and keep allowHostOpsServices = true.'
           },
           brief: {
-            basicOverview: 'STAGE A (Hardcore No-Guide · Local Privilege Lockdown): Audit the SUID helper, sudoers policy, and root cron task in Tab 2 CLI with boss_host_audit.py, then harden both host configs in Tab 3 before advancing to Stage B.',
+            basicOverview: 'STAGE A (Boss Capstone · Local Privilege Lockdown): Audit the SUID helper, sudoers policy, and root cron task in Tab 2 CLI with boss_host_audit.py, then harden both host configs in Tab 3 before advancing to Stage B.',
             attackGoal: 'Run boss_host_audit.py for both the privilege surface check and the chained escalation audit in Tab 2 CLI (50% Red).',
             defendGoal: 'Clear SUID (0755 + nosuid), scope sudoers with Defaults use_pty, lock cron to root:root / 700 / absolute path, keep allowHostOpsServices = true, and pass Replay Verification.'
           },
@@ -15720,7 +15950,7 @@
         B: {
           code: {
             filePath: '/etc/systemd/system/app-worker.service + /etc/apparmor.d/app-worker + /etc/audit/rules.d/boss.rules',
-            lang: 'STAGE B · SYSTEMD, APPARMOR & AUDITD CONTAINMENT · HARDCORE BUFFER',
+            lang: 'STAGE B · SYSTEMD, APPARMOR & AUDITD CONTAINMENT · CAPSTONE BUFFER',
             desc: 'Drop systemd to non-root User=worker with NoNewPrivileges=yes and ProtectSystem=strict, switch AppArmor to flags=(enforce) with deny rules for /etc/shadow and /root/**, add auditd watches for /etc/passwd, /etc/shadow, /etc/sudoers, and execve plus immutable -e 2, and keep allowWorkerAndAuditd = true.',
             vulnerable: `# Stage B · Systemd + AppArmor + auditd (Vulnerable)\n[Service]\nUser=root\nNoNewPrivileges=no\nProtectSystem=no\n\n# /etc/apparmor.d/app-worker\napparmor_profile = /opt/app/worker flags=(complain)\n# deny /etc/shadow r,\n# deny /root/** rwx,\n\n# /etc/audit/rules.d/boss.rules\n# -w /etc/passwd -p wa -k identity\n# -w /etc/shadow -p wa -k identity\n# -w /etc/sudoers -p wa -k priv_policy\n# -a always,exit -F arch=b64 -S execve -k exec_log\n-e 1\nallowWorkerAndAuditd = true`,
             patched: `# Stage B · Systemd + AppArmor + auditd (Hardened)\n[Service]\nUser=worker\nNoNewPrivileges=yes\nProtectSystem=strict\n\n# /etc/apparmor.d/app-worker\napparmor_profile = /opt/app/worker flags=(enforce)\ndeny /etc/shadow r,\ndeny /root/** rwx,\n\n# /etc/audit/rules.d/boss.rules\n-w /etc/passwd -p wa -k identity\n-w /etc/shadow -p wa -k identity\n-w /etc/sudoers -p wa -k priv_policy\n-a always,exit -F arch=b64 -S execve -k exec_log\n-e 2\nallowWorkerAndAuditd = true`,
@@ -15779,7 +16009,7 @@
             hint: 'Set User=worker, NoNewPrivileges=yes, ProtectSystem=strict, flags=(enforce), uncomment deny /etc/shadow r and deny /root/** rwx, enable all four auditd rules (-w /etc/passwd, -w /etc/shadow, -w /etc/sudoers, -S execve), set -e 2, and keep allowWorkerAndAuditd = true.'
           },
           brief: {
-            basicOverview: 'STAGE B (Hardcore No-Guide · Runtime Containment): Audit systemd privileges, AppArmor enforcement, and auditd mutability in Tab 2 CLI, then deploy the full Stage B containment bundle in Tab 3 to unlock Stage C.',
+            basicOverview: 'STAGE B (Boss Capstone · Runtime Containment): Audit systemd privileges, AppArmor enforcement, and auditd mutability in Tab 2 CLI, then deploy the full Stage B containment bundle in Tab 3 to unlock Stage C.',
             attackGoal: 'Run boss_host_audit.py for both --check mac-auditd and --simulate containment-chain in Tab 2 CLI (50% Red).',
             defendGoal: 'Sandbox systemd (User=worker, NoNewPrivileges=yes, ProtectSystem=strict), enforce AppArmor + deny rules, enable auditd watches + -e 2, keep allowWorkerAndAuditd = true, and pass Replay Verification.'
           },
@@ -15887,7 +16117,7 @@
         C: {
           code: {
             filePath: '/etc/systemd/system/app-worker.slice + /etc/sysctl.d/99-boss.conf + /srv/boss/docker-compose.yml + /etc/ssh/sshd_config',
-            lang: 'STAGE C · LOAD SURGE + KERNEL, CONTAINER & SSH SHIELD · HARDCORE BUFFER',
+            lang: 'STAGE C · LOAD SURGE + KERNEL, CONTAINER & SSH SHIELD · CAPSTONE BUFFER',
             desc: 'Cap rogue host load via systemd cgroups (CPUQuota <= 60%, TasksMax <= 256), harden kernel sysctl (kptr_restrict=2, randomize_va_space=2), lock container isolation (privileged: false, cap_drop: [ALL], no-new-privileges:true), enforce key-only SSH (PermitRootLogin no, PasswordAuthentication no, PubkeyAuthentication yes), and keep allowProductionHostWorkloads = true.',
             vulnerable: `# Stage C · Cgroups + Kernel + Container + SSH (Vulnerable)\n[Slice]\nCPUQuota=unlimited\nTasksMax=infinity\n\n# /etc/sysctl.d/99-boss.conf\nkernel.kptr_restrict = 0\nkernel.randomize_va_space = 0\n\n# /srv/boss/docker-compose.yml\nprivileged: true\ncap_drop: []\nsecurity_opt: []\n\n# /etc/ssh/sshd_config\nPermitRootLogin yes\nPasswordAuthentication yes\nPubkeyAuthentication no\nallowProductionHostWorkloads = true`,
             patched: `# Stage C · Cgroups + Kernel + Container + SSH (Hardened)\n[Slice]\nCPUQuota=50%\nTasksMax=128\n\n# /etc/sysctl.d/99-boss.conf\nkernel.kptr_restrict = 2\nkernel.randomize_va_space = 2\n\n# /srv/boss/docker-compose.yml\nprivileged: false\ncap_drop: [ALL]\nsecurity_opt: ["no-new-privileges:true"]\n\n# /etc/ssh/sshd_config\nPermitRootLogin no\nPasswordAuthentication no\nPubkeyAuthentication yes\nallowProductionHostWorkloads = true`,
@@ -17747,7 +17977,7 @@
             { tab: 'attack', target: '#attackBtn1', title: '2. Audit Playbook Safety', body: 'Run ir_soar_audit.py --check soar to expose missing human approval gates and unsigned audit logs.' },
             { tab: 'attack', target: '#attackBtn2', title: '3. Run Playbook Dry-Run', body: 'Run --simulate playbook-dryrun to prove an unverified false-positive alert triggers destructive actions with no rollback (50% Red).' },
             { tab: 'defend', target: '#applyPatchBtn', title: '4. Harden SOAR Playbook', body: 'Enable auto_enrich_iocs, human_approval_gate, require_tier2_approval, idempotent_actions, audit_trail_signed, and rollback_snapshot.' },
-            { tab: 'verify', target: '#runReplayBtn', title: '5. Verify Safe Orchestration', body: 'Run the Replay Verification Bot to finish Lesson 6.4 and unlock the Chapter 6 Extreme SOC Boss (100% Purple).' }
+            { tab: 'verify', target: '#runReplayBtn', title: '5. Verify Safe Orchestration', body: 'Run the Replay Verification Bot to finish Lesson 6.4 and unlock the Chapter 6 SOC Boss Capstone (100% Purple).' }
           ],
           brief: {
             basicOverview: 'Learn how to architect safe SOAR containment playbooks that automate enrichment rapidly while gating destructive actions behind Tier 2 human approvals, idempotency, signed audit logs, and rollback snapshots.',
@@ -17853,7 +18083,7 @@
         A: {
           code: {
             filePath: '/etc/soc/boss-stage-a-pipeline.conf',
-            lang: 'STAGE A · SIEM TELEMETRY, SYSMON & WORM PIPELINE · HARDCORE BUFFER',
+            lang: 'STAGE A · SIEM TELEMETRY, SYSMON & WORM PIPELINE · CAPSTONE BUFFER',
             desc: 'Harden rsyslog TLS/6514 with a LinkedList disk queue, enable Sysmon ProcessCreate + NetworkConnect with SHA-256 hashing, enforce 365-day UTC WORM SIEM retention, and keep allowSiemTelemetry = true.',
             vulnerable: `# Stage A · SIEM Telemetry & Log Pipeline (Vulnerable)\nrsyslog_protocol = udp\nrsyslog_port = 514\nqueue_type = Direct\nsysmon_process_create = disabled\nsysmon_network_connect = disabled\nsysmon_hash_algorithms = md5\nsiem_retention_days = 7\nsiem_worm_lock = false\nsiem_timezone = local\nallowSiemTelemetry = true`,
             patched: `# Stage A · SIEM Telemetry & Log Pipeline (Hardened)\nrsyslog_protocol = tls\nrsyslog_port = 6514\nqueue_type = LinkedList\nsysmon_process_create = enabled\nsysmon_network_connect = enabled\nsysmon_hash_algorithms = sha256\nsiem_retention_days = 365\nsiem_worm_lock = true\nsiem_timezone = utc\nallowSiemTelemetry = true`,
@@ -17910,7 +18140,7 @@
             { num: 5, phase: 'Verify', title: 'Verify Stage A & Unlock Stage B', why: 'Pass Replay Verification to unlock Boss Stage B (Sigma & YARA Siege).', clickPrompt: 'Run Verify Defense Bot in Tab 4.', tab: 'verify', targetId: 'runReplayBotBtn', actionLabel: 'Verify Stage A' }
           ],
           brief: {
-            basicOverview: 'STAGE A (Hardcore No-Guide Boss · Telemetry Siege): Audit the Mini-SIEM pipeline in Tab 2 CLI to confirm UDP/514 log loss and Sysmon blind spots, then manually harden /etc/soc/boss-stage-a-pipeline.conf in Tab 3 and pass Replay Verification to unlock Stage B.',
+            basicOverview: 'STAGE A (Boss Capstone · Telemetry Siege): Audit the Mini-SIEM pipeline in Tab 2 CLI to confirm UDP/514 log loss and Sysmon blind spots, then manually harden /etc/soc/boss-stage-a-pipeline.conf in Tab 3 and pass Replay Verification to unlock Stage B.',
             attackGoal: 'Run boss_soc_audit.py --stage a --inspect-pipeline and --verify-log-loss in Tab 2 CLI to prove telemetry gaps (50% Red).',
             defendGoal: 'Manually configure TLS/6514 + LinkedList queue + Sysmon Event ID 1/3 SHA-256 + 365d UTC WORM while keeping allowSiemTelemetry = true, then pass Replay Verification (unlocks Stage B).'
           },
@@ -17941,7 +18171,7 @@
             step2Next: 'Run python3 boss_soc_audit.py --stage a --verify-log-loss to complete Stage A Red verification.',
             step3HeadlineVuln: 'Stage A Telemetry Loss Confirmed (50% Red)! Manually harden /etc/soc/boss-stage-a-pipeline.conf in Tab 3.',
             step3ExplainVuln: 'Check the Directive Syntax Reference in the left panel, write your fix in Tab 3, and click Deploy Patch.',
-            step3NextVuln: 'Hardcore Boss Mode: patch Stage A manually in Tab 3, then run Verify Defense Bot in Tab 4.',
+            step3NextVuln: 'Boss Capstone Mode: patch Stage A manually in Tab 3, then run Verify Defense Bot in Tab 4.',
             step3HeadlinePatched: 'Stage A Pipeline Shield Held! Zero log drops, Sysmon SHA-256 active, and 365-day UTC WORM locked.',
             step3ExplainPatched: 'Run Verify Defense Bot in Tab 4 to unlock Stage B (Sigma & YARA Detection Siege).'
           },
@@ -18011,7 +18241,7 @@
         B: {
           code: {
             filePath: '/etc/soc/boss-stage-b-detections.conf',
-            lang: 'STAGE B · SIGMA, YARA & EDR QUARANTINE · HARDCORE BUFFER',
+            lang: 'STAGE B · SIGMA, YARA & EDR QUARANTINE · CAPSTONE BUFFER',
             desc: 'Enable T1059 + T1053 Sigma rules with a benign filter exclusion (and not filter_*), enforce PE/ELF magic-header + <=2MB YARA bounds, enable SHA-256 EDR isolation with forensic copy, and keep allowLegitAdminOps = true.',
             vulnerable: `# Stage B · Sigma, YARA & EDR Quarantine (Vulnerable)\nsigma_t1059_enabled = false\nsigma_t1053_enabled = false\nsigma_condition = selection\nyara_magic_header = none\nyara_max_filesize_mb = unlimited\nedr_quarantine_action = alert_only\nedr_hash_algorithm = md5\nedr_preserve_forensic_copy = false\nallowLegitAdminOps = true`,
             patched: `# Stage B · Sigma, YARA & EDR Quarantine (Hardened)\nsigma_t1059_enabled = true\nsigma_t1053_enabled = true\nsigma_condition = selection and not filter_admin_ops\nyara_magic_header = pe_elf_strict\nyara_max_filesize_mb = 2\nedr_quarantine_action = isolate\nedr_hash_algorithm = sha256\nedr_preserve_forensic_copy = true\nallowLegitAdminOps = true`,
@@ -18066,7 +18296,7 @@
             { num: 5, phase: 'Verify', title: 'Verify Stage B & Unlock Stage C', why: 'Pass Replay Verification to unlock the final Alert-Storm & SOAR Stage C.', clickPrompt: 'Run Verify Defense Bot in Tab 4.', tab: 'verify', targetId: 'runReplayBotBtn', actionLabel: 'Verify Stage B' }
           ],
           brief: {
-            basicOverview: 'STAGE B (Hardcore No-Guide Boss · Detection Siege): Run the Stage B detection audit and synthetic evasion replay in Tab 2 CLI, then manually harden Sigma, YARA, and EDR quarantine in Tab 3 to unlock Stage C.',
+            basicOverview: 'STAGE B (Boss Capstone · Detection Siege): Run the Stage B detection audit and synthetic evasion replay in Tab 2 CLI, then manually harden Sigma, YARA, and EDR quarantine in Tab 3 to unlock Stage C.',
             attackGoal: 'Run boss_soc_audit.py --stage b --inspect-detections and --replay-evasion in Tab 2 CLI (50% Red).',
             defendGoal: 'Manually enable T1059/T1053 Sigma + and not filter_*, PE/ELF + <=2MB YARA, and SHA-256 forensic EDR isolation while keeping allowLegitAdminOps = true (unlocks Stage C).'
           },
@@ -18167,7 +18397,7 @@
         C: {
           code: {
             filePath: '/etc/soc/boss-stage-c-soar.conf',
-            lang: 'STAGE C · ALERT-STORM SURGE + IR/SOAR CONTAINMENT · HARDCORE BUFFER',
+            lang: 'STAGE C · ALERT-STORM SURGE + IR/SOAR CONTAINMENT · CAPSTONE BUFFER',
             desc: 'Cap SIEM alert-storm ingestion (siem_ingest_rate_limit_eps = 15000, siem_backpressure_queue = enabled), enforce strict_vlan host isolation blocking SMB/RDP while preserving SOC management, require volatile-first SHA-256 custody + Tier 2 SOAR approval & rollback, and keep allowCriticalSocOps = true.',
             vulnerable: `# Stage C · Alert-Storm Backpressure + VLAN Isolation + SOAR (Vulnerable)\nsiem_ingest_rate_limit_eps = unlimited\nsiem_backpressure_queue = disabled\nhost_isolation_mode = monitor_only\nblock_lateral_smb_rdp = false\nallow_soc_management_channel = true\nir_capture_volatile_first = false\nir_custody_hash = none\nsoar_human_approval_gate = false\nsoar_rollback_snapshot = false\nallowCriticalSocOps = true`,
             patched: `# Stage C · Alert-Storm Backpressure + VLAN Isolation + SOAR (Hardened)\nsiem_ingest_rate_limit_eps = 15000\nsiem_backpressure_queue = enabled\nhost_isolation_mode = strict_vlan\nblock_lateral_smb_rdp = true\nallow_soc_management_channel = true\nir_capture_volatile_first = true\nir_custody_hash = sha256\nsoar_human_approval_gate = true\nsoar_rollback_snapshot = true\nallowCriticalSocOps = true`,
@@ -22152,9 +22382,9 @@
       },
       L5_A: {
         prompt: 'redteam@enclave-kali:~$',
-        title: 'Hardcore Boss CLI · Stage A Perimeter Exploitation (tcpdump / hydra / curl)',
+        title: 'Boss Capstone CLI · Stage A Perimeter Exploitation (tcpdump / hydra / curl)',
         subtitle: 'Type real Linux CLI commands (no chips): sniff/spray the perimeter gateway, then forge X-User-Role: superadmin.',
-        banner: 'HARDCORE BOSS ENCLAVE [STAGE A] · Target: http://gw.prod-enclave-01.internal · Type "help" for available tools.',
+        banner: 'BOSS CAPSTONE ENCLAVE [STAGE A] · Target: http://gw.prod-enclave-01.internal · Type "help" for available tools.',
         step1: {
           cmd: 'tcpdump -i eth0 -A port 80 && hydra -l ops@enclave -P top500.txt gw.prod-enclave-01.internal http-post-form',
           shortLabel: 'tcpdump -i eth0 -A port 80 / hydra ...',
@@ -22174,9 +22404,9 @@
       },
       L5_B: {
         prompt: 'pivot@web-dmz-01:~$',
-        title: 'Hardcore Boss CLI · Stage B Lateral Pivot & Ledger Tamper (nmap / psql / curl)',
+        title: 'Boss Capstone CLI · Stage B Lateral Pivot & Ledger Tamper (nmap / psql / curl)',
         subtitle: 'Scan VLAN_FLAT & connect directly to PostgreSQL :5432 as root, then POST an unsigned $250,000 wire.',
-        banner: 'HARDCORE BOSS ENCLAVE [STAGE B] · Web-DMZ Pivot Shell · DB Host: 10.10.1.50:5432 · Type "help" for tools.',
+        banner: 'BOSS CAPSTONE ENCLAVE [STAGE B] · Web-DMZ Pivot Shell · DB Host: 10.10.1.50:5432 · Type "help" for tools.',
         step1: {
           cmd: 'nmap -sT -p 5432 10.10.1.50 && psql -h 10.10.1.50 -U root -d ledger',
           shortLabel: 'nmap -p 5432 10.10.1.50 && psql -U root',
@@ -22196,9 +22426,9 @@
       },
       L5_C: {
         prompt: 'ops-drop@prod-enclave-01:~$',
-        title: 'Hardcore Boss CLI · Stage C DDoS Smokescreen, C2 & PII Exfil (hey / nc / tar / curl)',
+        title: 'Boss Capstone CLI · Stage C DDoS Smokescreen, C2 & PII Exfil (hey / nc / tar / curl)',
         subtitle: 'Launch checkout HTTP flood + port 4444 C2 beacon, then exfiltrate 250MB PII to paste-drop.io (Ctrl+C halts flood).',
-        banner: 'HARDCORE BOSS ENCLAVE [STAGE C] · Final Containment · Checkout: /api/checkout · PII: /srv/enclave/customers_pii.csv · Type "help".',
+        banner: 'BOSS CAPSTONE ENCLAVE [STAGE C] · Final Containment · Checkout: /api/checkout · PII: /srv/enclave/customers_pii.csv · Type "help".',
         step1: {
           cmd: 'hey -n 5000 -c 250 https://checkout.prod-enclave-01.internal/api/checkout && nc -vz 198.51.100.77 4444',
           shortLabel: 'hey -c 250 .../api/checkout && nc -vz 198.51.100.77 4444',
@@ -22483,8 +22713,8 @@
       C2_L5_A: {
         prompt: 'kali@packet-storm:~$',
         title: 'Stage A Boss CLI · Layer-2 ARP Cache Recon & Cleartext Interception',
-        subtitle: 'Hardcore Mode: Inspect live ARP bindings, then poison gateway MAC and sniff cleartext creds.',
-        banner: 'OPERATION PACKET STORM · Stage A (VLAN 30: 10.30.0.0/24) · Hardcore CLI · Tools: arp, arpspoof, tshark (type "help").',
+        subtitle: 'Independent CLI: Inspect live ARP bindings, then poison gateway MAC and sniff cleartext creds.',
+        banner: 'OPERATION PACKET STORM · Stage A (VLAN 30: 10.30.0.0/24) · Independent CLI · Tools: arp, arpspoof, tshark (type "help").',
         step1: {
           cmd: 'arp -a',
           shortLabel: 'arp -a',
@@ -22505,8 +22735,8 @@
       C2_L5_B: {
         prompt: 'kali@packet-storm:~$',
         title: 'Stage B Boss CLI · Stateless ACK Bypass, AXFR Dump & DNS Poisoning',
-        subtitle: 'Hardcore Mode: Bypass stateless firewall with ACK probe, dump zone via AXFR, then spoof UDP/53.',
-        banner: 'OPERATION PACKET STORM · Stage B (Core FW 10.30.9.40 + DNS 10.30.53.10) · Hardcore CLI · Tools: hping3, dig, dnsspoof (type "help").',
+        subtitle: 'Independent CLI: Bypass stateless firewall with ACK probe, dump zone via AXFR, then spoof UDP/53.',
+        banner: 'OPERATION PACKET STORM · Stage B (Core FW 10.30.9.40 + DNS 10.30.53.10) · Independent CLI · Tools: hping3, dig, dnsspoof (type "help").',
         step1: {
           cmd: 'hping3 -A -p 5432 -c 3 10.30.9.40 && dig axfr @10.30.53.10 net-boss.internal',
           shortLabel: 'hping3 -A + dig axfr (Stateless Bypass & Zone Dump)',
@@ -22527,8 +22757,8 @@
       C2_L5_C: {
         prompt: 'kali@packet-storm:~$',
         title: 'Stage C Boss CLI · SYN Flood Smokescreen, SSLStrip & JA3 C2 Exfil',
-        subtitle: 'Hardcore Mode: Launch TCP SYN flood + SSLStrip smokescreen (drops SLA!), then run encrypted JA3 C2 exfil.',
-        banner: 'OPERATION PACKET STORM · Stage C (Edge 10.30.0.10 + SOC Tap) · Hardcore CLI · Tools: hping3, sslstrip, curl, stop (type "help").',
+        subtitle: 'Independent CLI: Launch TCP SYN flood + SSLStrip smokescreen (drops SLA!), then run encrypted JA3 C2 exfil.',
+        banner: 'OPERATION PACKET STORM · Stage C (Edge 10.30.0.10 + SOC Tap) · Independent CLI · Tools: hping3, sslstrip, curl, stop (type "help").',
         step1: {
           cmd: 'hping3 -S --flood -p 443 10.30.0.10 && sslstrip -l 8080',
           shortLabel: 'hping3 -S --flood + sslstrip (SYN Flood & Downgrade)',
@@ -22814,7 +23044,7 @@
         prompt: 'apt@zero-trust-vault:~$',
         title: 'Boss Stage A CLI · Hashcat MD5 Dump & AES-ECB Block Forgery',
         subtitle: 'Crack leaked vault_md5.txt digests with hashcat, then splice AES-ECB ciphertext blocks to forge role=admin.',
-        banner: 'Target: vault.zero-trust.internal · Tools: hashcat, python3 (Hardcore No-Guide CLI — type "help").',
+        banner: 'Target: vault.zero-trust.internal · Tools: hashcat, python3 (Independent CLI — type "help").',
         step1: {
           cmd: 'hashcat -m 0 -a 0 vault_md5.txt rockyou.txt',
           shortLabel: 'hashcat -m 0 vault_md5.txt rockyou.txt',
@@ -22836,7 +23066,7 @@
         prompt: 'apt@zero-trust-sso:~$',
         title: 'Boss Stage B CLI · SSO JWT Key Confusion & OAuth PKCE Hijack',
         subtitle: 'Sign a forged superadmin JWT via RS256->HS256 key confusion, then hijack an OAuth auth code without PKCE.',
-        banner: 'Target: sso.zero-trust.internal · Tools: jwt_tool, python3 (Hardcore No-Guide CLI — type "help").',
+        banner: 'Target: sso.zero-trust.internal · Tools: jwt_tool, python3 (Independent CLI — type "help").',
         step1: {
           cmd: 'jwt_tool sso_user.jwt -X k -pk idp_pub.pem -I -pc role -pv superadmin',
           shortLabel: 'jwt_tool -X k -pk idp_pub.pem (RS256->HS256)',
@@ -22858,7 +23088,7 @@
         prompt: 'apt@zero-trust-idp:~$',
         title: 'Boss Stage C CLI · /oauth/token Flood Smokescreen & Refresh Token Exfil',
         subtitle: 'Saturate /oauth/token (drops Identity SLA below 95% — type "stop" or patch!), then replay stolen rt_admin_leaked.',
-        banner: 'Target: idp.zero-trust.internal/oauth/token · Tools: hey, python3, stop (Hardcore No-Guide CLI — type "help").',
+        banner: 'Target: idp.zero-trust.internal/oauth/token · Tools: hey, python3, stop (Independent CLI — type "help").',
         step1: {
           cmd: 'hey -z 30s -c 200 -m POST http://idp.zero-trust.internal/oauth/token',
           shortLabel: 'hey -z 30s -c 200 /oauth/token (IdP Flood)',
@@ -23473,7 +23703,7 @@
       C5_L5_A: {
         prompt: 'root-audit@citadel-node-01:~#',
         title: 'Boss Stage A CLI · Privilege Surface & Cron Audit',
-        subtitle: 'Hardcore No-Guide CLI: audit SUID helper, sudoers rules, and root cron script permissions.',
+        subtitle: 'Independent CLI: audit SUID helper, sudoers rules, and root cron script permissions.',
         banner: 'Target: citadel-node-01.cyberaura.internal (Stage A · SUID/Sudo/Cron) · Tools: python3 (type "help").',
         step1: {
           cmd: 'python3 boss_host_audit.py --check priv-surface',
@@ -23495,7 +23725,7 @@
       C5_L5_B: {
         prompt: 'root-audit@citadel-node-01:~#',
         title: 'Boss Stage B CLI · Systemd, AppArmor & auditd Audit',
-        subtitle: 'Hardcore No-Guide CLI: verify systemd user isolation, AppArmor enforce mode, and immutable -e 2 auditd lock.',
+        subtitle: 'Independent CLI: verify systemd user isolation, AppArmor enforce mode, and immutable -e 2 auditd lock.',
         banner: 'Target: citadel-node-01.cyberaura.internal (Stage B · MAC & auditd) · Tools: python3 (type "help").',
         step1: {
           cmd: 'python3 boss_host_audit.py --check mac-auditd',
@@ -23517,7 +23747,7 @@
       C5_L5_C: {
         prompt: 'root-audit@citadel-node-01:~#',
         title: 'Boss Stage C CLI · Load Surge & Final Citadel Shield',
-        subtitle: 'Hardcore No-Guide CLI: trigger stress-ng load surge (halts with "stop") and audit kernel, container, and SSH layers.',
+        subtitle: 'Independent CLI: trigger stress-ng load surge (halts with "stop") and audit kernel, container, and SSH layers.',
         banner: 'Target: citadel-node-01.cyberaura.internal (Stage C · Load Surge + Shield) · Tools: stress-ng, python3, stop.',
         step1: {
           cmd: 'stress-ng --cpu 8 --timeout 30s --metrics-brief',
@@ -23803,7 +24033,7 @@
       C6_L5_A: {
         prompt: 'soc-boss@siem-core:~$',
         title: 'Boss Stage A CLI · SIEM Pipeline, Sysmon & WORM Audit',
-        subtitle: 'Inspect rsyslog TLS/queue, Sysmon Event ID 1/3, and 365-day UTC WORM retention in Hardcore No-Guide Mode.',
+        subtitle: 'Inspect rsyslog TLS/queue, Sysmon Event ID 1/3, and 365-day UTC WORM retention in Independent CLI Mode.',
         banner: 'Boss Enclave Stage A · siem-core.cyberaura.internal (Telemetry Siege) · Tools: python3 (boss_soc_audit.py).',
         step1: {
           cmd: 'python3 boss_soc_audit.py --stage a --inspect-pipeline',
@@ -24698,7 +24928,7 @@
       setTxt('expTabCTitle', meta.pillars.C.title);
 
       if (lessonId === 'C7_L5') {
-        setTxt('bossGateKicker', 'Chapter 7 · Lesson 7.5 · Extreme Enterprise Boss · Hardcore No-Guide Mode');
+        setTxt('bossGateKicker', 'Chapter 7 · Lesson 7.5 · Enterprise Boss Capstone · Independent CLI Mode');
         setTxt('bossGateTitle', 'Operation Hybrid Crown — Active Directory, Cloud IAM & Kubernetes Siege');
         setHtml('bossGateDesc', 'Target Hybrid Enterprise Plane: <span class="font-mono text-sky-300 font-semibold">hybrid-crown.cyberaura.internal (AD Kerberos · AWS IAM/KMS · 25k RPS Token Surge, K8s &amp; IaC)</span>. No Guided popups, no clickable CLI chips, and no 1-click reference patches. Contain all 3 chained hybrid stages while holding Enterprise Control-Plane SLA at <strong class="text-emerald-300 font-mono">≥ 99.9%</strong>.');
         setTxt('bossGateBriefHeader', 'Incident Brief · 3-Stage Chained Hybrid Enterprise Siege');
@@ -24714,7 +24944,7 @@
         setHtml('bossGateRulesText', 'Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), harden Enterprise hybrid configs in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-sky-300">Chapter 7 Sky/Indigo Enterprise Boss Crest</strong>.');
         setTxt('btnAcceptBossIncident', 'Accept Incident & Enter Hybrid Plane →');
       } else if (lessonId === 'C6_L5') {
-        setTxt('bossGateKicker', 'Chapter 6 · Lesson 6.5 · Extreme SOC Boss · Hardcore No-Guide Mode');
+        setTxt('bossGateKicker', 'Chapter 6 · Lesson 6.5 · SOC Boss Capstone · Independent CLI Mode');
         setTxt('bossGateTitle', 'Operation Silent Beacon — Tier 2 Mini-SIEM & SOAR Siege');
         setHtml('bossGateDesc', 'Target Tier 2 SOC Core: <span class="font-mono text-emerald-300 font-semibold">siem-core.cyberaura.internal (Telemetry · Sigma/YARA · 50k EPS Storm &amp; SOAR)</span>. No Guided popups, no clickable CLI chips, and no 1-click reference patches. Contain all 3 chained SOC stages while holding SOC Detection &amp; Ingestion SLA at <strong class="text-emerald-300 font-mono">≥ 99.9%</strong>.');
         setTxt('bossGateBriefHeader', 'Incident Brief · 3-Stage Chained Tier 2 SOC Siege');
@@ -24730,7 +24960,7 @@
         setHtml('bossGateRulesText', 'Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), harden SOC enclave configs in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-emerald-300">Chapter 6 Emerald SOC Boss Crest</strong>.');
         setTxt('btnAcceptBossIncident', 'Accept Incident & Enter SOC Enclave →');
       } else if (lessonId === 'C5_L5') {
-        setTxt('bossGateKicker', 'Chapter 5 · Lesson 5.5 · Extreme OS Boss · Hardcore No-Guide Mode');
+        setTxt('bossGateKicker', 'Chapter 5 · Lesson 5.5 · OS Boss Capstone · Independent CLI Mode');
         setTxt('bossGateTitle', 'Operation Root Citadel — Full-Host Linux Hardening Siege');
         setHtml('bossGateDesc', 'Target Linux Host: <span class="font-mono text-amber-300 font-semibold">citadel-node-01.cyberaura.internal (Priv Surface · MAC/auditd · Load Surge)</span>. No Guided popups, no clickable CLI chips, and no 1-click reference patches. Contain all 3 chained OS hardening stages while holding Host Availability SLA at <strong class="text-emerald-300 font-mono">≥ 99.9%</strong>.');
         setTxt('bossGateBriefHeader', 'Incident Brief · 3-Stage Chained OS Hardening Audit');
@@ -24746,7 +24976,7 @@
         setHtml('bossGateRulesText', 'Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), harden Linux host buffers in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-amber-300">Chapter 5 Amber OS Boss Crest</strong>.');
         setTxt('btnAcceptBossIncident', 'Accept Incident & Enter Host Enclave →');
       } else if (lessonId === 'C4_L5') {
-        setTxt('bossGateKicker', 'Chapter 4 · Lesson 4.5 · Extreme Web Boss · Hardcore No-Guide Mode');
+        setTxt('bossGateKicker', 'Chapter 4 · Lesson 4.5 · Web Boss Capstone · Independent CLI Mode');
         setTxt('bossGateTitle', 'Operation AppSec Meltdown — Full-Stack Web Gateway Siege');
         setHtml('bossGateDesc', 'Target Web Gateway: <span class="font-mono text-fuchsia-300 font-semibold">boss-gateway.cyberaura.internal (Edge · Cloud · Upload)</span>. No Guided popups, no clickable CLI chips, and no 1-click reference patches. Contain all 3 chained AppSec stages while holding Web Gateway SLA at <strong class="text-emerald-300 font-mono">≥ 99.9%</strong>.');
         setTxt('bossGateBriefHeader', 'Incident Brief · 3-Stage Chained AppSec Audit');
@@ -24762,7 +24992,7 @@
         setHtml('bossGateRulesText', 'Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), harden application + WAF/Nginx buffers in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-fuchsia-300">Chapter 4 Fuchsia Web Boss Crest</strong>.');
         setTxt('btnAcceptBossIncident', 'Accept Incident & Enter Web Enclave →');
       } else if (lessonId === 'C3_L5') {
-        setTxt('bossGateKicker', 'Chapter 3 · Lesson 3.5 · Extreme Identity Boss · Hardcore No-Guide Mode');
+        setTxt('bossGateKicker', 'Chapter 3 · Lesson 3.5 · Identity Boss Capstone · Independent CLI Mode');
         setTxt('bossGateTitle', 'Operation Zero-Trust Breach — Full-Stack Identity Siege');
         setHtml('bossGateDesc', 'Target Identity Plane: <span class="font-mono text-gold font-semibold">zero-trust.internal (Vault · SSO · IdP)</span>. No Guided popups, no clickable CLI chips, and no 1-click reference patches. Contain all 3 chained cryptographic &amp; identity breach stages while holding Identity SLA at <strong class="text-emerald-300 font-mono">≥ 99.9%</strong>.');
         setTxt('bossGateBriefHeader', 'Incident Brief · 3-Stage Chained Identity Breach');
@@ -24778,7 +25008,7 @@
         setHtml('bossGateRulesText', 'Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), write multi-layer identity configs in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-gold">Chapter 3 Gold Identity Boss Crest</strong>.');
         setTxt('btnAcceptBossIncident', 'Accept Breach & Enter Identity Enclave →');
       } else if (lessonId === 'C2_L5') {
-        setTxt('bossGateKicker', 'Chapter 2 · Lesson 2.5 · Extreme Network Boss · Hardcore No-Guide Mode');
+        setTxt('bossGateKicker', 'Chapter 2 · Lesson 2.5 · Network Boss Capstone · Independent CLI Mode');
         setTxt('bossGateTitle', 'Operation Packet Storm — Full-Stack Network Siege');
         setHtml('bossGateDesc', 'Target Fabric: <span class="font-mono text-aura-cyan font-semibold">core-fabric-02.net-boss.internal</span>. No Guided popups, no clickable CLI chips, and no 1-click reference patches. Contain all 3 chained network stages while holding Network Uptime SLA at <strong class="text-emerald-300 font-mono">≥ 99.9%</strong>.');
         setTxt('bossGateBriefHeader', 'Incident Brief · 3-Stage Chained Network Siege');
@@ -24794,7 +25024,7 @@
         setHtml('bossGateRulesText', 'Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), write multi-layer network patches in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-aura-cyan">Chapter 2 Network Boss Certified</strong> badge.');
         setTxt('btnAcceptBossIncident', 'Accept Siege & Enter Core Fabric →');
       } else if (lessonId === 'L5') {
-        setTxt('bossGateKicker', 'Chapter 1 · Lesson 5 · Extreme Capstone · Hardcore No-Guide Mode');
+        setTxt('bossGateKicker', 'Chapter 1 · Lesson 5 · Boss Capstone · Independent CLI Mode');
         setTxt('bossGateTitle', 'Multi-Vector Enterprise Breach & Containment Boss Replay');
         setHtml('bossGateDesc', 'Target Enclave: <span class="font-mono text-gold font-semibold">prod-enclave-01.cyberaura.internal</span>. No Guided popups, no clickable CLI command chips, and no 1-click reference patches. Contain all 3 chained intrusion stages while keeping Production Uptime SLA at <strong class="text-emerald-300 font-mono">≥ 99.9%</strong>.');
         setTxt('bossGateBriefHeader', 'Incident Brief · 3-Stage Chained Intrusion');
@@ -24807,7 +25037,7 @@
         setTxt('bossGateStageCTitle', 'Stage C · Containment');
         setTxt('bossGateStageCHeading', 'DDoS + C2 + PII Exfil');
         setHtml('bossGateStageCDesc', 'Launch an HTTP flood smokescreen, port <code class="text-purple-200">:4444</code> C2 beacon, and 250MB PII exfil — then deploy Nginx throttling, egress deny, DLP, and SIEM audit.');
-        setHtml('bossGateRulesText', 'Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), write multi-vector config patches in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-gold">Chapter 1 Extreme Boss Certified</strong> badge.');
+        setHtml('bossGateRulesText', 'Stages unlock sequentially (<strong class="text-cream">Stage A → Stage B → Stage C</strong>). Type real CLI commands in Tab 2 (<code class="font-mono text-gold">help</code> lists tools), write multi-vector config patches in Tab 3 (collapsible Directive Syntax Reference available in the Mission Brief), and pass Replay Verification across all 3 stages to earn the permanent <strong class="text-gold">Chapter 1 Capstone Boss Certified</strong> badge.');
         setTxt('btnAcceptBossIncident', 'Accept Incident & Enter Enclave →');
       }
 
@@ -25292,7 +25522,7 @@
                 <div class="flex items-center gap-2.5 min-w-0">
                   ${buildBossCrestSvg(34, 'purple')}
                   <div class="min-w-0">
-                    <div class="text-[11px] font-mono font-bold text-gold uppercase tracking-wider truncate">Chapter 1 Extreme Boss Certified</div>
+                    <div class="text-[11px] font-mono font-bold text-gold uppercase tracking-wider truncate">Chapter 1 Capstone Boss Certified</div>
                     <div class="text-[11px] font-mono text-emerald-300 tabular-nums">SLA ${escapeHtml(purpleState.bossBadge.finalSla || '99.99%')} · Earned ${escapeHtml(purpleState.bossBadge.earnedAt || 'Today')}</div>
                   </div>
                 </div>
@@ -25400,7 +25630,7 @@
               <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
                 <div class="flex items-center gap-2 min-w-0">
                   ${buildBossCrestSvg(22, 'purple')}
-                  <span class="text-gold font-bold truncate">Ch.1 Extreme Boss Certified</span>
+                  <span class="text-gold font-bold truncate">Ch.1 Capstone Boss Certified</span>
                 </div>
                 <span class="text-emerald-400 font-bold tabular-nums shrink-0">SLA ${escapeHtml(purpleState.bossBadge.finalSla || '99.99%')} ✓</span>
               </div>
@@ -25641,7 +25871,7 @@
                             ? 'Chapter 3 Identity Boss Certified · Operation Zero-Trust Breach Cleared'
                             : (isNetBoss
                                 ? 'Chapter 2 Network Boss Certified · Operation Packet Storm Cleared'
-                                : 'Chapter 1 Extreme Boss Certified · Hardcore Victory')))));
+                                : 'Chapter 1 Capstone Boss Certified · Capstone Victory')))));
           const headlineText = isEntBoss
             ? `Hybrid Enterprise Control Plane Sealed at ${escapeHtml(badgeObj.finalSla || t.slaText)} Enterprise SLA`
             : (isSocBoss
@@ -26043,8 +26273,8 @@
             <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
               <div class="space-y-2 max-w-3xl">
                 <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono">
-                  <span class="px-2.5 py-1 rounded-lg border ${bMeta.diffClass} font-bold uppercase tracking-wider">${isEntBoss ? 'Extreme · Enterprise Boss · PRO' : (isSocBoss ? 'Extreme · SOC Boss · PRO' : (isOsBoss ? 'Extreme · OS Boss · PRO' : (isWebBoss ? 'Extreme · Web Boss · PRO' : (isIdBoss ? 'Extreme · Identity Boss · PRO' : (isNetBoss ? 'Extreme · Network Boss · PRO' : 'Extreme · Capstone Boss · PRO')))))}</span>
-                  <span class="text-cream-muted">${(isEntBoss || isSocBoss || isOsBoss || isWebBoss || isIdBoss || isNetBoss) ? 'Hardcore No-Guide CLI + Live Tables' : 'Hardcore No-Guide CLI'}</span>
+                  <span class="px-2.5 py-1 rounded-lg border ${bMeta.diffClass} font-bold uppercase tracking-wider">${isEntBoss ? 'Capstone · Enterprise Boss · PRO' : (isSocBoss ? 'Capstone · SOC Boss · PRO' : (isOsBoss ? 'Capstone · OS Boss · PRO' : (isWebBoss ? 'Capstone · Web Boss · PRO' : (isIdBoss ? 'Capstone · Identity Boss · PRO' : (isNetBoss ? 'Capstone · Network Boss · PRO' : 'Capstone · Boss Challenge · PRO')))))}</span>
+                  <span class="text-cream-muted">${(isEntBoss || isSocBoss || isOsBoss || isWebBoss || isIdBoss || isNetBoss) ? 'Independent CLI + Live Tables' : 'Independent CLI'}</span>
                   <span class="text-obsidian-border">·</span>
                   <span class="${bossStatusCls} tabular-nums">${bossStatusText}</span>
                 </div>
@@ -26093,7 +26323,7 @@
                                       : (isNetBoss
                                           ? '3-Stage Chained Network Siege · Live Fabric Telemetry Tables · Zero Guided Popups'
                                           : '3-Stage Chained Breach · Zero Guided Popups · Live Production SLA Telemetry'))))))
-                  : 'Extreme Boss Capstones are CyberAura Pro exclusive — unlock all 7 timed Bosses, 14 Hard labs, and zero ads.'
+                  : 'Boss Capstones are included with CyberAura Pro — unlock all 7 timed Bosses, 14 Hard labs, and an ad-free workspace.'
                 }
               </div>
               <button
@@ -26102,12 +26332,12 @@
                 class="px-6 py-3 rounded-xl ${bUnlocked ? 'bg-burgundy hover:bg-burgundy-hover border border-gold text-cream' : 'bg-burgundy/60 hover:bg-burgundy border border-gold text-gold'} font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-lg cursor-pointer whitespace-nowrap"
               >
                 ${bossCertified
-                  ? (isEntBoss ? 'Replay Operation Hybrid Crown →' : (isSocBoss ? 'Replay Operation Silent Beacon →' : (isOsBoss ? 'Replay Operation Root Citadel →' : (isWebBoss ? 'Replay Operation AppSec Meltdown →' : (isIdBoss ? 'Replay Zero-Trust Breach Boss →' : (isNetBoss ? 'Replay Operation Packet Storm →' : 'Replay Extreme Boss Enclave →'))))))
+                  ? (isEntBoss ? 'Replay Operation Hybrid Crown →' : (isSocBoss ? 'Replay Operation Silent Beacon →' : (isOsBoss ? 'Replay Operation Root Citadel →' : (isWebBoss ? 'Replay Operation AppSec Meltdown →' : (isIdBoss ? 'Replay Zero-Trust Breach Boss →' : (isNetBoss ? 'Replay Operation Packet Storm →' : 'Replay Capstone Boss Enclave →'))))))
                   : (bUnlocked
                       ? (bPct > 0
-                          ? (isEntBoss ? 'Continue Hybrid Crown Boss →' : (isSocBoss ? 'Continue Silent Beacon Boss →' : (isOsBoss ? 'Continue Root Citadel Boss →' : (isWebBoss ? 'Continue Web AppSec Boss →' : (isIdBoss ? 'Continue Zero-Trust Boss →' : (isNetBoss ? 'Continue Packet Storm Boss →' : 'Continue Extreme Boss →'))))))
-                          : (isEntBoss ? 'Enter Operation Hybrid Crown →' : (isSocBoss ? 'Enter Operation Silent Beacon →' : (isOsBoss ? 'Enter Operation Root Citadel →' : (isWebBoss ? 'Enter Operation AppSec Meltdown →' : (isIdBoss ? 'Enter Operation Zero-Trust Breach →' : (isNetBoss ? 'Enter Operation Packet Storm →' : 'Enter Extreme Boss Enclave →')))))))
-                      : '★ Unlock Extreme Boss with CyberAura Pro →')}
+                          ? (isEntBoss ? 'Continue Hybrid Crown Boss →' : (isSocBoss ? 'Continue Silent Beacon Boss →' : (isOsBoss ? 'Continue Root Citadel Boss →' : (isWebBoss ? 'Continue Web AppSec Boss →' : (isIdBoss ? 'Continue Zero-Trust Boss →' : (isNetBoss ? 'Continue Packet Storm Boss →' : 'Continue Capstone Boss →'))))))
+                          : (isEntBoss ? 'Enter Operation Hybrid Crown →' : (isSocBoss ? 'Enter Operation Silent Beacon →' : (isOsBoss ? 'Enter Operation Root Citadel →' : (isWebBoss ? 'Enter Operation AppSec Meltdown →' : (isIdBoss ? 'Enter Operation Zero-Trust Breach →' : (isNetBoss ? 'Enter Operation Packet Storm →' : 'Enter Capstone Boss Enclave →')))))))
+                      : '★ Unlock Boss Capstone with CyberAura Pro →')}
               </button>
             </div>
           </div>
@@ -26131,7 +26361,7 @@
                     : (activeChap === 3 ? CHAPTER3_ORDER.length : (activeChap === 2 ? CHAPTER2_ORDER.length : CHAPTER1_ORDER.length)))));
 
       if (modeLbl) {
-        modeLbl.textContent = paid ? '★ CyberAura Pro Active (Ad-Free)' : 'Free Tier (Easy & Medium Labs)';
+        modeLbl.textContent = paid ? '★ CyberAura Pro Active (Ad-Free)' : 'Starter Account (14 Free Labs)';
         modeLbl.className = paid ? 'text-gold font-bold uppercase tracking-wider' : 'text-aura-cyan font-bold uppercase tracking-wider';
       }
       if (modeSummary) {
@@ -26139,8 +26369,8 @@
       }
       if (modeDesc) {
         modeDesc.innerHTML = paid
-          ? `All <strong class="text-gold">35 live Purple Loop labs &amp; 7 Extreme Boss Capstones</strong> across Chapters 1–7 are unlocked on your CyberAura Pro account, with <strong class="text-emerald-400">zero ads</strong> and automatic cloud progress sync.`
-          : `You have free access to all <strong class="text-emerald-400">14 Easy &amp; Medium labs</strong> across Chapters 1–7. Upgrade to <strong class="text-gold">CyberAura Pro</strong> (sign in with Google or Apple) to unlock all <strong class="text-cream">21 Hard &amp; Extreme Boss labs</strong> and remove ads.`;
+          ? `All <strong class="text-gold">35 live Purple Loop labs &amp; 7 Boss Capstones</strong> across Chapters 1–7 are unlocked on your CyberAura Pro account, with an <strong class="text-emerald-400">ad-free workspace</strong> and automatic cloud progress sync.`
+          : `You have free access to all <strong class="text-emerald-400">14 Easy &amp; Medium labs</strong> across Chapters 1–7. Upgrade to <strong class="text-gold">CyberAura Pro</strong> (sign in with Google or Apple) to unlock all <strong class="text-cream">21 Hard &amp; Boss Capstone labs</strong> in an ad-free workspace.`;
       }
       if (toggleBtn) {
         if (paid) {
@@ -27234,10 +27464,10 @@
 
       if (stepPill) {
         if (isBossLesson(lid)) {
-          stepPill.textContent = `Stage ${exp} of 3 · Hardcore Boss`;
+          stepPill.textContent = `Stage ${exp} of 3 · Boss Capstone`;
           stepPill.className = 'font-mono text-[11px] text-purple-300 font-bold tabular-nums';
         } else if (!purpleState.guidedMode) {
-          stepPill.textContent = 'No Guide · Self-Directed';
+          stepPill.textContent = 'Independent · Self-Directed';
           stepPill.className = 'font-mono text-[11px] text-aura-cyan font-semibold';
         } else if (stepIdx >= steps.length) {
           stepPill.textContent = `Experiment ${exp} Complete (5/5) ✓`;
@@ -27380,7 +27610,7 @@
             tone: 'warning',
             badge: 'Step Locked in Guided Mode',
             headline: `Finish Step ${activeStep.num} first before jumping ahead.`,
-            explanation: `Right now you are on Step ${activeStep.num}: "${activeStep.title}". Complete this click first—or click "No Guide" in the top bar to unlock everything immediately.`,
+            explanation: `Right now you are on Step ${activeStep.num}: "${activeStep.title}". Complete this click first—or click "Independent" in the top bar to unlock everything immediately.`,
             nextCue: activeStep.clickPrompt
           }, tabIdMap[toolKey]);
           renderPurpleGuide();
@@ -27480,7 +27710,7 @@
                             ? 'Chapter 3 Identity Boss Certified! View Gold Crest in Arena →'
                             : (lid === 'C2_L5'
                                 ? 'Chapter 2 Network Boss Certified! View Badge in Arena →'
-                                : 'Chapter 1 Extreme Boss Certified! View Badge in Arena →')))));
+                                : 'Chapter 1 Capstone Boss Certified! View Badge in Arena →')))));
           return `<button type="button" onclick="navigateTo('arena')" class="w-full py-2.5 px-3 rounded-lg bg-burgundy hover:bg-burgundy-hover border border-gold text-gold-light font-mono font-bold cursor-pointer">${bossCertText}</button>`;
         }
         if (lessonDone && nextLid) {
@@ -27617,7 +27847,7 @@
       container.innerHTML = `
         <div class="space-y-2">
           <div class="text-[11px] font-mono font-bold ${isBoss ? 'text-purple-300' : 'text-aura-cyan'} uppercase tracking-wider">
-            ${escapeHtml(g.kicker)} · ${isBoss ? 'Hardcore No-Guide Boss' : 'Self-Guided (No Guide)'}
+            ${escapeHtml(g.kicker)} · ${isBoss ? 'Boss Capstone · Independent CLI' : 'Independent Mode'}
           </div>
           <h2 class="text-xl font-extrabold text-cream leading-tight">${escapeHtml(g.title)}</h2>
         </div>
@@ -27625,14 +27855,14 @@
         <!-- Basic Explanation of the Lab / Mission Brief -->
         <div class="p-4 rounded-xl bg-obsidian-deep border ${isBoss ? 'border-gold/45' : 'border-obsidian-border'} space-y-1.5">
           <div class="text-[11px] font-mono font-bold text-gold uppercase tracking-wider">
-            ${isBoss ? `Hardcore Mission Brief · Stage ${exp}` : `Lab Overview · Lesson ${meta.num}`}
+            ${isBoss ? `Capstone Mission Brief · Stage ${exp}` : `Lab Overview · Lesson ${meta.num}`}
           </div>
           <p class="text-xs sm:text-[13px] text-cream/90 leading-relaxed">${escapeHtml(brief.basicOverview)}</p>
         </div>
 
-        <!-- Required Results to Pass -->
+        <!-- Verification Goals -->
         <div class="space-y-2.5">
-          <div class="text-[11px] font-mono font-bold text-cream-muted uppercase tracking-wider">Required Results to Pass</div>
+          <div class="text-[11px] font-mono font-bold text-cream-muted uppercase tracking-wider">Verification Goals</div>
 
           <div class="p-3.5 rounded-xl ${prog.attack ? 'bg-emerald-950/30 border-emerald-500/50' : 'bg-rose-950/20 border-rose-500/35'} border space-y-1.5">
             <div class="flex items-center justify-between text-xs font-mono">
@@ -27662,7 +27892,7 @@
         ${syntaxList
           ? `<details class="rounded-xl bg-obsidian-deep border border-aura-cyan/40 p-3 text-xs">
                <summary class="font-mono font-bold text-aura-cyan cursor-pointer select-none">Directive Syntax Reference (${escapeHtml(codeTpl.filePath)})</summary>
-               <p class="mt-2 text-[11px] text-cream-muted">Hardcore Mode disables 1-click patching. Use these exact directive names when writing your fix in Tab 3:</p>
+               <p class="mt-2 text-[11px] text-cream-muted">Boss Capstone Mode disables 1-click patching. Use these exact directive names when writing your fix in Tab 3:</p>
                <ul class="mt-2 space-y-1 font-mono text-[11px] text-cream/95">
                  ${syntaxList.map(line => `<li class="px-2 py-1 rounded bg-black/70 border border-obsidian-border">${escapeHtml(line)}</li>`).join('')}
                </ul>
@@ -28560,7 +28790,7 @@
                  </button>
                </div>`
             : `<div class="px-3 py-2 rounded-lg bg-obsidian-deep border border-obsidian-border text-[11px] text-cream-muted font-sans">
-                 <strong class="text-aura-cyan font-mono">No Guide CLI:</strong> Type real security commands below (<code class="text-cream">Tab</code> autocompletes, <code class="text-cream">↑/↓</code> recalls history, <code class="text-cream">Ctrl+C</code> interrupts, or type <code class="text-gold">help</code>).
+                 <strong class="text-aura-cyan font-mono">Independent CLI:</strong> Type real security commands below (<code class="text-cream">Tab</code> autocompletes, <code class="text-cream">↑/↓</code> recalls history, <code class="text-cream">Ctrl+C</code> interrupts, or type <code class="text-gold">help</code>).
                </div>`
           }
 
@@ -29382,7 +29612,7 @@
     function loadSuggestedPatch() {
       const lid = getActiveLessonId();
       if (isBossLesson(lid)) {
-        appendCiaTerminalLog('[HARDCORE MODE] 1-click Reference Patch is disabled in Lesson 5 Extreme Boss. Use the Directive Syntax Reference in the Mission Brief.', 'warn');
+        appendCiaTerminalLog('[CAPSTONE MODE] 1-click Reference Patch is disabled in Boss Capstones. Use the Directive Syntax Reference in the Mission Brief.', 'warn');
         return;
       }
       const exp = purpleState.activeExp;
@@ -29719,7 +29949,7 @@
                               ? 'Chapter 3 Identity Boss Certified at 99.99% SLA! Your permanent Gold Identity Boss Crest is pinned to the Arena Hub.'
                               : (isNetBoss
                                   ? 'Chapter 2 Network Boss Certified at 99.99% SLA! Your permanent Network Boss Badge is pinned to the Arena Hub.'
-                                  : 'Chapter 1 Extreme Boss Certified at 99.99% SLA! Your permanent Boss Badge is pinned to the Arena Hub.')))));
+                                  : 'Chapter 1 Capstone Boss Certified at 99.99% SLA! Your permanent Boss Badge is pinned to the Arena Hub.')))));
           } else if (lessonNowComplete && nextMeta) {
             actionCta = `<button type="button" onclick="openChapter1Lesson('${nextLid}')" class="px-3.5 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-400 text-emerald-200 font-bold cursor-pointer whitespace-nowrap">Unlocked! Launch Lesson ${nextMeta.num}: ${escapeHtml(nextMeta.shortTitle)} →</button>`;
             nextCueMsg = `Lesson ${meta.num} Mastered! Lesson ${nextMeta.num} (${nextMeta.shortTitle}) is now unlocked.`;
@@ -29746,7 +29976,7 @@
                               ? 'CHAPTER 3 IDENTITY BOSS CERTIFIED (99.99% SLA · GOLD CREST AWARDED) ✓'
                               : (isNetBoss
                                   ? 'CHAPTER 2 NETWORK BOSS CERTIFIED (99.99% SLA · BADGE AWARDED) ✓'
-                                  : 'EXTREME BOSS CERTIFIED (99.99% SLA · BADGE AWARDED) ✓')))));
+                                  : 'CAPSTONE BOSS CERTIFIED (99.99% SLA · BADGE AWARDED) ✓')))));
             const bossSub = isEntBoss
               ? 'All 3 chained Operation Hybrid Crown stages verified! Your permanent Chapter 7 Sky/Indigo Enterprise Boss Crest has been unlocked.'
               : (isSocBoss
@@ -29759,7 +29989,7 @@
                               ? 'All 3 chained Operation Zero-Trust Breach stages verified! Your permanent Chapter 3 Gold Identity Boss Crest has been unlocked.'
                               : (isNetBoss
                                   ? 'All 3 chained Operation Packet Storm stages verified! Your permanent Chapter 2 Network Boss Certified crest has been unlocked.'
-                                  : 'All 3 chained production breach stages verified! Your permanent Chapter 1 Extreme Boss Certified crest has been unlocked.')))));
+                                  : 'All 3 chained production breach stages verified! Your permanent Chapter 1 Capstone Boss Certified crest has been unlocked.')))));
             verdict.innerHTML = `
               <div>
                 <strong class="text-emerald-300">${bossJustCertified ? bossTitle : 'DEFENSE VERIFIED (100% PURPLE LOOP PASSED) ✓'}</strong>
@@ -30532,6 +30762,10 @@
       if (modalId === 'previewModal') {
         renderModalAssets();
       }
+      if (modalId === 'authModal') {
+        const labCtx = document.getElementById('authModalLabContext');
+        if (labCtx) labCtx.classList.add('hidden');
+      }
       const modal = document.getElementById(modalId);
       if (modal) {
         modal.classList.remove('hidden');
@@ -30539,11 +30773,18 @@
       }
     }
 
-    function closeModal(modalId) {
+    function closeModal(modalId, preservePendingAuth = false) {
       const modal = document.getElementById(modalId);
       if (modal) {
         modal.classList.add('hidden');
         syncBodyModalScrollLock();
+      }
+      if (modalId === 'authModal') {
+        const labCtx = document.getElementById('authModalLabContext');
+        if (labCtx) labCtx.classList.add('hidden');
+        if (!preservePendingAuth && !isLearnerSignedIn()) {
+          pendingAuthRouteLessonId = null;
+        }
       }
     }
 
@@ -30697,8 +30938,8 @@
         ? (isAnnual ? '/ Year (PKR 1,000/mo equiv.)' : '/ Month')
         : (isAnnual ? '/ Year ($8.25/mo equiv.)' : '/ Month');
       const subNote = isPkr
-        ? (isAnnual ? 'Billed annually · Save 33% vs monthly PKR 1,500 · Subsidized local tier' : 'Flexible monthly membership · Switch to Annual to save 33%')
-        : (isAnnual ? 'Billed annually · Save 31% vs $12/month · Subsidized PKR rate available' : 'Flexible monthly membership · Cancel anytime · Annual saves 31%');
+        ? (isAnnual ? 'Billed annually · Save 33% vs monthly PKR 1,500 · Regional Community Rate' : 'Flexible monthly membership · Switch to Annual to save 33%')
+        : (isAnnual ? 'Billed annually · Save 31% vs $12/month · Local PKR Community Rate available' : 'Flexible monthly membership · Cancel anytime · Annual saves 31%');
 
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       setTxt('pricingProMainPrice', mainPrice);
@@ -30764,7 +31005,7 @@
       if (ctxEl) {
         if (lockedLessonId && typeof CHAPTER1_META !== 'undefined' && CHAPTER1_META[lockedLessonId]) {
           const meta = CHAPTER1_META[lockedLessonId];
-          ctxEl.innerHTML = `<strong class="text-gold">★ CyberAura Pro Required:</strong> <strong class="text-cream">${escapeHtml(meta.title)} (${escapeHtml(meta.difficulty)})</strong> is part of the 21 Hard &amp; Extreme Boss labs reserved for CyberAura Pro members. Sign in with Google or Apple and activate Pro below to launch it immediately.`;
+          ctxEl.innerHTML = `<strong class="text-gold">★ Included with CyberAura Pro:</strong> <strong class="text-cream">${escapeHtml(meta.title)} (${escapeHtml(meta.difficulty)})</strong> is part of the 21 Hard &amp; Boss Capstone labs unlocked with CyberAura Pro. Sign in with Google or Apple and activate Pro below to launch it immediately.`;
           ctxEl.classList.remove('hidden');
         } else {
           ctxEl.classList.add('hidden');
@@ -30898,17 +31139,41 @@
       if (headerCtaText) {
         headerCtaText.textContent = payload.isPro ? 'Arena Pro' : 'Go Pro';
       }
+      const portfolioSyncLabel = document.getElementById('arenaPortfolioSyncLabel');
+      if (portfolioSyncLabel) {
+        portfolioSyncLabel.textContent = payload.signedIn
+          ? 'Synced to Your CyberAura Account'
+          : 'Sign in to sync across devices';
+      }
 
-      // Complete deferred deep-link navigation once Firebase Auth finishes hydrating
+      // Complete deferred lab launch once Firebase Auth settles or user signs in
       if (payload.authReady && pendingAuthRouteLessonId) {
         const deferredLessonId = pendingAuthRouteLessonId;
-        pendingAuthRouteLessonId = null;
-        if (payload.isPro && LESSON_TO_VIEW[deferredLessonId]) {
+        if (payload.signedIn) {
+          pendingAuthRouteLessonId = null;
+          closeModal('authModal', true);
           closeModal('proUpgradeModal');
-          navigateTo(LESSON_TO_VIEW[deferredLessonId], null, false);
+          if (typeof isLessonUnlocked === 'function' && isLessonUnlocked(deferredLessonId) && LESSON_TO_VIEW[deferredLessonId]) {
+            navigateTo(LESSON_TO_VIEW[deferredLessonId], null, true);
+          } else if (typeof isProOnlyLesson === 'function' && isProOnlyLesson(deferredLessonId)) {
+            openProUpgradeModal(deferredLessonId);
+          } else {
+            if (currentView !== 'arena') navigateTo('arena', null, false);
+            if (typeof showLockedLessonBanner === 'function') {
+              setTimeout(() => showLockedLessonBanner(deferredLessonId), 60);
+            }
+          }
         } else {
-          openProUpgradeModal(deferredLessonId);
+          const authModalEl = document.getElementById('authModal');
+          if (authModalEl && authModalEl.classList.contains('hidden')) {
+            openAuthModalForLab(deferredLessonId);
+          }
         }
+      }
+
+      // If learner signs out while inside a tracked chapter lab, exit back to the Arena Hub
+      if (payload.authReady && !payload.signedIn && isLabView(currentView)) {
+        navigateTo('arena', null, true);
       }
     };
 
@@ -31007,6 +31272,18 @@
       heroSandboxState.step = clamped;
       renderHeroSandboxUI();
       if (clamped > 0) pulseDefenseCoreFx();
+    }
+
+    function launchHeroMiniSandboxDemo() {
+      const card = document.getElementById('heroReplayParallaxCard');
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('ring-2', 'ring-aura-cyan');
+        setTimeout(() => card.classList.remove('ring-2', 'ring-aura-cyan'), 1400);
+      }
+      if (heroSandboxState.step === 0) {
+        jumpHeroSandboxToStep(1);
+      }
     }
 
     function advanceHeroSandboxStep() {
@@ -31304,7 +31581,7 @@
       recommendedArenaAction = 'upgrade';
       metaEl.textContent = '14 / 14 FREE LABS MASTERED · UNLOCK 21 HARD & BOSS LABS';
       metaEl.className = 'text-gold font-semibold';
-      titleEl.textContent = 'Ready for Hard Labs & Timed Extreme Boss Capstones';
+      titleEl.textContent = 'Ready for Hard Labs & Timed Boss Capstones';
       descEl.textContent = 'You completed all 14 Free Easy & Medium labs across Chapters 1–7. Unlock CyberAura Pro to tackle all 21 Hard & Boss missions.';
       btnEl.textContent = 'Unlock Pro →';
     }
@@ -31340,7 +31617,7 @@
 
     const CMD_PALETTE_DESTINATIONS = [
       { id: 'dest-arena', title: 'Practice Arena Hub (All 35 Labs)', subtitle: 'Switch chapters, view Purple Readiness, and launch any lab', path: '/arena', keywords: 'arena hub labs practice purple loop', run: () => navigateTo('arena') },
-      { id: 'dest-pricing', title: 'CyberAura Pro Pricing & Redeem Code', subtitle: 'Unlock all 21 Hard & Extreme Boss labs · USD & PKR rates', path: '/#pricing', keywords: 'pro pricing upgrade subscribe redeem code billing', run: () => openProUpgradeModal() },
+      { id: 'dest-pricing', title: 'CyberAura Pro Pricing & Redeem Code', subtitle: 'Unlock all 21 Hard & Boss Capstone labs · USD & PKR rates', path: '/#pricing', keywords: 'pro pricing upgrade subscribe redeem code billing', run: () => openProUpgradeModal() },
       { id: 'dest-home', title: 'Academy Home Overview', subtitle: 'Interactive mini-sandbox, 10-chapter curriculum & roadmap', path: '/', keywords: 'home overview curriculum roadmap', run: () => navigateTo('home') },
       { id: 'dest-vault', title: 'Companion Study Vault (180-Asset Mega-Bundle)', subtitle: 'Architecture cheat sheets, playbooks & PDF study guides', path: '/megabundle', keywords: 'study vault megabundle pdf cheatsheet bundle', run: () => navigateTo('megabundle') },
       { id: 'dest-about', title: 'About Touheed Ahmed & CyberAura Mission', subtitle: 'Founder story, methodology & community training mission', path: '/#about', keywords: 'about founder touheed mission story', run: () => navigateTo('home', 'about') },

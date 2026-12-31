@@ -8,6 +8,11 @@ import { initCyberAura3D } from './cyberaura-3d.js';
 
 const FIREBASE_CDN_BASE = 'https://www.gstatic.com/firebasejs/11.4.0';
 const FOUNDER_ADMIN_EMAIL = 'ttouheedahmed@gmail.com';
+// Custom auth subdomain preparation: flip USE_CUSTOM_AUTH_DOMAIN_ON_PROD to true once
+// auth.cyberaura.academy is connected in Firebase Hosting and added to Google OAuth Redirect URIs.
+const CUSTOM_AUTH_DOMAIN = 'auth.cyberaura.academy';
+const USE_CUSTOM_AUTH_DOMAIN_ON_PROD = false;
+const PRODUCTION_HOSTS = new Set(['cyberaura.academy', 'www.cyberaura.academy']);
 
 const OperationType = {
   CREATE: 'create',
@@ -41,6 +46,17 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function sanitizeHttpsUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed || trimmed.length > 500) return '';
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' ? parsed.href.slice(0, 500) : '';
+  } catch (_) {
+    return '';
+  }
 }
 
 function logFirestoreError(error, operationType, path) {
@@ -120,20 +136,25 @@ async function initFirebase() {
       import(/* @vite-ignore */ `${FIREBASE_CDN_BASE}/firebase-firestore.js`),
     ]);
 
-    const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
-    // CRITICAL: Explicitly pass firestoreDatabaseId from firebase-applet-config.json
+    const host = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+    const resolvedConfig =
+      USE_CUSTOM_AUTH_DOMAIN_ON_PROD && PRODUCTION_HOSTS.has(host)
+        ? { ...cfg, authDomain: CUSTOM_AUTH_DOMAIN }
+        : cfg;
+    const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(resolvedConfig);
+    // Pass firestoreDatabaseId when using a named database; use standard (default) DB otherwise
     // Use experimentalAutoDetectLongPolling to prevent 10s WebChannel stalls in iframes/proxies
-    const dbId = cfg.firestoreDatabaseId || undefined;
+    const rawDbId = typeof cfg.firestoreDatabaseId === 'string' ? cfg.firestoreDatabaseId.trim() : '';
+    const dbId = rawDbId && rawDbId !== '(default)' ? rawDbId : undefined;
+    const firestoreOpts = {
+      experimentalAutoDetectLongPolling: true,
+      useFetchStreams: false,
+    };
     let db;
     try {
-      db = fsMod.initializeFirestore(
-        app,
-        {
-          experimentalAutoDetectLongPolling: true,
-          useFetchStreams: false,
-        },
-        dbId
-      );
+      db = dbId
+        ? fsMod.initializeFirestore(app, firestoreOpts, dbId)
+        : fsMod.initializeFirestore(app, firestoreOpts);
     } catch (_) {
       db = dbId ? fsMod.getFirestore(app, dbId) : fsMod.getFirestore(app);
     }
@@ -146,7 +167,7 @@ async function initFirebase() {
     appleProvider.addScope('email');
     appleProvider.addScope('name');
 
-    fb = { auth, db, googleProvider, appleProvider, authMod, fsMod, projectId: cfg.projectId || 'glossy-spring-t4flp' };
+    fb = { auth, db, googleProvider, appleProvider, authMod, fsMod, projectId: cfg.projectId || '' };
     state.firebaseReady = true;
     state.firebaseError = null;
 
@@ -284,17 +305,18 @@ function renderHeaderAuthUI() {
       accountPlanBadge.textContent = 'PRO MEMBER';
       accountPlanBadge.className = 'text-[10px] font-mono font-bold text-gold uppercase tracking-wider';
     } else {
-      accountPlanBadge.textContent = 'FREE TIER';
+      accountPlanBadge.textContent = 'STARTER';
       accountPlanBadge.className = 'text-[10px] font-mono font-semibold text-aura-cyan uppercase tracking-wider';
     }
   }
   if (signedIn && accountAvatar && accountInitials) {
-    const photo = state.profile?.photoURL || state.user?.photoURL || '';
+    const photo = sanitizeHttpsUrl(state.profile?.photoURL || state.user?.photoURL || '');
     if (photo) {
       accountAvatar.src = photo;
       accountAvatar.classList.remove('hidden');
       accountInitials.classList.add('hidden');
     } else {
+      accountAvatar.removeAttribute('src');
       accountAvatar.classList.add('hidden');
       accountInitials.textContent = initials;
       accountInitials.classList.remove('hidden');
@@ -325,7 +347,7 @@ function renderHeaderAuthUI() {
           <div class="min-w-0">
             <div class="text-xs font-bold text-cream truncate">${escapeHtml(displayName)}</div>
             <div class="text-[11px] font-mono ${state.isPro ? 'text-gold font-bold' : 'text-aura-cyan'}">
-              ${state.isAdmin ? 'Founder Admin · Pro' : state.isPro ? 'CyberAura Pro Active' : 'Free Tier (Easy & Medium)'}
+              ${state.isAdmin ? 'Founder Admin · Pro' : state.isPro ? 'CyberAura Pro Active' : 'Starter Account (14 Free Labs)'}
             </div>
           </div>
           <button type="button" onclick="window.CyberAuraPro && window.CyberAuraPro.logOut()" class="px-3 py-1.5 rounded-lg bg-obsidian-card border border-obsidian-border text-xs font-mono text-cream-muted hover:text-rose-400 cursor-pointer shrink-0">
@@ -351,14 +373,22 @@ function renderHeaderAuthUI() {
       ? 'Founder Admin (Full Pro Access)'
       : state.isPro
         ? `CyberAura Pro (${(state.profile?.planCycle || 'active').toUpperCase()})`
-        : 'Free Tier (Easy & Medium Labs)';
+        : 'Starter Account (14 Free Labs)';
   }
   if (accProviderEl) {
     accProviderEl.textContent =
       state.profile?.provider === 'apple'
-        ? 'Apple ID (Passwordless)'
-        : 'Google Account (Passwordless)';
+        ? 'Apple ID (One-Click Sign-In)'
+        : 'Google Account (One-Click Sign-In)';
   }
+
+  const accProBanner = document.getElementById('accountModalProBanner');
+  const accUpgradeBtn = document.getElementById('accountModalUpgradeBtn');
+  const accArenaBtn = document.getElementById('accountModalArenaBtn');
+  const hasFullPro = Boolean(state.isPro || state.isAdmin);
+  if (accProBanner) accProBanner.classList.toggle('hidden', !hasFullPro);
+  if (accUpgradeBtn) accUpgradeBtn.classList.toggle('hidden', hasFullPro);
+  if (accArenaBtn) accArenaBtn.classList.toggle('hidden', !hasFullPro);
 }
 
 async function loadOrCreateUserProfile(user) {
@@ -374,7 +404,7 @@ async function loadOrCreateUserProfile(user) {
         uid: user.uid,
         email: data.email || user.email || '',
         displayName: data.displayName || user.displayName || 'Learner',
-        photoURL: data.photoURL || user.photoURL || '',
+        photoURL: sanitizeHttpsUrl(data.photoURL || user.photoURL || ''),
         provider: data.provider === 'apple' ? 'apple' : 'google',
         plan: data.plan === 'pro' ? 'pro' : 'free',
         planCycle:
@@ -401,7 +431,7 @@ async function loadOrCreateUserProfile(user) {
       uid: user.uid,
       email: (user.email || '').slice(0, 254),
       displayName: (user.displayName || user.email?.split('@')[0] || 'Learner').slice(0, 100),
-      photoURL: (user.photoURL || '').slice(0, 500),
+      photoURL: sanitizeHttpsUrl(user.photoURL || ''),
       provider,
       plan: 'free',
       planCycle: 'none',
@@ -464,14 +494,6 @@ function setAuthModalStatus(msg, tone, linkInfo) {
   }
 }
 
-function getAuthorizedDomainsLink() {
-  const projectId = (fb && fb.projectId) || 'glossy-spring-t4flp';
-  return {
-    href: `https://console.firebase.google.com/project/${encodeURIComponent(projectId)}/authentication/settings`,
-    label: 'Open Firebase Authorized Domains Settings →',
-  };
-}
-
 function setAuthButtonsDisabled(disabled) {
   const gBtn = document.getElementById('googleSignInBtn');
   const aBtn = document.getElementById('appleSignInBtn');
@@ -496,26 +518,36 @@ async function signInGoogle() {
     await authMod.signInWithPopup(auth, googleProvider);
     setAuthModalStatus('Signed in with Google! Syncing your CyberAura profile...', 'success');
     setTimeout(() => {
-      if (typeof window.closeModal === 'function') window.closeModal('authModal');
+      if (typeof window.closeModal === 'function') window.closeModal('authModal', true);
     }, 550);
   } catch (err) {
     const code = (err && err.code) || '';
     const host = window.location.hostname || 'this domain';
     if (code === 'auth/unauthorized-domain') {
+      console.warn(
+        `[CyberAura Auth] Domain "${host}" is not in Firebase Authorized Domains yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.`
+      );
       setAuthModalStatus(
-        `Domain "${host}" is not yet authorized in Firebase Authentication. Open Settings → Authorized domains, add "${host}", then click Continue with Google again.`,
-        'error',
-        getAuthorizedDomainsLink()
+        'Sign-in is temporarily unavailable on this address. Please open cyberaura.academy directly or contact academy support if this continues.',
+        'error'
       );
     } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-      setAuthModalStatus('Sign-in popup closed. Click Continue with Google to try again.', 'info');
+      setAuthModalStatus('Sign-in was cancelled. Click Continue with Google whenever you are ready.', 'info');
     } else if (code === 'auth/popup-blocked') {
-      setAuthModalStatus('Popup was blocked by your browser. Please allow popups for CyberAura Academy and try again.', 'error');
-    } else if (code === 'auth/operation-not-allowed') {
-      setAuthModalStatus('Google Sign-In is disabled in Firebase Console. Enable Authentication → Sign-in method → Google.', 'error');
-    } else {
       setAuthModalStatus(
-        `Google Sign-In error: ${err instanceof Error ? err.message : String(err)}`,
+        'Your browser blocked the sign-in window. Please allow popups for CyberAura Academy and try again.',
+        'error'
+      );
+    } else if (code === 'auth/operation-not-allowed') {
+      console.warn('[CyberAura Auth] Google provider is disabled in Firebase Authentication.');
+      setAuthModalStatus(
+        'Google Sign-In is temporarily unavailable. Please try again shortly or contact academy support.',
+        'error'
+      );
+    } else {
+      console.error('[CyberAura Auth] Google Sign-In failed:', err);
+      setAuthModalStatus(
+        'We could not complete Google Sign-In right now. Please try again in a moment.',
         'error'
       );
     }
@@ -539,29 +571,30 @@ async function signInApple() {
     await authMod.signInWithPopup(auth, appleProvider);
     setAuthModalStatus('Signed in with Apple! Syncing your CyberAura profile...', 'success');
     setTimeout(() => {
-      if (typeof window.closeModal === 'function') window.closeModal('authModal');
+      if (typeof window.closeModal === 'function') window.closeModal('authModal', true);
     }, 550);
   } catch (err) {
     const code = (err && err.code) || '';
     const host = window.location.hostname || 'this domain';
     if (code === 'auth/unauthorized-domain') {
-      setAuthModalStatus(
-        `Domain "${host}" is not yet authorized in Firebase Authentication. Open Settings → Authorized domains and add "${host}".`,
-        'error',
-        getAuthorizedDomainsLink()
+      console.warn(
+        `[CyberAura Auth] Domain "${host}" is not in Firebase Authorized Domains yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.`
       );
-    } else if (code === 'auth/operation-not-allowed' || code === 'auth/invalid-credential') {
       setAuthModalStatus(
-        'Apple Sign-In is wired and ready—enable the Apple provider in your Firebase Console (Authentication → Sign-in method → Apple) with your Apple Developer Service ID, or sign in instantly with Google above.',
-        'info'
+        'Sign-in is temporarily unavailable on this address. Please open cyberaura.academy directly or contact academy support.',
+        'error'
       );
     } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-      setAuthModalStatus('Apple Sign-In popup closed before completion.', 'info');
+      setAuthModalStatus('Apple Sign-In was cancelled. Choose Google or Apple whenever you are ready.', 'info');
     } else if (code === 'auth/popup-blocked') {
-      setAuthModalStatus('Popup was blocked by your browser. Please allow popups for CyberAura Academy.', 'error');
-    } else {
       setAuthModalStatus(
-        'Apple Sign-In requires the Apple provider to be enabled in Firebase Console. Use Continue with Google for instant sign-in right now.',
+        'Your browser blocked the sign-in window. Please allow popups for CyberAura Academy and try again.',
+        'error'
+      );
+    } else {
+      console.warn('[CyberAura Auth] Apple Sign-In unavailable:', code || err);
+      setAuthModalStatus(
+        'Apple Sign-In is temporarily unavailable right now. You can sign in immediately using Continue with Google above.',
         'info'
       );
     }
@@ -679,7 +712,7 @@ async function redeemProCode(rawCode) {
     notifyApp();
     return {
       ok: true,
-      message: `CyberAura Pro (${String(codeData.planCycle || 'pro').toUpperCase()}) unlocked! All 21 Hard & Extreme Boss labs are now open and ads are removed.`,
+      message: `CyberAura Pro (${String(codeData.planCycle || 'pro').toUpperCase()}) unlocked! All 21 Hard & Boss Capstone labs are now open with an ad-free workspace.`,
     };
   } catch (error) {
     logFirestoreError(error, OperationType.WRITE, `${codePath} + users/${user.uid}`);
@@ -721,7 +754,7 @@ function syncLocalProgressToCloud(payload) {
     try {
       await fsMod.updateDoc(userRef, {
         displayName: String(state.profile.displayName || 'Learner').slice(0, 100),
-        photoURL: String(state.profile.photoURL || '').slice(0, 500),
+        photoURL: sanitizeHttpsUrl(state.profile.photoURL),
         completedLessons: cleanLessons,
         bossBadges: cleanBadges,
         redRating: cleanRed,

@@ -4,14 +4,17 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-function copyFirebaseConfigPlugin() {
+function copyStaticRootAssetsPlugin() {
   return {
-    name: 'copy-firebase-applet-config',
+    name: 'copy-static-root-assets',
     writeBundle(options: {dir?: string}) {
-      const src = path.resolve(__dirname, 'firebase-applet-config.json');
       const outDir = options.dir ? path.resolve(options.dir) : path.resolve(__dirname, 'dist');
-      if (fs.existsSync(src) && fs.existsSync(outDir)) {
-        fs.copyFileSync(src, path.join(outDir, 'firebase-applet-config.json'));
+      if (!fs.existsSync(outDir)) return;
+      for (const file of ['firebase-applet-config.json', 'privacy.html', 'terms.html']) {
+        const src = path.resolve(__dirname, file);
+        if (fs.existsSync(src)) {
+          fs.copyFileSync(src, path.join(outDir, file));
+        }
       }
     },
   };
@@ -19,7 +22,7 @@ function copyFirebaseConfigPlugin() {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), copyFirebaseConfigPlugin()],
+    plugins: [react(), tailwindcss(), copyStaticRootAssetsPlugin()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
